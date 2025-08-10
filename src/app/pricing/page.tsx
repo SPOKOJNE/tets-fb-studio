@@ -104,7 +104,7 @@ export default function PricingPage() {
       <main className="flex-1">
         <section className="w-full py-12">
           <div className="container px-4 md:px-6">
-            <Card className="bg-primary/10 border-primary/50 border-2 shadow-lg">
+            <Card className="bg-primary/20 border-primary/50 border-2 shadow-lg">
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-2xl">
                   <Zap className="w-8 h-8 text-primary" />
@@ -168,7 +168,7 @@ export default function PricingPage() {
                             <p className="text-sm text-muted-foreground mt-1 h-10">{t(plan.description)}</p>
                              <div className="mt-4">
                                 <span className="text-4xl font-bold">
-                                €{formatPrice(billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly)}
+                                {formatPrice(billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly)} €
                                 </span>
                                 <span className="text-muted-foreground">
                                 /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year")}

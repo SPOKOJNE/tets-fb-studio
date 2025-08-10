@@ -186,8 +186,8 @@ export const pricingConfig: PricingConfig = {
       name: "pricing.premium.name",
       description: "pricing.premium.description",
       price: {
-        monthly: 399,
-        yearly: 2999,
+        monthly: 499,
+        yearly: 4499,
       },
       features: {
         words: "pricing.values.knowledge_base_premium",

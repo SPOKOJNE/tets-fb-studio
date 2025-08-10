@@ -316,8 +316,8 @@ const sk: typeof en = {
   "pricing.values.support_community": "Komunitná",
   "pricing.values.support_priority": "Prioritná",
   "pricing.values.block_updates_basic": "5",
-  "pricing.values.block_updates_medium": "30",
-  "pricing.values.block_updates_pro": "300",
+  "pricing.values.block_updates_medium": "15",
+  "pricing.values.block_updates_pro": "Neobmedzene",
   "pricing.values.block_updates_premium": "Neobmedzene",
 
   "pricing.tooltips.knowledge_base": "Funkcionality súvisiace s nastavením a správou údajov pre znalosti vášho AI chatbota.",
@@ -330,8 +330,8 @@ const sk: typeof en = {
   "pricing.tooltips.knowledge_base_web_extract": "Možnosť extrahovať znalostné informácie z webovej stránky zadaním URL adries.",
   "pricing.tooltips.knowledge_base_anonymization": "Automatická detekcia a odstránenie citlivých osobných údajov (ako mená, e-maily) z vašich znalostných zdrojov. POZOR: Niektoré zdroje znalostí, ako napríklad emailové komunikácie, môžu obsahovať osobné údaje, ktoré sú chránené legislatívou a za ochranu ktorých zodpovedáte.",
   "pricing.tooltips.knowledge_base_formulation_correction": "AI opraví a vylepší formulácie vašich textov pre lepšiu zrozumiteľnosť a profesionalitu.",
-  "pricing.tooltips.knowledge_base_block_optimization": "AI analyzuje vašu znalostnú bázu a navrhne, ako ju štrukturovať do logických blokov pre efektívnejšie odpovede. Bloky sú kusy textu, zvyčajne 300 - 500 znakov, ktoré AI používa ako zdroje znalostí. Táto funkcionalita umožní, že texty nebudú na bloky delené iba podľa počtu znakov ale aj podľa logických súvislostí.",
-  "pricing.tooltips.knowledge_base_block_updates": "Maximálny počet blokov, ktoré môžete v znalostnej báze svojho AI Chatbota mesačne aktualizovať. Pozri tiež Optimalizácia blokov.",
+  "pricing.tooltips.knowledge_base_block_optimization": "AI analyzuje vašu znalostnú bázu a navrhne ako ju štrukturovať do textových blokov pre efektívnejšie odpovede. Bloky sú kusy textu, zvyčajne 300 až 500 znakov, ktoré AI používa ako zdroje znalostí. Táto funkcionalita umožní, že texty nebudú na bloky delené iba podľa počtu znakov ale aj podľa logických súvislostí.",
+  "pricing.tooltips.knowledge_base_block_updates": "Maximálny počet blokov, ktoré môžete v znalostnej báze svojho AI Chatbota mesačne aktualizovať. Jeden blok je približne 300 slov. Pozri tiež Optimalizácia blokov.",
 
   "pricing.tooltips.chatbot_communication": "Funkcionality týkajúce sa komunikácie chatbota.",
   "pricing.tooltips.chatbot_communication_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
