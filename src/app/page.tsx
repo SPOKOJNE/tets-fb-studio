@@ -63,9 +63,6 @@ export default function LandingPage() {
                       </div>
                       <CardHeader className="pt-12">
                         <CardTitle className="flex flex-col items-center gap-4">
-                           <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary font-bold text-3xl">
-                            {index + 1}
-                          </div>
                           {t(`landing.how_it_works.${step.title}` as any)}
                         </CardTitle>
                       </CardHeader>
