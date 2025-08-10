@@ -135,6 +135,8 @@ const en = {
   "pricing.features.integration.web": "WEB",
   "pricing.features.integration.emails": "Emails",
   "pricing.features.integration.erp_crm": "ERP/CRM Systems",
+  "pricing.features.integration.whatsapp": "Whatsapp",
+  "pricing.features.integration.messenger": "Messenger",
   
   "pricing.values.knowledge_base_basic": "Up to 3,000 words",
   "pricing.values.knowledge_base_medium": "Up to 10,000 words",
@@ -158,8 +160,6 @@ const en = {
   "pricing.values.block_updates_medium": "30",
   "pricing.values.block_updates_pro": "300",
   "pricing.values.block_updates_premium": "Unlimited",
-  "pricing.values.erp_crm_basic": "0",
-  "pricing.values.erp_crm_medium": "0",
   "pricing.values.erp_crm_pro": "1 per year",
   "pricing.values.erp_crm_premium": "3 per year",
   "pricing.values.yearly_payment_note": "*With yearly payment",
@@ -193,7 +193,9 @@ const en = {
   "pricing.tooltips.integration_web": "Embed the chatbot on your website.",
   "pricing.tooltips.integration_emails": "Connect the chatbot to your email to handle inquiries.",
   "pricing.tooltips.integration_erp_crm": "Integrate the chatbot with your existing ERP or CRM systems.",
-  "pricing.tooltips.integration_custom": "We provide assistance with integrating the chatbot into your specific systems and workflows."
+  "pricing.tooltips.integration_custom": "We provide assistance with integrating the chatbot into your specific systems and workflows.",
+  "pricing.tooltips.integration_whatsapp": "Connect the chatbot to WhatsApp for customer communication.",
+  "pricing.tooltips.integration_messenger": "Connect the chatbot to Facebook Messenger for customer communication."
 };
 
 const sk: typeof en = {
@@ -333,6 +335,8 @@ const sk: typeof en = {
   "pricing.features.integration.web": "WEB",
   "pricing.features.integration.emails": "Emaily",
   "pricing.features.integration.erp_crm": "ERP/CRM systémy",
+  "pricing.features.integration.whatsapp": "Whatsapp",
+  "pricing.features.integration.messenger": "Messenger",
 
   "pricing.values.knowledge_base_basic": "3 000",
   "pricing.values.knowledge_base_medium": "10 000",
@@ -356,8 +360,6 @@ const sk: typeof en = {
   "pricing.values.block_updates_medium": "15",
   "pricing.values.block_updates_pro": "Neobmedzene",
   "pricing.values.block_updates_premium": "Neobmedzene",
-  "pricing.values.erp_crm_basic": "0",
-  "pricing.values.erp_crm_medium": "0",
   "pricing.values.erp_crm_pro": "1 ročne",
   "pricing.values.erp_crm_premium": "3 ročne",
   "pricing.values.yearly_payment_note": "*Pri ročnej platbe",
@@ -391,7 +393,9 @@ const sk: typeof en = {
   "pricing.tooltips.integration_web": "Vložte chatbota na svoju webovú stránku.",
   "pricing.tooltips.integration_emails": "Prepojte chatbota so svojím e-mailom na spracovanie dopytov.",
   "pricing.tooltips.integration_erp_crm": "Integrujte chatbota s vašimi existujúcimi systémami ERP alebo CRM.",
-  "pricing.tooltips.integration_custom": "Poskytujeme pomoc s integráciou chatbota do vašich špecifických systémov a pracovných postupov."
+  "pricing.tooltips.integration_custom": "Poskytujeme pomoc s integráciou chatbota do vašich špecifických systémov a pracovných postupov.",
+  "pricing.tooltips.integration_whatsapp": "Prepojte chatbota s aplikáciou WhatsApp na komunikáciu so zákazníkmi.",
+  "pricing.tooltips.integration_messenger": "Prepojte chatbota s aplikáciou Facebook Messenger na komunikáciu so zákazníkmi."
 };
 
 export const translations = { en, sk };

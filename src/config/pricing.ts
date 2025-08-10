@@ -72,6 +72,8 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'web', name: 'pricing.features.integration.web', tooltipKey: 'pricing.tooltips.integration_web' },
         { id: 'emails', name: 'pricing.features.integration.emails', tooltipKey: 'pricing.tooltips.integration_emails' },
         { id: 'erp_crm', name: 'pricing.features.integration.erp_crm', tooltipKey: 'pricing.tooltips.integration_erp_crm' },
+        { id: 'whatsapp', name: 'pricing.features.integration.whatsapp', tooltipKey: 'pricing.tooltips.integration_whatsapp' },
+        { id: 'messenger', name: 'pricing.features.integration.messenger', tooltipKey: 'pricing.tooltips.integration_messenger' },
       ]
     },
     {
@@ -140,7 +142,9 @@ export const pricingConfig: PricingConfig = {
         tts: false,
         web: true,
         emails: false,
-        erp_crm: "pricing.values.erp_crm_basic",
+        erp_crm: false,
+        whatsapp: false,
+        messenger: false,
         support_type: "pricing.values.support_community",
         custom_integration: false,
       },
@@ -173,7 +177,9 @@ export const pricingConfig: PricingConfig = {
         tts: false,
         web: true,
         emails: true,
-        erp_crm: "pricing.values.erp_crm_medium",
+        erp_crm: false,
+        whatsapp: false,
+        messenger: false,
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -208,6 +214,8 @@ export const pricingConfig: PricingConfig = {
         web: true,
         emails: true,
         erp_crm: "pricing.values.erp_crm_pro",
+        whatsapp: false,
+        messenger: false,
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -241,6 +249,8 @@ export const pricingConfig: PricingConfig = {
         web: true,
         emails: true,
         erp_crm: "pricing.values.erp_crm_premium",
+        whatsapp: true,
+        messenger: true,
         support_type: "pricing.values.support_priority",
         custom_integration: true
       },

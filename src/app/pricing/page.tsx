@@ -234,9 +234,6 @@ export default function PricingPage() {
                      ))}
                  </div>
             </div>
-            <div className="mt-4 text-xs text-muted-foreground">
-              {t('pricing.values.yearly_payment_note')}
-            </div>
           </div>
         </section>
       </main>
