@@ -220,7 +220,7 @@ const en = {
   "pricing.configurator.cta_button": "Help me choose a plan",
   "pricing.configurator.modal_title": "Plan Configurator",
   "pricing.configurator.modal_description": "Adjust the sliders and options to find the best plan for your needs.",
-  "pricing.configurator.pdf_word_description": "Upload knowledge base from PDF and Word documents.",
+  "pricing.configurator.pdf_word_description": "Import knowledge from PDF and Word documents.",
   "pricing.configurator.excel_web_description": "Use Excel files or extract data from websites.",
   "pricing.configurator.integrations_description": "Includes Emails, ERP/CRM, and messaging apps.",
   "pricing.configurator.voice_description": "Includes Voice Input (STT) and Voice Output (TTS).",
@@ -348,9 +348,9 @@ const sk: typeof en = {
   "pricing.features.knowledge_base.words_long": "Počet slov znalostnej bázy",
   "pricing.features.knowledge_base.copy_paste": "Text + Copy/Paste",
   "pricing.features.knowledge_base.txt": "TXT dokumenty",
-  "pricing.features.knowledge_base.pdf": "PDF dokumenty",
-  "pricing.features.knowledge_base.word": "Word dokumenty",
-  "pricing.features.knowledge_base.excel": "Excel dokumenty",
+  "pricing.features.knowledge_base.pdf": "PDF documenty",
+  "pricing.features.knowledge_base.word": "Word documenty",
+  "pricing.features.knowledge_base.excel": "Excel documenty",
   "pricing.features.knowledge_base.web_extract": "Extrakt z WEBu",
   "pricing.features.knowledge_base.anonymization": "Anonymizácia",
   "pricing.features.knowledge_base.formulation_correction": "Korekcia formulácií",
@@ -458,7 +458,7 @@ const sk: typeof en = {
   "pricing.configurator.cta_button": "Pomôžte mi vybrať balíček",
   "pricing.configurator.modal_title": "Konfigurátor balíčkov",
   "pricing.configurator.modal_description": "Upravte posuvníky a možnosti, aby ste našli najlepší balíček pre vaše potreby.",
-  "pricing.configurator.pdf_word_description": "Nahrávajte znalostnú bázu z dokumentov PDF a Word.",
+  "pricing.configurator.pdf_word_description": "Import znalostí z PDF a Word.",
   "pricing.configurator.excel_web_description": "Použite súbory Excel alebo extrahujte dáta z webových stránok.",
   "pricing.configurator.integrations_description": "Zahŕňa emaily, ERP/CRM a chatovacie aplikácie.",
   "pricing.configurator.voice_description": "Zahŕňa hlasový vstup (STT) a hlasový výstup (TTS).",
@@ -477,6 +477,3 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
-
-    
-    

@@ -56,16 +56,14 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
   useEffect(() => {
     const newRecommendedPlan = getPlanByValues(values);
-    setRecommendedPlan(newRecommendedPlan);
-
-    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
+    const oldPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
     const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
     
     let newValues = { ...values };
     let valuesChanged = false;
 
     // Logic to move sliders up when a feature is selected
-    if (newPlanIndex > currentPlanIndex) {
+    if (newPlanIndex > oldPlanIndex) {
         const targetPlan = newRecommendedPlan;
         const planWords = wordSteps[newPlanIndex]
         const planConversations = conversationSteps[newPlanIndex];
@@ -87,33 +85,34 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
     // Logic to update switches based on the new plan
     const planIncludesPdfWord = newRecommendedPlan.features.pdf === true || newRecommendedPlan.features.word === true;
-    if (planIncludesPdfWord && !newValues.pdfWord) {
-      newValues.pdfWord = true;
+    if (planIncludesPdfWord !== newValues.pdfWord) {
+      newValues.pdfWord = planIncludesPdfWord;
       valuesChanged = true;
     }
     
     const planIncludesExcelWeb = newRecommendedPlan.features.excel === true || newRecommendedPlan.features.web_extract === true;
-     if (planIncludesExcelWeb && !newValues.excelWeb) {
-      newValues.excelWeb = true;
+    if (planIncludesExcelWeb !== newValues.excelWeb) {
+      newValues.excelWeb = planIncludesExcelWeb;
       valuesChanged = true;
     }
 
     const planIncludesIntegrations = newRecommendedPlan.features.erp_crm !== false || newRecommendedPlan.features.whatsapp === true;
-     if (planIncludesIntegrations && !newValues.integrations) {
-      newValues.integrations = true;
+    if (planIncludesIntegrations !== newValues.integrations) {
+      newValues.integrations = planIncludesIntegrations;
       valuesChanged = true;
     }
 
     const planIncludesVoice = newRecommendedPlan.features.stt === true || newRecommendedPlan.features.tts === true;
-    if (planIncludesVoice && !newValues.voice) {
-      newValues.voice = true;
+    if (planIncludesVoice !== newValues.voice) {
+      newValues.voice = planIncludesVoice;
       valuesChanged = true;
     }
     
+    setRecommendedPlan(newRecommendedPlan);
     if (valuesChanged) {
         setValues(newValues);
     }
-
+    
   }, [values, recommendedPlan.id]);
 
 
@@ -228,7 +227,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
       </div>
 
       <div className="pt-4">
-        <Card className="border-2 border-primary shadow-primary/20 shadow-lg transition-all">
+        <Card className={cn("border-2 shadow-lg transition-all", recommendedPlan.highlight && "border-primary shadow-primary/20")}>
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
                 <div>
@@ -299,5 +298,3 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
-
-    
