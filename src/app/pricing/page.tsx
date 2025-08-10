@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
 import { ChatBuilderLogo } from "@/components/icons";
@@ -58,10 +58,22 @@ export default function PricingPage() {
     return price.toString();
   };
 
+  const InfoTooltip = ({ text }: { text: TranslationKey }) => (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Info className="h-3.5 w-3.5 text-primary/70 cursor-pointer" />
+      </TooltipTrigger>
+      <TooltipContent side="right" className="max-w-xs bg-primary/10 border-primary/20 text-foreground text-xs">
+        <p>{t(text)}</p>
+        <TooltipArrow className="fill-primary/10" />
+      </TooltipContent>
+    </Tooltip>
+  );
+
   return (
     <TooltipProvider>
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
+       <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
             <ChatBuilderLogo className="w-8 h-8 text-primary" />
@@ -178,14 +190,7 @@ export default function PricingPage() {
                         <div className="grid grid-cols-1 md:grid-cols-5 border-t">
                              <div className="h-10 bg-secondary/50 flex items-center gap-2 p-2 font-bold text-sm">
                                 {t(category.name)}
-                                 <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Info className="h-3 w-3 text-muted-foreground cursor-pointer" />
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>{t(category.tooltipKey)}</p>
-                                    </TooltipContent>
-                                </Tooltip>
+                                <InfoTooltip text={category.tooltipKey} />
                              </div>
                              {pricingConfig.plans.map(plan => (
                                  <div key={`${plan.id}-${category.id}`} className={cn("hidden md:block h-10 bg-secondary/50 border-l", plan.highlight && "bg-primary/5")}></div>
@@ -196,14 +201,7 @@ export default function PricingPage() {
                            <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
                                 <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80"> 
                                   {t(feature.name)}
-                                  <Tooltip>
-                                      <TooltipTrigger asChild>
-                                          <Info className="h-3 w-3 text-muted-foreground cursor-pointer" />
-                                      </TooltipTrigger>
-                                      <TooltipContent>
-                                          <p>{t(feature.tooltipKey)}</p>
-                                      </TooltipContent>
-                                  </Tooltip>
+                                  <InfoTooltip text={feature.tooltipKey} />
                                 </div>
                                 {pricingConfig.plans.map(plan => (
                                     <div key={`${plan.id}-${feature.id}`} className={cn("min-h-[2rem] flex justify-center items-center p-2 border-t md:border-t-0 md:border-l text-sm", plan.highlight && "bg-primary/5")}>
