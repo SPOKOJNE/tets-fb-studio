@@ -120,6 +120,7 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
                 {/* Features Column */}
                 <div className="col-span-1 hidden md:block">
+                     <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
                     {pricingFeatures.map((category) => (
                         <div key={category.id}>
                             <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
@@ -136,13 +137,13 @@ export default function PricingPage() {
                 {pricingConfig.plans.map((plan, index) => (
                     <div key={plan.id} className={cn("col-span-1 flex flex-col", plan.highlight ? "border-primary border-x-2 relative" : "border-b md:border-b-0 md:border-l")}>
                         {plan.highlight && (
-                            <div className="absolute top-0 right-4 -mt-3">
-                                <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
+                            <div className="absolute top-0 right-1/2 translate-x-1/2 -mt-3">
+                                <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                     {t("pricing.most_popular")}
                                 </div>
                             </div>
                         )}
-                        <div className="p-6 text-center min-h-48 flex flex-col justify-center bg-secondary/50">
+                        <div className="p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-secondary/50">
                             <h3 className="text-xl font-bold">{t(plan.name)}</h3>
                             <p className="text-sm text-muted-foreground mt-1">{t(plan.description)}</p>
                             <div className="mt-4">
@@ -192,3 +193,5 @@ export default function PricingPage() {
     </div>
   );
 }
+
+    
