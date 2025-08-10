@@ -51,12 +51,11 @@ export default function LandingPage() {
 
               <div className="relative grid gap-16 md:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { icon: Package, title: "step1_title", content: "step1_content" },
-                  { icon: FileInput, title: "step2_title", content: "step2_content" },
-                  { icon: Cog, title: "step3_title", content: "step3_content" },
-                  { icon: Code, title: "step4_title", content: "step4_content" },
+                  { title: "step1_title", content: "step1_content" },
+                  { title: "step2_title", content: "step2_content" },
+                  { title: "step3_title", content: "step3_content" },
+                  { title: "step4_title", content: "step4_content" },
                 ].map((step, index) => {
-                  const Icon = step.icon;
                   return (
                     <Card key={index} className="text-center bg-background z-10">
                        <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background">
@@ -64,8 +63,8 @@ export default function LandingPage() {
                       </div>
                       <CardHeader className="pt-12">
                         <CardTitle className="flex flex-col items-center gap-4">
-                          <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary">
-                            <Icon className="w-8 h-8" />
+                           <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary font-bold text-3xl">
+                            {index + 1}
                           </div>
                           {t(`landing.how_it_works.${step.title}` as any)}
                         </CardTitle>

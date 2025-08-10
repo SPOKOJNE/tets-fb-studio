@@ -13,7 +13,7 @@ const en = {
   "landing.hero.title": "Create an AI Chatbot with your knowledge base in a few clicks",
   "landing.hero.subtitle": "Increase customer engagement and automate support with our easy-to-use chatbot builder.",
   "landing.hero.cta_button": "Create AI Chatbot",
-  "landing.how_it_works.title": "How it works",
+  "landing.how_it_works.title": "4 simple steps",
   "landing.how_it_works.step1_title": "Select a package",
   "landing.how_it_works.step1_content": "Choose the AI Chatbot package that best suits your needs.",
   "landing.how_it_works.step2_title": "Enter data",
@@ -91,10 +91,10 @@ const sk: typeof en = {
 
   // Landing Page
   "landing.header.title": "ChatBuilder",
-  "landing.hero.title": "Vytvorte si AI Chatbota pre svoje podnikanie",
+  "landing.hero.title": "Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov",
   "landing.hero.subtitle": "Predávajte, získavajte leady, odpovedajte zákazníkom, odbremeňte podporu! To všetko na základej vašej znalostnej bázy a nepretržite 24/7.",
   "landing.hero.cta_button": "Vytvoriť AI Chatbota",
-  "landing.how_it_works.title": "Ako to funguje",
+  "landing.how_it_works.title": "4 jednoduché kroky",
   "landing.how_it_works.step1_title": "Vyberte balíček",
   "landing.how_it_works.step1_content": "Podľa požadovaných funkcií a veľkosti znalostnej databázy.",
   "landing.how_it_works.step2_title": "Nastavte parametre",
