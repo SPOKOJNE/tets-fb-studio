@@ -7,6 +7,7 @@ const en = {
   "uploading": "Uploading...",
   "save_changes": "Save Changes",
   "language": "Language",
+  "pricing": "Pricing",
 
   // Landing Page
   "landing.header.title": "ChatBuilder",
@@ -90,6 +91,7 @@ const sk: typeof en = {
   "uploading": "Nahrávam...",
   "save_changes": "Uložiť zmeny",
   "language": "Jazyk",
+  "pricing": "Ceny",
 
   // Landing Page
   "landing.header.title": "ChatBuilder",
@@ -106,7 +108,8 @@ const sk: typeof en = {
   "landing.how_it_works.step3_content": "Naša platforma vám na základe údajov AI chatbota vygeneruje",
   "landing.how_it_works.step4_title": "Začnite ho používať",
   "landing.how_it_works.step4_content": "Jednoducho vložte nami pripravený kód na svoju stránku a je to",
-  "landing.features.title": "Podporte svoje podnikanie",
+  "landing.features.title": "Nechajte umelú inteligenciu podnikať za vás",
+  "landing.features.subtitle": "Nerobte prácne, draho a neefektívne to čo AI zvlánde lepšie a lacnejšie.",
   "landing.features.card1_title": "Zvýšte spokojnosť zákazníkov",
   "landing.features.card1_content": "AI Chatbota neotravuje opakovane odpovedať na tie isté otázky. Zvládne to slušne aj v nedeľu o 3:00 ráno keď ste na dovolenke.",
   "landing.features.card2_title": "Ušetrite čas a peniaze",

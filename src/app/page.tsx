@@ -18,12 +18,15 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+      <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Bot className="w-8 h-8 text-primary" />
           <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
         </div>
         <nav className="flex items-center gap-4">
+          <Button variant="link" asChild>
+            <Link href="/pricing">{t("pricing")}</Link>
+          </Button>
           <div className="flex items-center gap-2">
            <Globe className="h-5 w-5 text-muted-foreground" />
             <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'sk')}>
