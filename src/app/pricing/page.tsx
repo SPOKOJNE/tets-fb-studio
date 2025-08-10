@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Check, Bot, Globe, Zap, X, Info } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
-import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig } from "@/config/pricing";
+import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig, SubFeature } from "@/config/pricing";
 import {
   Select,
   SelectContent,
@@ -62,13 +62,15 @@ export default function PricingPage() {
   }
 
   const formatPrice = (price: number, separator: string = ' ') => {
-    if (price >= 1000) {
-        return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator);
-    }
-    return price.toString();
+    const formattedPrice = price >= 1000 
+      ? price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator) 
+      : price.toString();
+    return `${formattedPrice} €`;
   };
 
-  const InfoTooltip = ({ text }: { text: TranslationKey }) => (
+  const InfoTooltip = ({ text }: { text: TranslationKey | undefined }) => {
+    if (!text) return null;
+    return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Info className="h-3.5 w-3.5 text-primary/70 cursor-pointer" />
@@ -78,7 +80,7 @@ export default function PricingPage() {
         <TooltipArrow className="fill-tooltip-bg" width={16} height={8} />
       </TooltipContent>
     </Tooltip>
-  );
+  )};
 
   return (
     <TooltipProvider>
@@ -178,7 +180,7 @@ export default function PricingPage() {
                             <p className="text-sm text-muted-foreground mt-1 h-10">{t(plan.description)}</p>
                              <div className="mt-4">
                                 <span className="text-4xl font-bold">
-                                {formatPrice(billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly)} €
+                                {formatPrice(billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly)}
                                 </span>
                                 <span className="text-muted-foreground">
                                 /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year")}
@@ -207,7 +209,7 @@ export default function PricingPage() {
                              ))}
                         </div>
                         {/* Features */}
-                        {category.features.map(feature => (
+                        {category.features.map((feature: SubFeature) => (
                            <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
                                 <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80">
                                   {t(feature.name)}
