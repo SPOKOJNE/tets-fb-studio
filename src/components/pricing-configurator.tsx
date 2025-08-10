@@ -53,45 +53,53 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   });
   
   const [recommendedPlan, setRecommendedPlan] = useState<PricingPlan>(pricingConfig.plans[0]);
-  const [isInteracting, setIsInteracting] = useState(false);
 
   useEffect(() => {
-    if (isInteracting) return;
-    
-    const newRecommendedPlan = getPlanByValues(values);
+    const currentPlan = getPlanByValues(values);
+    setRecommendedPlan(currentPlan);
+
+    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === currentPlan.id);
     const oldPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
-    const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
 
-    if (newPlanIndex > oldPlanIndex) {
-      const targetPlan = newRecommendedPlan;
-      let newValues = { ...values };
+    // Sync upwards only if the new plan is higher than the previous one
+    if (currentPlanIndex > oldPlanIndex) {
+        let newValues = { ...values };
+        
+        const planFeatures = currentPlan.features;
 
-      // Get minimum requirements for the target plan
-      const planWords = wordSteps[newPlanIndex];
-      const planConversations = conversationSteps[newPlanIndex];
-      const planLanguages = languageSteps[newPlanIndex];
-      
-      const planIncludesPdfWord = targetPlan.features.pdf === true || targetPlan.features.word === true;
-      const planIncludesExcelWeb = targetPlan.features.excel === true || targetPlan.features.web_extract === true;
-      const planIncludesIntegrations = targetPlan.features.erp_crm !== false || targetPlan.features.whatsapp === true;
-      const planIncludesVoice = targetPlan.features.stt === true || targetPlan.features.tts === true;
-      
-      // Update sliders
-      if (planWords && planWords > newValues.words) newValues.words = planWords;
-      if (planConversations && planConversations > newValues.conversations) newValues.conversations = planConversations;
-      if (planLanguages && planLanguages > newValues.languages) newValues.languages = planLanguages;
+        const syncValue = (key: keyof ConfiguratorValues, steps: number[], featureValue: TranslationKey) => {
+            const featureString = t(featureValue);
+            const requiredValue = parseInt(featureString.replace(/\D/g, ''));
+            if (!isNaN(requiredValue) && (newValues[key] as number) < requiredValue) {
+                (newValues[key] as number) = requiredValue;
+            } else if (featureString.toLowerCase().includes('unlimited') || featureString.toLowerCase().includes('bez limitu')) {
+                 (newValues[key] as number) = steps[steps.length - 1];
+            }
+        }
 
-      // Update switches based on new plan
-      if (planIncludesPdfWord && !newValues.pdfWord) newValues.pdfWord = true;
-      if (planIncludesExcelWeb && !newValues.excelWeb) newValues.excelWeb = true;
-      if (planIncludesIntegrations && !newValues.integrations) newValues.integrations = true;
-      if (planIncludesVoice && !newValues.voice) newValues.voice = true;
-      
-      setValues(newValues);
+        syncValue('words', wordSteps, planFeatures.words as TranslationKey);
+        syncValue('conversations', conversationSteps, planFeatures.conversations as TranslationKey);
+        syncValue('languages', languageSteps, planFeatures.languages as TranslationKey);
+        
+        newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
+        newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
+        newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
+        newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
+
+        setValues(newValues);
+    } else {
+         // Sync downwards for switches if sliders are moved down
+         let newValues = { ...values };
+         const planFeatures = currentPlan.features;
+         newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
+         newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
+         newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
+         newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
+         setValues(newValues);
     }
-    setRecommendedPlan(newRecommendedPlan);
 
-  }, [values, recommendedPlan.id, isInteracting]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [values.words, values.conversations, values.languages, values.pdfWord, values.excelWeb, values.integrations, values.voice]);
   
   const handleValueChange = (newValues: Partial<ConfiguratorValues>) => {
     setValues(prev => ({ ...prev, ...newValues }));
@@ -129,8 +137,6 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     step={1} 
                     value={[wordStepIndex]} 
                     onValueChange={(val) => handleValueChange({ words: wordSteps[val[0]] })} 
-                    onValueCommit={() => setIsInteracting(false)}
-                    onPointerDown={() => setIsInteracting(true)}
                     className="mt-2"
                 />
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
@@ -150,8 +156,6 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     step={1} 
                     value={[conversationStepIndex]} 
                     onValueChange={(val) => handleValueChange({ conversations: conversationSteps[val[0]] })} 
-                    onValueCommit={() => setIsInteracting(false)}
-                    onPointerDown={() => setIsInteracting(true)}
                     className="mt-2"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
@@ -171,8 +175,6 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     step={1} 
                     value={[languageStepIndex]} 
                     onValueChange={(val) => handleValueChange({ languages: languageSteps[val[0]] })} 
-                    onValueCommit={() => setIsInteracting(false)}
-                    onPointerDown={() => setIsInteracting(true)}
                     className="mt-2"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
@@ -186,7 +188,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         </div>
         {/* Switches */}
         <div className="space-y-4">
-             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
+            <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="pdf-word-switch" className="flex-1 text-sm">{t('pricing.configurator.pdf_word_description')}</Label>
                 <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={(checked) => handleValueChange({ pdfWord: checked })} />
             </div>
