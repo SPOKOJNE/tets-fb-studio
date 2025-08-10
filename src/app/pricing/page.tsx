@@ -37,7 +37,7 @@ export default function PricingPage() {
     return Math.max(...pricingConfig.plans.map(calculateSavings));
   };
 
-  const renderFeatureValue = (value: TranslationKey | boolean) => {
+  const renderFeatureValue = (featureId: string, value: TranslationKey | boolean) => {
     if (typeof value === 'boolean') {
       if (featureDisplayConfig.style === 'emojis') {
         const emoji = value ? featureDisplayConfig.emojis.included : featureDisplayConfig.emojis.excluded;
@@ -48,6 +48,16 @@ export default function PricingPage() {
         ? <Check className={cn("text-primary", featureDisplayConfig.size)} /> 
         : <X className={cn("text-muted-foreground", featureDisplayConfig.size)} />;
     }
+
+    if (featureId === 'erp_crm' && (value === 'pricing.values.erp_crm_pro' || value === 'pricing.values.erp_crm_premium')) {
+      return (
+        <div className="flex items-center gap-1.5">
+          <span>{t(value)}</span>
+          <InfoTooltip text="pricing.values.yearly_payment_tooltip" />
+        </div>
+      );
+    }
+    
     return t(value);
   }
 
@@ -206,7 +216,7 @@ export default function PricingPage() {
                                 {pricingConfig.plans.map(plan => (
                                     <div key={`${plan.id}-${feature.id}`} className={cn("min-h-[2rem] flex justify-center items-center p-2 border-t md:border-t-0 md:border-l text-sm", plan.highlight && "bg-primary/5")}>
                                       <span className="md:hidden font-semibold mr-2">{t(feature.name)}: </span>
-                                      {renderFeatureValue(plan.features[feature.id])}
+                                      {renderFeatureValue(feature.id, plan.features[feature.id])}
                                     </div>
                                 ))}
                            </div>
