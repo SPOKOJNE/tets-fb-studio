@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe, Zap, X, Info } from "lucide-react";
+import { Check, Bot, Globe, Zap, X, Info, Settings2 } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig, SubFeature } from "@/config/pricing";
 import {
@@ -18,9 +18,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
 import { ChatBuilderLogo } from "@/components/icons";
+import { PricingConfigurator } from "@/components/pricing-configurator";
 
 export default function PricingPage() {
   const { t, language, setLanguage } = useLanguage();
@@ -68,15 +70,16 @@ export default function PricingPage() {
     return `${formattedPrice} €`;
   };
 
-  const InfoTooltip = ({ text }: { text: TranslationKey | undefined }) => {
-    if (!text) return null;
+  const InfoTooltip = ({ text, subFeature }: { text: TranslationKey | undefined, subFeature?: SubFeature }) => {
+    const tooltipText = text || subFeature?.tooltipKey;
+    if (!tooltipText) return null;
     return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Info className="h-3.5 w-3.5 text-primary/70 cursor-pointer" />
       </TooltipTrigger>
       <TooltipContent side="right" className="max-w-[250px] bg-tooltip-bg border-primary/30 text-foreground text-xs font-normal">
-        <p>{t(text)}</p>
+        <p>{t(tooltipText)}</p>
         <TooltipArrow className="fill-tooltip-bg" width={16} height={8} />
       </TooltipContent>
     </Tooltip>
@@ -152,6 +155,23 @@ export default function PricingPage() {
                 </span>
               </Label>
             </div>
+             <div className="mt-8">
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Button size="lg" variant="outline" className="bg-primary/10 border-primary/30 hover:bg-primary/20">
+                            <Settings2 className="mr-2 h-5 w-5" />
+                            {t("pricing.configurator.cta_button")}
+                        </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-2xl">
+                        <DialogHeader>
+                            <DialogTitle>{t("pricing.configurator.modal_title")}</DialogTitle>
+                            <DialogDescription>{t("pricing.configurator.modal_description")}</DialogDescription>
+                        </DialogHeader>
+                        <PricingConfigurator billingCycle={billingCycle} />
+                    </DialogContent>
+                </Dialog>
+            </div>
           </div>
         </section>
 
@@ -213,7 +233,7 @@ export default function PricingPage() {
                            <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
                                 <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80">
                                   {t(feature.name)}
-                                  <InfoTooltip text={feature.tooltipKey} />
+                                  <InfoTooltip text={undefined} subFeature={feature} />
                                 </div>
                                 {pricingConfig.plans.map(plan => (
                                     <div key={`${plan.id}-${feature.id}`} className={cn("min-h-[2rem] flex justify-center items-center p-2 border-t md:border-t-0 md:border-l text-sm", plan.highlight && "bg-primary/5")}>

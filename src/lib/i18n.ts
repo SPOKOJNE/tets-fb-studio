@@ -209,7 +209,23 @@ const en = {
   "pricing.tooltips.integration_emails": "Connect the chatbot to your email to handle inquiries.",
   "pricing.tooltips.integration_erp_crm": "Integrate the chatbot with your existing ERP or CRM systems.",
   "pricing.tooltips.integration_whatsapp": "Connect the chatbot to WhatsApp for customer communication.",
-  "pricing.tooltips.integration_messenger": "Connect the chatbot to Facebook Messenger for customer communication."
+  "pricing.tooltips.integration_messenger": "Connect the chatbot to Facebook Messenger for customer communication.",
+
+  // Pricing Configurator
+  "pricing.configurator.cta_button": "Help me choose a plan",
+  "pricing.configurator.modal_title": "Plan Configurator",
+  "pricing.configurator.modal_description": "Adjust the sliders and options to find the best plan for your needs.",
+  "pricing.configurator.advanced_files_label": "Advanced File Uploads",
+  "pricing.configurator.advanced_files_description": "Includes PDF, Word, and Excel files.",
+  "pricing.configurator.integrations_label": "External Integrations",
+  "pricing.configurator.integrations_description": "Includes Emails, ERP/CRM, and messaging apps.",
+  "pricing.configurator.voice_label": "Voice Communication",
+  "pricing.configurator.voice_description": "Includes Voice Input (STT) and Voice Output (TTS).",
+  "pricing.configurator.recommendation_title": "Recommended Plan",
+  "pricing.configurator.includes_words": "Includes up to {{count}} words",
+  "pricing.configurator.includes_conversations": "Includes up to {{count}} conversations",
+  "pricing.configurator.includes_advanced_files": "Includes advanced file uploads",
+  "pricing.configurator.includes_integrations": "Includes external integrations"
 };
 
 const sk: typeof en = {
@@ -408,9 +424,9 @@ const sk: typeof en = {
   
   "pricing.tooltips.reporting_management": "Funkcie súvisiace s monitorovaním a správou výkonnosti chatbota.",
   "pricing.tooltips.reporting_management_usage_graph": "Vizuálne znázornenie štatistík používania chatbota v čase.",
-  "pricing.tooltips.reporting_management_conversation_log": "Prístup k záznamu nedávnych konverzácií na kontrolu a analýzu.",
-  "pricing.tooltips.reporting_management_full_communication_archive": "Kompletný archív všetkých konverzácií pre účely súladu a hĺbkovej analýzy.",
-  "pricing.tooltips.reporting_management_customer_ratings": "Zbierajte a prezerajte si hodnotenia a spätnú väzbu od používateľov o ich konverzačných skúsenostiach.",
+  "pricing.tooltips.reporting_management_conversation_log": "Prístup k stručnému prehľadu (čas, trvanie, počet správ) uskutočnených konverzácií.",
+  "pricing.tooltips.reporting_management_full_communication_archive": "Kompletný záznam všetkých konverzácií pre účely hĺbkovej analýzy.",
+  "pricing.tooltips.reporting_management_customer_ratings": "Zbierajte od používateľov spätnú väzbu o ich skúsenostiach s AI chatbotom.",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
   "pricing.tooltips.support_ai": "Získajte pomoc a rady od nášho dedikovaného AI chatbota podpory.",
@@ -423,10 +439,24 @@ const sk: typeof en = {
   "pricing.tooltips.integration_emails": "Prepojte chatbota so svojím e-mailom na spracovanie dopytov.",
   "pricing.tooltips.integration_erp_crm": "Integrujte chatbota s vašimi existujúcimi systémami ERP alebo CRM.",
   "pricing.tooltips.integration_whatsapp": "Prepojte chatbota s aplikáciou WhatsApp na komunikáciu so zákazníkmi.",
-  "pricing.tooltips.integration_messenger": "Prepojte chatbota s aplikáciou Facebook Messenger na komunikáciu so zákazníkmi."
+  "pricing.tooltips.integration_messenger": "Prepojte chatbota s aplikáciou Facebook Messenger na komunikáciu so zákazníkmi.",
+
+  // Pricing Configurator
+  "pricing.configurator.cta_button": "Pomôžte mi vybrať balíček",
+  "pricing.configurator.modal_title": "Konfigurátor balíčkov",
+  "pricing.configurator.modal_description": "Upravte posuvníky a možnosti, aby ste našli najlepší balíček pre vaše potreby.",
+  "pricing.configurator.advanced_files_label": "Pokročilé nahrávanie súborov",
+  "pricing.configurator.advanced_files_description": "Zahŕňa súbory PDF, Word a Excel.",
+  "pricing.configurator.integrations_label": "Externé integrácie",
+  "pricing.configurator.integrations_description": "Zahŕňa emaily, ERP/CRM a chatovacie aplikácie.",
+  "pricing.configurator.voice_label": "Hlasová komunikácia",
+  "pricing.configurator.voice_description": "Zahŕňa hlasový vstup (STT) a hlasový výstup (TTS).",
+  "pricing.configurator.recommendation_title": "Odporúčaný balíček",
+  "pricing.configurator.includes_words": "Zahŕňa až {{count}} slov",
+  "pricing.configurator.includes_conversations": "Zahŕňa až {{count}} konverzácií",
+  "pricing.configurator.includes_advanced_files": "Zahŕňa pokročilé nahrávanie súborov",
+  "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie"
 };
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
-
-    
