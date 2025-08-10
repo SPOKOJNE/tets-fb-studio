@@ -62,9 +62,10 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     return pricingConfig.plans[0];
   }, [values]);
 
-  const formatNumber = (num: number, isWordSlider: boolean = false) => {
-    if (isWordSlider && num >= 50000) return t('pricing.values.knowledge_base_premium');
-    if (num >= 50000) return t('pricing.values.knowledge_base_premium');
+  const formatNumber = (num: number, type: 'words' | 'conversations' | 'languages') => {
+    if (type === 'words' && num >= 50000) return t('pricing.values.knowledge_base_premium_short');
+    if (type === 'conversations' && num >= 5000) return t('pricing.values.knowledge_base_premium_short');
+    if (type === 'languages' && num >= 10) return t('pricing.values.knowledge_base_premium_short');
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
@@ -75,9 +76,9 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     return `${formattedPrice} €`;
   };
   
-  const monthlyPrice = recommendedPlan.price.monthly;
-  const yearlyPrice = recommendedPlan.price.yearly;
   const wordStepIndex = wordSteps.indexOf(values.words);
+  const conversationStepIndex = conversationSteps.indexOf(values.conversations);
+  const languageStepIndex = languageSteps.indexOf(values.languages);
 
   return (
     <div className="space-y-6 pt-4">
@@ -85,7 +86,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         {/* Sliders */}
         <div className="space-y-8">
             <div>
-                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words, true)}</span></Label>
+                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words_long')}: <span className="font-bold text-primary">{formatNumber(values.words, 'words')}</span></Label>
                 <Slider 
                     id="words-slider" 
                     min={0} 
@@ -98,18 +99,48 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {wordSteps.map((step, index) => (
                         <span key={step} className={cn("cursor-pointer flex-1 text-center", wordStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, words: step }))}>
-                            {formatNumber(step, true)}
+                            {formatNumber(step, 'words')}
                         </span>
                     ))}
                 </div>
             </div>
             <div>
-                <Label htmlFor="conversations-slider">{t('pricing.features.chatbot_communication.conversations')}: <span className="font-bold text-primary">{formatNumber(values.conversations)}</span></Label>
-                <Slider id="conversations-slider" min={0} max={conversationSteps.length - 1} step={1} value={[conversationSteps.indexOf(values.conversations)]} onValueChange={handleSliderChange('conversations', conversationSteps)} />
+                <Label htmlFor="conversations-slider">{t('pricing.features.chatbot_communication.conversations')}: <span className="font-bold text-primary">{formatNumber(values.conversations, 'conversations')}</span></Label>
+                <Slider 
+                    id="conversations-slider" 
+                    min={0} 
+                    max={conversationSteps.length - 1} 
+                    step={1} 
+                    value={[conversationStepIndex]} 
+                    onValueChange={handleSliderChange('conversations', conversationSteps)} 
+                    className="mt-2"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground mt-2">
+                    {conversationSteps.map((step, index) => (
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", conversationStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, conversations: step }))}>
+                            {formatNumber(step, 'conversations')}
+                        </span>
+                    ))}
+                </div>
             </div>
             <div>
-                <Label htmlFor="languages-slider">{t('pricing.features.chatbot_communication.languages')}: <span className="font-bold text-primary">{values.languages}</span></Label>
-                <Slider id="languages-slider" min={0} max={languageSteps.length - 1} step={1} value={[languageSteps.indexOf(values.languages)]} onValueChange={handleSliderChange('languages', languageSteps)} />
+                <Label htmlFor="languages-slider">{t('pricing.features.chatbot_communication.languages')}: <span className="font-bold text-primary">{formatNumber(values.languages, 'languages')}</span></Label>
+                <Slider 
+                    id="languages-slider" 
+                    min={0} 
+                    max={languageSteps.length - 1} 
+                    step={1} 
+                    value={[languageStepIndex]} 
+                    onValueChange={handleSliderChange('languages', languageSteps)} 
+                    className="mt-2"
+                />
+                <div className="flex justify-between text-xs text-muted-foreground mt-2">
+                    {languageSteps.map((step, index) => (
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", languageStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, languages: step }))}>
+                            {formatNumber(step, 'languages')}
+                        </span>
+                    ))}
+                </div>
             </div>
         </div>
         {/* Switches */}
@@ -139,7 +170,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
       </div>
 
       <div className="pt-4">
-        <Card className={cn("border-2 transition-all", recommendedPlan.highlight ? 'border-primary shadow-primary/20 shadow-lg' : 'border-border')}>
+        <Card className="border-2 border-primary shadow-primary/20 shadow-lg transition-all">
           <CardHeader>
             <CardTitle className="flex items-center justify-between">
                 <div>
@@ -148,7 +179,12 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 </div>
                  <div className="text-right">
                     <p className="text-2xl font-bold">{formatPrice(billingCycle === 'monthly' ? recommendedPlan.price.monthly : recommendedPlan.price.yearly)}<span className="text-sm font-normal text-muted-foreground">/{t(billingCycle === 'monthly' ? "pricing.month" : "pricing.year")}</span></p>
-                    <p className="text-base font-bold text-muted-foreground">{formatPrice(billingCycle === 'monthly' ? recommendedPlan.price.yearly : recommendedPlan.price.monthly)}<span className="text-sm font-normal">/{t(billingCycle === 'monthly' ? "pricing.year" : "pricing.month")}</span></p>
+                    {billingCycle === 'monthly' && (
+                         <p className="text-sm font-bold text-muted-foreground">{t('pricing.configurator.yearly_price', { price: formatPrice(recommendedPlan.price.yearly) })}</p>
+                    )}
+                     {billingCycle === 'yearly' && (
+                         <p className="text-sm font-bold text-muted-foreground">{t('pricing.configurator.monthly_price', { price: formatPrice(recommendedPlan.price.monthly) })}</p>
+                    )}
                 </div>
             </CardTitle>
           </CardHeader>
@@ -157,11 +193,11 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
             <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-green-500" />
-                    <span>{t('pricing.configurator.includes_words', {count: formatNumber(values.words)})}</span>
+                    <span>{t('pricing.configurator.includes_words', {count: formatNumber(values.words, 'words')})}</span>
                 </li>
                 <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-green-500" />
-                    <span>{t('pricing.configurat_conversations', {count: formatNumber(values.conversations)})}</span>
+                    <span>{t('pricing.configurat_conversations', {count: formatNumber(values.conversations, 'conversations')})}</span>
                 </li>
                  {values.advancedFiles && (
                     <li className="flex items-center gap-2">

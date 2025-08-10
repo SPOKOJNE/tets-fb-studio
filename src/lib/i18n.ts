@@ -106,6 +106,7 @@ const en = {
   
   "pricing.features.knowledge_base": "Knowledge Base",
   "pricing.features.knowledge_base.words": "Number of words",
+  "pricing.features.knowledge_base.words_long": "Number of words in knowledge base",
   "pricing.features.knowledge_base.copy_paste": "Text Copy/Paste",
   "pricing.features.knowledge_base.txt": "TXT documents",
   "pricing.features.knowledge_base.pdf": "PDF documents",
@@ -148,6 +149,7 @@ const en = {
   "pricing.values.knowledge_base_medium": "Up to 10,000 words",
   "pricing.values.knowledge_base_pro": "Up to 30,000 words",
   "pricing.values.knowledge_base_premium": "Unlimited",
+  "pricing.values.knowledge_base_premium_short": "Unlimited",
   "pricing.values.conversations_basic": "300",
   "pricing.values.conversations_medium": "1,000",
   "pricing.values.conversations_pro": "3,000",
@@ -226,7 +228,9 @@ const en = {
   "pricing.configurat_conversations": "Includes up to {{count}} conversations",
   "pricing.configurator.includes_advanced_files": "Includes advanced file uploads",
   "pricing.configurator.includes_integrations": "Includes external integrations",
-  "pricing.configurator.includes_voice": "Includes voice communication"
+  "pricing.configurator.includes_voice": "Includes voice communication",
+  "pricing.configurator.yearly_price": "Yearly price: {{price}}",
+  "pricing.configurator.monthly_price": "Monthly price: {{price}}"
 };
 
 const sk: typeof en = {
@@ -337,6 +341,7 @@ const sk: typeof en = {
 
   "pricing.features.knowledge_base": "Znalostná báza chatbota",
   "pricing.features.knowledge_base.words": "Počet slov",
+  "pricing.features.knowledge_base.words_long": "Počet slov znalostnej bázy",
   "pricing.features.knowledge_base.copy_paste": "Text + Copy/Paste",
   "pricing.features.knowledge_base.txt": "TXT dokumenty",
   "pricing.features.knowledge_base.pdf": "PDF dokumenty",
@@ -379,6 +384,7 @@ const sk: typeof en = {
   "pricing.values.knowledge_base_medium": "Do 10 000 slov",
   "pricing.values.knowledge_base_pro": "Do 30 000 slov",
   "pricing.values.knowledge_base_premium": "Bez limitu",
+  "pricing.values.knowledge_base_premium_short": "Bez limitu",
   "pricing.values.conversations_basic": "300",
   "pricing.values.conversations_medium": "1 000",
   "pricing.values.conversations_pro": "3 000",
@@ -457,7 +463,9 @@ const sk: typeof en = {
   "pricing.configurat_conversations": "Zahŕňa až {{count}} konverzácií",
   "pricing.configurator.includes_advanced_files": "Zahŕňa pokročilé nahrávanie súborov",
   "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie",
-  "pricing.configurator.includes_voice": "Zahŕňa hlasovú komunikáciu"
+  "pricing.configurator.includes_voice": "Zahŕňa hlasovú komunikáciu",
+  "pricing.configurator.yearly_price": "Ročná cena: {{price}}",
+  "pricing.configurator.monthly_price": "Mesačná cena: {{price}}"
 };
 
 export const translations = { en, sk };
