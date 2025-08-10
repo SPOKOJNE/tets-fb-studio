@@ -58,7 +58,7 @@ export default function PricingPage() {
         <nav className="flex items-center gap-4">
            <div className="flex items-center gap-2">
            <Globe className="h-4 w-4 text-muted-foreground" />
-            <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'sk')}>
+            <Select value={language} onValuechange={(value) => setLanguage(value as 'en' | 'sk')}>
                 <SelectTrigger className="w-auto text-xs h-8">
                     <SelectValue placeholder={t('language')} />
                 </SelectTrigger>
@@ -165,9 +165,10 @@ export default function PricingPage() {
                             <div className="flex-1">
                                 {pricingFeatures.map((category) => (
                                     <div key={category.id} className="md:border-t">
-                                        <div className="h-12 bg-transparent md:bg-secondary/30 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
+                                        <div className="h-12 bg-transparent flex items-center p-4 font-bold text-lg md:hidden">{t(category.name)}</div>
+                                        <div className="md:hidden h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">&nbsp;</div>
                                         {category.features.map((feature) => (
-                                        <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
+                                        <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-t-0">
                                             <span className="md:hidden font-semibold">{t(feature.name)}</span>
                                             <span className="text-sm">{renderFeatureValue(plan.features[feature.id])}</span>
                                         </div>
@@ -192,4 +193,3 @@ export default function PricingPage() {
       </footer>
     </div>
   );
-}
