@@ -5,7 +5,7 @@ import { AppProvider } from '@/context/app-context';
 import { LanguageProvider } from '@/hooks/use-language';
 
 export const metadata: Metadata = {
-  title: 'ChatBuilder',
+  title: 'AI ChatBuilder',
   description: 'Build, train, and deploy your custom chatbot.',
 };
 

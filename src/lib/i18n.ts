@@ -11,7 +11,7 @@ const en = {
   "pricing": "Pricing",
 
   // Landing Page
-  "landing.header.title": "ChatBuilder",
+  "landing.header.title": "AI ChatBuilder",
   "landing.hero.title": "Create an AI Chatbot with your knowledge base in a few clicks",
   "landing.hero.subtitle": "Increase customer engagement and automate support with our easy-to-use chatbot builder.",
   "landing.hero.cta_button": "Create AI Chatbot",
@@ -33,13 +33,13 @@ const en = {
   "landing.features.card2_content": "Save time and resources by automating repetitive tasks like data collection, scheduling, and answering frequently asked questions.",
   "landing.features.card3_title": "Increased Sales",
   "landing.features.card3_content": "Guide users through the buying process, offer personalized recommendations, and increase conversions.",
-  "landing.footer.copyright": "© 2024 ChatBuilder. All rights reserved.",
+  "landing.footer.copyright": "© 2024 AI ChatBuilder. All rights reserved.",
 
   // Sidebar
   "sidebar.dashboard": "Dashboard",
   "sidebar.knowledge_base": "Knowledge Base",
   "sidebar.settings": "Settings",
-  "sidebar.build_info": "v1.0.0 - ChatBuilder",
+  "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
   
   // Knowledge Base Manager
   "knowledge_base.title": "Knowledge Base",
@@ -147,7 +147,7 @@ const sk: typeof en = {
   "pricing": "Ceny",
 
   // Landing Page
-  "landing.header.title": "ChatBuilder",
+  "landing.header.title": "AI ChatBuilder",
   "landing.hero.title": "Vytvorte si AI Chatbota pre svoje podnikanie!",
   "landing.hero.subtitle": "Predávajte, získavajte leady, odpovedajte zákazníkom, odbremeňte podporu! To všetko na základej vašej znalostnej bázy a nepretržite 24/7.",
   "landing.hero.cta_button": "Vytvoriť AI Chatbota",
@@ -169,14 +169,14 @@ const sk: typeof en = {
   "landing.features.card2_content": "Zverte opakované úlohy umelej inteligencii. Zozbiera dáta klientov, odpovie im na otázky, naplánuje stretnutia, posunie zložitejšie úlohy na podporu.",
   "landing.features.card3_title": "Automatizujte predaje",
   "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal vašich návštevníkov nákupným procesom. Ponúkne im produkty a dá im odporúčania na základe vašej znalostnej DB a komunikácie s nimi.",
-  "landing.footer.copyright": "© 2024 ChatBuilder. Všetky práva vyhradené.",
+  "landing.footer.copyright": "© 2024 AI ChatBuilder. Všetky práva vyhradené.",
 
 
   // Sidebar
   "sidebar.dashboard": "Prihlásiť sa",
   "sidebar.knowledge_base": "Báza znalostí",
   "sidebar.settings": "Nastavenia",
-  "sidebar.build_info": "v1.0.0 - ChatBuilder",
+  "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
 
   // Knowledge Base Manager
   "knowledge_base.title": "Báza znalostí",
@@ -231,7 +231,7 @@ const sk: typeof en = {
   "pricing.cta_button": "Začať",
   "pricing.most_popular": "Najpopulárnejší",
   "pricing.free_trial.title": "Vyskúšajte zadarmo",
-  "pricing.free_trial.description": "Vygenerujte si AI Chatbota zadarmo a vyskúšajte si ho počas 7 dní, alebo 20 konverzácií, podľa toho čo nastane skôr. Nemusíte zadávať číslo kreditnej karty.",
+  "pricing.free_trial.description": "Vygenerujte si AI Chatbota zadarmo a skúšajte ho počas 7 dní, alebo 30 konverzácií. Nemusíte zadávať číslo kreditnej karty.",
   "pricing.basic.name": "Basic",
   "pricing.basic.description": "Ak v online začínate",
   "pricing.medium.name": "Medium",
