@@ -125,7 +125,7 @@ export default function PricingPage() {
                         <div key={category.id}>
                             <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
                              {category.features.map((feature) => (
-                                <div key={feature.id} className="h-16 flex items-center font-semibold text-sm p-4 border-t text-muted-foreground">
+                                <div key={feature.id} className="h-8 flex items-center font-semibold text-xs p-4 border-t text-muted-foreground/80">
                                     {t(feature.name)}
                                 </div>
                             ))}
@@ -136,7 +136,7 @@ export default function PricingPage() {
                 {/* Plan Columns */}
                 {pricingConfig.plans.map((plan, index) => (
                     <div key={plan.id} className={cn("col-span-1 flex flex-col border-b md:border-b-0 md:border-l", plan.highlight && "bg-primary/5")}>
-                        <div className="relative p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-secondary/50">
+                        <div className="relative p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-transparent">
                              {plan.highlight && (
                                 <div className="absolute -top-3 right-1/2 translate-x-1/2">
                                     <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
@@ -167,7 +167,7 @@ export default function PricingPage() {
                                     <div key={category.id} className="md:border-t">
                                         <div className="md:hidden h-12 bg-secondary/30 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
                                         {category.features.map((feature) => (
-                                        <div key={feature.id} className="h-16 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
+                                        <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
                                             <span className="md:hidden font-semibold">{t(feature.name)}</span>
                                             <span className="text-sm">{renderFeatureValue(plan.features[feature.id])}</span>
                                         </div>
