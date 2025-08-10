@@ -65,7 +65,23 @@ export default function PricingPage() {
         </nav>
       </header>
       <main className="flex-1">
-        <section className="w-full py-12 md:py-24 lg:pb-16 lg:pt-32">
+        <section className="w-full py-12">
+          <div className="container px-4 md:px-6">
+            <Card className="bg-primary/10 border-primary/50 border-2 shadow-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Zap className="w-8 h-8 text-primary" />
+                  {t("pricing.free_trial.title")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg text-muted-foreground">{t("pricing.free_trial.description")}</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="w-full pt-12 md:pt-16 lg:pt-24 lg:pb-16">
           <div className="container px-4 md:px-6 text-center">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
               {t("pricing.title")}
@@ -87,22 +103,6 @@ export default function PricingPage() {
                 </span>
               </Label>
             </div>
-          </div>
-        </section>
-
-        <section className="w-full pb-12">
-          <div className="container px-4 md:px-6">
-            <Card className="bg-primary/10 border-primary/50 border-2 shadow-lg">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-2xl">
-                  <Zap className="w-8 h-8 text-primary" />
-                  {t("pricing.free_trial.title")}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-lg text-muted-foreground">{t("pricing.free_trial.description")}</p>
-              </CardContent>
-            </Card>
           </div>
         </section>
 
