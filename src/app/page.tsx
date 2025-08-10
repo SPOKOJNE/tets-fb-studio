@@ -17,7 +17,7 @@ export default function LandingPage() {
           <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
         </div>
         <nav className="flex gap-4">
-          <Button variant="ghost" asChild>
+          <Button asChild>
             <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
           </Button>
         </nav>

@@ -82,21 +82,21 @@ const sk: typeof en = {
 
   // Landing Page
   "landing.header.title": "ChatBuilder",
-  "landing.hero.title": "Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov",
-  "landing.hero.subtitle": "Zvýšte angažovanosť zákazníkov a automatizujte podporu s naším ľahko použiteľným nástrojom na tvorbu chatbotov.",
+  "landing.hero.title": "Vlastný AI Chatbot na pár klikov",
+  "landing.hero.subtitle": "Predávajte, získavajte leady, odpovedajte zákazníkom, odbremeňte podporu! To všetko na základej vašej znalostnej bázy a nepretržite 24/7.",
   "landing.hero.cta_button": "Vytvoriť AI Chatbota",
-  "landing.features.title": "Výhody AI Chatbota pre vaše podnikanie",
-  "landing.features.card1_title": "Okamžité odpovede",
-  "landing.features.card1_content": "Poskytnite zákazníkom 24/7 podporu a okamžite odpovedajte na ich otázky, čím sa zvýši spokojnosť a udržanie zákazníkov.",
-  "landing.features.card2_title": "Automatizácia úloh",
-  "landing.features.card2_content": "Ušetrite čas a zdroje automatizáciou opakujúcich sa úloh, ako je zhromažďovanie údajov, plánovanie a odpovedanie na často kladené otázky.",
-  "landing.features.card3_title": "Zvýšenie predaja",
-  "landing.features.card3_content": "Sprievodca používateľov cez nákupný proces, ponúkanie personalizovaných odporúčaní a zvýšenie konverzií.",
+  "landing.features.title": "Podporte svoje podnikanie",
+  "landing.features.card1_title": "Zvýšte spokojnosť zákazníkov",
+  "landing.features.card1_content": "Vytvorte AI Chatbota, vložte ho na svoju stránku a nechajte ho odpovedať zákazníkom aj mimo pracovnú dobu.",
+  "landing.features.card2_title": "Ušetrite čas a peniaze",
+  "landing.features.card2_content": "Zverte riešenie opakujúcich sa úloh umelej inteligencii. Zozbiera dáta klientov, odpovie na ich otázky, naplánuje stretnutia, posunie zložitejšie úlohy na podporu.",
+  "landing.features.card3_title": "Automatizujte predaje",
+  "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal návštevníkov nákupným procesom. Ponúkne im produkty a odporúčania na základe komunikácie s nimi.",
   "landing.footer.copyright": "© 2024 ChatBuilder. Všetky práva vyhradené.",
 
 
   // Sidebar
-  "sidebar.dashboard": "Nástenka",
+  "sidebar.dashboard": "Prihlásiť sa",
   "sidebar.knowledge_base": "Báza znalostí",
   "sidebar.settings": "Nastavenia",
   "sidebar.build_info": "v1.0.0 - ChatBuilder",
