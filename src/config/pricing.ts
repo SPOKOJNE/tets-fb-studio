@@ -1,5 +1,5 @@
 
-import { TranslationKey } from "@/lib/i12n";
+import { TranslationKey } from "@/lib/i18n";
 
 export type FeatureDisplayConfig = {
   style: 'icons' | 'emojis';
@@ -14,8 +14,8 @@ export const featureDisplayConfig: FeatureDisplayConfig = {
   style: 'emojis', // 'icons' or 'emojis'
   size: 'h-6 w-6', // e.g., 'h-5 w-5', 'h-6 w-6'
   emojis: {
-    included: '✅',
-    excluded: '❌'
+    included: '😊',
+    excluded: '😔'
   }
 };
 
