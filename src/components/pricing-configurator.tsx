@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -62,8 +62,9 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
       : price.toString();
     return `${formattedPrice} €`;
   };
-
-  const price = billingCycle === 'monthly' ? recommendedPlan.price.monthly : recommendedPlan.price.yearly;
+  
+  const monthlyPrice = recommendedPlan.price.monthly;
+  const yearlyPrice = recommendedPlan.price.yearly;
 
   return (
     <div className="space-y-6 pt-4">
@@ -71,16 +72,16 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         {/* Sliders */}
         <div className="space-y-8">
             <div>
-                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words)}+</span></Label>
-                <Slider id="words-slider" min={0} max={wordSteps.length - 1} step={1} defaultValue={[0]} onValueChange={handleSliderChange('words', wordSteps)} />
+                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words)}</span></Label>
+                <Slider id="words-slider" min={0} max={wordSteps.length - 1} step={1} defaultValue={[wordSteps.indexOf(values.words)]} onValueChange={handleSliderChange('words', wordSteps)} />
             </div>
             <div>
-                <Label htmlFor="conversations-slider">{t('pricing.features.chatbot_communication.conversations')}: <span className="font-bold text-primary">{formatNumber(values.conversations)}+</span></Label>
-                <Slider id="conversations-slider" min={0} max={conversationSteps.length - 1} step={1} defaultValue={[0]} onValueChange={handleSliderChange('conversations', conversationSteps)} />
+                <Label htmlFor="conversations-slider">{t('pricing.features.chatbot_communication.conversations')}: <span className="font-bold text-primary">{formatNumber(values.conversations)}</span></Label>
+                <Slider id="conversations-slider" min={0} max={conversationSteps.length - 1} step={1} defaultValue={[conversationSteps.indexOf(values.conversations)]} onValueChange={handleSliderChange('conversations', conversationSteps)} />
             </div>
             <div>
                 <Label htmlFor="languages-slider">{t('pricing.features.chatbot_communication.languages')}: <span className="font-bold text-primary">{values.languages}</span></Label>
-                <Slider id="languages-slider" min={0} max={languageSteps.length - 1} step={1} defaultValue={[0]} onValueChange={handleSliderChange('languages', languageSteps)} />
+                <Slider id="languages-slider" min={0} max={languageSteps.length - 1} step={1} defaultValue={[languageSteps.indexOf(values.languages)]} onValueChange={handleSliderChange('languages', languageSteps)} />
             </div>
         </div>
         {/* Switches */}
@@ -117,9 +118,9 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     <p className="text-sm font-medium text-primary">{t('pricing.configurator.recommendation_title')}</p>
                     <p className="text-2xl">{t(recommendedPlan.name as TranslationKey)}</p>
                 </div>
-                <div className="text-right">
-                     <span className="text-3xl font-bold">{formatPrice(price)}</span>
-                     <span className="text-muted-foreground">/{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year")}</span>
+                 <div className="text-right">
+                    <p className="text-2xl font-bold">{formatPrice(monthlyPrice)}<span className="text-sm font-normal text-muted-foreground">/{t("pricing.month")}</span></p>
+                    <p className="text-base font-bold text-muted-foreground">{formatPrice(yearlyPrice)}<span className="text-sm font-normal">/{t("pricing.year")}</span></p>
                 </div>
             </CardTitle>
           </CardHeader>
@@ -146,6 +147,12 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                         <span>{t('pricing.configurator.includes_integrations')}</span>
                     </li>
                 )}
+                 {values.voice && (
+                    <li className="flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <span>{t('pricing.configurator.includes_voice')}</span>
+                    </li>
+                 )}
             </ul>
           </CardContent>
         </Card>

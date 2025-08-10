@@ -225,7 +225,8 @@ const en = {
   "pricing.configurator.includes_words": "Includes up to {{count}} words",
   "pricing.configurator.includes_conversations": "Includes up to {{count}} conversations",
   "pricing.configurator.includes_advanced_files": "Includes advanced file uploads",
-  "pricing.configurator.includes_integrations": "Includes external integrations"
+  "pricing.configurator.includes_integrations": "Includes external integrations",
+  "pricing.configurator.includes_voice": "Includes voice communication"
 };
 
 const sk: typeof en = {
@@ -455,7 +456,8 @@ const sk: typeof en = {
   "pricing.configurator.includes_words": "Zahŕňa až {{count}} slov",
   "pricing.configurator.includes_conversations": "Zahŕňa až {{count}} konverzácií",
   "pricing.configurator.includes_advanced_files": "Zahŕňa pokročilé nahrávanie súborov",
-  "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie"
+  "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie",
+  "pricing.configurator.includes_voice": "Zahŕňa hlasovú komunikáciu"
 };
 
 export const translations = { en, sk };
