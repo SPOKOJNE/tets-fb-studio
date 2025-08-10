@@ -117,36 +117,23 @@ export default function PricingPage() {
 
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
-                {/* Features Column */}
-                <div className="col-span-1 hidden md:block">
-                     <div className="h-12 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
-                    {pricingFeatures.map((category) => (
-                        <div key={category.id}>
-                            <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
-                             {category.features.map((feature) => (
-                                <div key={feature.id} className="h-8 flex items-center font-semibold text-xs p-4 border-t text-muted-foreground/80">
-                                    {t(feature.name)}
-                                </div>
-                            ))}
-                        </div>
-                    ))}
-                </div>
-
-                {/* Plan Columns */}
-                {pricingConfig.plans.map((plan) => (
-                    <div key={plan.id} className={cn("col-span-1 flex flex-col border-b md:border-b-0 md:border-l", plan.highlight && "bg-primary/5")}>
-                        <div className="relative p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-transparent">
+            <div className="border rounded-lg overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-5">
+                    {/* Empty cell for spacing */}
+                    <div className="hidden md:block"></div>
+                    {/* Plan Headers */}
+                    {pricingConfig.plans.map((plan) => (
+                        <div key={`${plan.id}-header`} className={cn("p-6 text-center border-b md:border-b-0 md:border-l relative", plan.highlight && "bg-primary/5")}>
                              {plan.highlight && (
-                                <div className="absolute -top-3 right-1/2 translate-x-1/2">
+                                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
                                     <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                         {t("pricing.most_popular")}
                                     </div>
                                 </div>
                             )}
                             <h3 className="text-xl font-bold">{t(plan.name)}</h3>
-                            <p className="text-sm text-muted-foreground mt-1">{t(plan.description)}</p>
-                            <div className="mt-4">
+                            <p className="text-sm text-muted-foreground mt-1 h-10">{t(plan.description)}</p>
+                             <div className="mt-4">
                                 <span className="text-4xl font-bold">
                                 €{billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly}
                                 </span>
@@ -160,28 +147,43 @@ export default function PricingPage() {
                                 )}
                             </div>
                         </div>
+                    ))}
+                </div>
 
-                        <div className="flex-1 flex flex-col">
-                            <div className="flex-1">
-                                {pricingFeatures.map((category) => (
-                                    <div key={category.id} className="md:border-t">
-                                        <div className="h-12 bg-transparent flex items-center p-4 font-bold text-lg md:hidden">{t(category.name)}</div>
-                                        <div className="md:hidden h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg md:bg-transparent">&nbsp;</div>
-                                        {category.features.map((feature) => (
-                                        <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-t-0">
-                                            <span className="md:hidden font-semibold">{t(feature.name)}</span>
-                                            <span className="text-sm">{renderFeatureValue(plan.features[feature.id])}</span>
-                                        </div>
-                                        ))}
+                {/* Features Table Body */}
+                {pricingFeatures.map((category) => (
+                    <div key={category.id}>
+                        {/* Category Header */}
+                        <div className="grid grid-cols-1 md:grid-cols-5 border-t">
+                             <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
+                             {pricingConfig.plans.map(plan => (
+                                 <div key={`${plan.id}-${category.id}`} className={cn("hidden md:block h-12 bg-secondary/50 border-l", plan.highlight && "bg-primary/5")}></div>
+                             ))}
+                        </div>
+                        {/* Features */}
+                        {category.features.map(feature => (
+                           <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
+                                <div className="min-h-[3rem] flex items-center font-semibold text-xs p-4 text-muted-foreground/80"> {t(feature.name)}</div>
+                                {pricingConfig.plans.map(plan => (
+                                    <div key={`${plan.id}-${feature.id}`} className={cn("min-h-[3rem] flex justify-center items-center p-4 border-t md:border-t-0 md:border-l text-sm", plan.highlight && "bg-primary/5")}>
+                                      <span className="md:hidden font-semibold mr-2">{t(feature.name)}: </span>
+                                      {renderFeatureValue(plan.features[feature.id])}
                                     </div>
                                 ))}
-                            </div>
-                            <div className="p-6 mt-auto border-t">
-                                <Button className="w-full">{t("pricing.cta_button")}</Button>
-                            </div>
-                        </div>
+                           </div>
+                        ))}
                     </div>
                 ))}
+                
+                 {/* Footer/CTA */}
+                 <div className="grid grid-cols-1 md:grid-cols-5 border-t">
+                     <div className="hidden md:block"></div>
+                     {pricingConfig.plans.map(plan => (
+                        <div key={`${plan.id}-footer`} className={cn("p-6 flex justify-center items-center border-t md:border-t-0 md:border-l", plan.highlight && "bg-primary/5")}>
+                             <Button className="w-full">{t("pricing.cta_button")}</Button>
+                        </div>
+                     ))}
+                 </div>
             </div>
           </div>
         </section>
