@@ -22,7 +22,7 @@ export const featureDisplayConfig: FeatureDisplayConfig = {
 export type SubFeature = {
   id: string;
   name: TranslationKey;
-  tooltipKey: TranslationKey;
+  tooltipKey?: TranslationKey;
 }
 
 export type FeatureCategory = {
@@ -81,10 +81,10 @@ export const pricingFeatures: FeatureCategory[] = [
       name: 'pricing.features.reporting_management',
       tooltipKey: 'pricing.tooltips.reporting_management',
       features: [
-        { id: 'usage_graph', name: 'pricing.features.reporting_management.usage_graph', tooltipKey: 'pricing.tooltips.reporting_management_usage_graph' },
-        { id: 'conversation_log', name: 'pricing.features.reporting_management.conversation_log', tooltipKey: 'pricing.tooltips.reporting_management_conversation_log' },
-        { id: 'full_communication_archive', name: 'pricing.features.reporting_management.full_communication_archive', tooltipKey: 'pricing.tooltips.reporting_management_full_communication_archive' },
-        { id: 'customer_ratings', name: 'pricing.features.reporting_management.customer_ratings', tooltipKey: 'pricing.tooltips.reporting_management_customer_ratings' },
+        { id: 'usage_graph', name: 'pricing.features.reporting_management.usage_graph', tooltipKey: 'pricing.tooltips.reporting_management.usage_graph' },
+        { id: 'conversation_log', name: 'pricing.features.reporting_management.conversation_log', tooltipKey: 'pricing.tooltips.reporting_management.conversation_log' },
+        { id: 'full_communication_archive', name: 'pricing.features.reporting_management.full_communication_archive', tooltipKey: 'pricing.tooltips.reporting_management.full_communication_archive' },
+        { id: 'customer_ratings', name: 'pricing.features.reporting_management.customer_ratings', tooltipKey: 'pricing.tooltips.reporting_management.customer_ratings' },
       ]
     },
     {
@@ -92,10 +92,10 @@ export const pricingFeatures: FeatureCategory[] = [
       name: 'pricing.features.support',
       tooltipKey: 'pricing.tooltips.support',
       features: [
-        { id: 'support_ai', name: 'pricing.features.support.ai', tooltipKey: 'pricing.tooltips.support_ai' },
-        { id: 'support_email', name: 'pricing.features.support.email', tooltipKey: 'pricing.tooltips.support_email' },
-        { id: 'support_chat', name: 'pricing.features.support.chat', tooltipKey: 'pricing.tooltips.support_chat' },
-        { id: 'support_phone', name: 'pricing.features.support.phone', tooltipKey: 'pricing.tooltips.support_phone' },
+        { id: 'support_ai', name: 'pricing.features.support.ai', tooltipKey: 'pricing.tooltips.support.ai' },
+        { id: 'support_email', name: 'pricing.features.support.email', tooltipKey: 'pricing.tooltips.support.email' },
+        { id: 'support_chat', name: 'pricing.features.support.chat', tooltipKey: 'pricing.tooltips.support.chat' },
+        { id: 'support_phone', name: 'pricing.features.support.phone', tooltipKey: 'pricing.tooltips.support.phone' },
       ]
     },
 ];
@@ -287,3 +287,5 @@ export const pricingConfig: PricingConfig = {
     },
   ],
 };
+
+    

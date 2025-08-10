@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { CheckCircle2, ArrowRight, Zap } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
-import { pricingConfig } from '@/config/pricing';
+import { pricingConfig, PricingPlan } from '@/config/pricing';
 import { cn } from '@/lib/utils';
 import { TranslationKey } from '@/lib/i18n';
 
@@ -36,6 +36,46 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     integrations: false,
     voice: false,
   });
+  
+  const [recommendedPlan, setRecommendedPlan] = useState<PricingPlan>(pricingConfig.plans[0]);
+
+  useEffect(() => {
+    const getPlanByValues = (currentValues: ConfiguratorValues): PricingPlan => {
+      if (currentValues.voice || currentValues.integrations || currentValues.words > 30000 || currentValues.conversations > 3000 || currentValues.languages > 3) {
+        return pricingConfig.plans[3]; // Premium
+      }
+      if (currentValues.advancedFiles || currentValues.words > 10000 || currentValues.conversations > 1000 || currentValues.languages > 2) {
+        return pricingConfig.plans[2]; // Pro
+      }
+      if (currentValues.words > 3000 || currentValues.conversations > 300 || currentValues.languages > 1) {
+        return pricingConfig.plans[1]; // Medium
+      }
+      return pricingConfig.plans[0]; // Basic
+    };
+
+    const newRecommendedPlan = getPlanByValues(values);
+    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
+    const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
+
+    if (newPlanIndex > currentPlanIndex) {
+      // Logic to move sliders up
+      const targetPlanFeatures = newRecommendedPlan.features;
+      const newValues = { ...values };
+
+      const planWords = wordSteps.find(w => `Up to ${w.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} words` === targetPlanFeatures.words || (w === 3000 && targetPlanFeatures.words === "pricing.values.knowledge_base_basic") || (w === 10000 && targetPlanFeatures.words === "pricing.values.knowledge_base_medium") || (w === 30000 && targetPlanFeatures.words === "pricing.values.knowledge_base_pro") || (w === 50000 && targetPlanFeatures.words === "pricing.values.knowledge_base_premium"));
+      const planConversations = conversationSteps.find(c => c.toString() === targetPlanFeatures.conversations || (c === 300 && targetPlanFeatures.conversations === "pricing.values.conversations_basic") || (c === 1000 && targetPlanFeatures.conversations === "pricing.values.conversations_medium") || (c === 3000 && targetPlanFeatures.conversations === "pricing.values.conversations_pro") || (c === 5000 && targetPlanFeatures.conversations === "pricing.values.conversations_premium"));
+      const planLanguages = languageSteps.find(l => l.toString() === targetPlanFeatures.languages || (l === 1 && targetPlanFeatures.languages === "pricing.values.languages_basic") || (l === 2 && targetPlanFeatures.languages === "pricing.values.languages_medium") || (l === 3 && targetPlanFeatures.languages === "pricing.values.languages_pro") || (l === 10 && targetPlanFeatures.languages === "pricing.values.languages_premium"));
+
+      if (planWords && planWords > newValues.words) newValues.words = planWords;
+      if (planConversations && planConversations > newValues.conversations) newValues.conversations = planConversations;
+      if (planLanguages && planLanguages > newValues.languages) newValues.languages = planLanguages;
+
+      setValues(newValues);
+    }
+    setRecommendedPlan(newRecommendedPlan);
+
+  }, [values, recommendedPlan.id]);
+
 
   const handleSliderChange = (key: keyof ConfiguratorValues, steps: number[]) => (newVal: number[]) => {
     setValues(prev => ({ ...prev, [key]: steps[newVal[0]] }));
@@ -44,23 +84,6 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   const handleSwitchChange = (key: keyof ConfiguratorValues) => (checked: boolean) => {
     setValues(prev => ({ ...prev, [key]: checked }));
   };
-
-  const recommendedPlan = useMemo(() => {
-    // Premium features
-    if (values.voice || values.integrations || values.words > 30000 || values.conversations > 3000 || values.languages > 3) {
-      return pricingConfig.plans[3];
-    }
-    // Pro features
-    if (values.advancedFiles || values.words > 10000 || values.conversations > 1000 || values.languages > 2) {
-      return pricingConfig.plans[2];
-    }
-    // Medium features
-    if (values.words > 3000 || values.conversations > 300 || values.languages > 1) {
-      return pricingConfig.plans[1];
-    }
-    // Basic
-    return pricingConfig.plans[0];
-  }, [values]);
 
   const formatNumber = (num: number, type: 'words' | 'conversations' | 'languages') => {
     if (type === 'words' && num >= 50000) return t('pricing.values.knowledge_base_premium_short');
@@ -99,7 +122,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {wordSteps.map((step, index) => (
                         <span key={step} className={cn("cursor-pointer flex-1 text-center", wordStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, words: step }))}>
-                            {formatNumber(step, 'words')}
+                           {step === 50000 ? t("pricing.values.knowledge_base_premium_short") : formatNumber(step, 'words')}
                         </span>
                     ))}
                 </div>
@@ -118,7 +141,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {conversationSteps.map((step, index) => (
                         <span key={step} className={cn("cursor-pointer flex-1 text-center", conversationStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, conversations: step }))}>
-                            {formatNumber(step, 'conversations')}
+                           {step === 5000 ? t("pricing.values.conversations_premium_short") : formatNumber(step, 'conversations')}
                         </span>
                     ))}
                 </div>
@@ -137,7 +160,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {languageSteps.map((step, index) => (
                         <span key={step} className={cn("cursor-pointer flex-1 text-center", languageStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, languages: step }))}>
-                            {formatNumber(step, 'languages')}
+                            {step === 10 ? t("pricing.values.languages_premium_short") : formatNumber(step, 'languages')}
                         </span>
                     ))}
                 </div>
