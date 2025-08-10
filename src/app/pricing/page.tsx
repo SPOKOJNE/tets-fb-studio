@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe } from "lucide-react";
+import { Check, Bot, Globe, Zap } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { pricingConfig, PricingPlan } from "@/config/pricing";
 import {
@@ -90,7 +90,23 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="w-full pb-12 md:pb-24 lg:pb-32">
+        <section className="w-full pb-12">
+          <div className="container px-4 md:px-6">
+            <Card className="bg-primary/10 border-primary/50 border-2 shadow-lg">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Zap className="w-8 h-8 text-primary" />
+                  {t("pricing.free_trial.title")}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg text-muted-foreground">{t("pricing.free_trial.description")}</p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        <section className="w-full pt-12 pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {pricingConfig.plans.map((plan, index) => (

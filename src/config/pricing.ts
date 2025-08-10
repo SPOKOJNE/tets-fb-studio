@@ -24,7 +24,7 @@ export const pricingConfig: PricingConfig = {
       description: "pricing.basic.description",
       price: {
         monthly: 29,
-        yearly: 329,
+        yearly: 309,
       },
       features: [
         "pricing.features.feature1",
@@ -38,7 +38,7 @@ export const pricingConfig: PricingConfig = {
       description: "pricing.medium.description",
       price: {
         monthly: 59,
-        yearly: 639,
+        yearly: 599,
       },
       features: [
         "pricing.features.feature1",
@@ -54,7 +54,7 @@ export const pricingConfig: PricingConfig = {
       description: "pricing.plus.description",
       price: {
         monthly: 99,
-        yearly: 999,
+        yearly: 949,
       },
       features: [
         "pricing.features.feature1",
@@ -70,7 +70,7 @@ export const pricingConfig: PricingConfig = {
       description: "pricing.premium.description",
       price: {
         monthly: 149,
-        yearly: 1429,
+        yearly: 1339,
       },
       features: [
         "pricing.features.feature1",
