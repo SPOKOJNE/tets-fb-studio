@@ -11,7 +11,7 @@ export type FeatureDisplayConfig = {
 };
 
 export const featureDisplayConfig: FeatureDisplayConfig = {
-  style: 'emojis', // 'icons' or 'emojis'
+  style: 'icons', // 'icons' or 'emojis'
   size: 'h-6 w-6', // e.g., 'h-5 w-5', 'h-6 w-6'
   emojis: {
     included: '😊',

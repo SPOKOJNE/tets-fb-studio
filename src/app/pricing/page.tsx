@@ -44,7 +44,7 @@ export default function PricingPage() {
       // Default to icons
       return value 
         ? <Check className={cn("text-primary", featureDisplayConfig.size)} /> 
-        : <X className={cn("text-muted-foreground", featureDisplayConfig.size)} />;
+        : <X className={cn("text-foreground", featureDisplayConfig.size)} />;
     }
     return t(value);
   }
