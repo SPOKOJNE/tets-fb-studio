@@ -219,8 +219,8 @@ const en = {
   "pricing.configurator.cta_button": "Help me choose a plan",
   "pricing.configurator.modal_title": "Plan Configurator",
   "pricing.configurator.modal_description": "Adjust the sliders and options to find the best plan for your needs.",
-  "pricing.configurator.pdf_word_label": "PDF & Word Files",
-  "pricing.configurator.pdf_word_description": "Upload PDF and Word documents as a knowledge base.",
+  "pricing.configurator.pdf_word_label": "Knowledge Import from PDF & Word",
+  "pricing.configurator.pdf_word_description": "Upload knowledge base from PDF and Word documents.",
   "pricing.configurator.excel_web_label": "Excel Files & Web Extract",
   "pricing.configurator.excel_web_description": "Use Excel files or extract data from websites.",
   "pricing.configurator.integrations_label": "External Integrations",
@@ -460,8 +460,8 @@ const sk: typeof en = {
   "pricing.configurator.cta_button": "Pomôžte mi vybrať balíček",
   "pricing.configurator.modal_title": "Konfigurátor balíčkov",
   "pricing.configurator.modal_description": "Upravte posuvníky a možnosti, aby ste našli najlepší balíček pre vaše potreby.",
-  "pricing.configurator.pdf_word_label": "Súbory PDF a Word",
-  "pricing.configurator.pdf_word_description": "Nahrajte dokumenty PDF a Word ako znalostnú bázu.",
+  "pricing.configurator.pdf_word_label": "Import znalostí z PDF a Word",
+  "pricing.configurator.pdf_word_description": "Nahrávajte znalostnú bázu z dokumentov PDF a Word.",
   "pricing.configurator.excel_web_label": "Súbory Excel a extrakt z webu",
   "pricing.configurator.excel_web_description": "Použite súbory Excel alebo extrahujte dáta z webových stránok.",
   "pricing.configurator.integrations_label": "Externé integrácie",
@@ -482,3 +482,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    

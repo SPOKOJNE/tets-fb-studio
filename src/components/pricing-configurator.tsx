@@ -59,21 +59,59 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
     const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
 
-    if (newPlanIndex > currentPlanIndex) {
-      // Logic to move sliders up
-      const targetPlan = newRecommendedPlan;
-      const newValues = { ...values };
+    const newValues = { ...values };
+    let valuesChanged = false;
 
+    // Logic to move sliders up
+    if (newPlanIndex > currentPlanIndex) {
+      const targetPlan = newRecommendedPlan;
       const planWords = wordSteps[newPlanIndex]
       const planConversations = conversationSteps[newPlanIndex];
       const planLanguages = languageSteps[newPlanIndex];
 
-      if (planWords && planWords > newValues.words) newValues.words = planWords;
-      if (planConversations && planConversations > newValues.conversations) newValues.conversations = planConversations;
-      if (planLanguages && planLanguages > newValues.languages) newValues.languages = planLanguages;
-      
-      setValues(newValues);
+      if (planWords && planWords > newValues.words) {
+        newValues.words = planWords;
+        valuesChanged = true;
+      }
+      if (planConversations && planConversations > newValues.conversations) {
+        newValues.conversations = planConversations;
+        valuesChanged = true;
+      }
+      if (planLanguages && planLanguages > newValues.languages) {
+        newValues.languages = planLanguages;
+        valuesChanged = true;
+      }
     }
+    
+    // Logic to check switches based on plan
+    const planIncludesPdfWord = newRecommendedPlan.features.pdf === true || newRecommendedPlan.features.word === true;
+    if (planIncludesPdfWord && !newValues.pdfWord) {
+      newValues.pdfWord = true;
+      valuesChanged = true;
+    }
+    
+    const planIncludesExcelWeb = newRecommendedPlan.features.excel === true || newRecommendedPlan.features.web_extract === true;
+     if (planIncludesExcelWeb && !newValues.excelWeb) {
+      newValues.excelWeb = true;
+      valuesChanged = true;
+    }
+
+    const planIncludesIntegrations = newRecommendedPlan.features.erp_crm !== false || newRecommendedPlan.features.whatsapp === true;
+     if (planIncludesIntegrations && !newValues.integrations) {
+      newValues.integrations = true;
+      valuesChanged = true;
+    }
+
+    const planIncludesVoice = newRecommendedPlan.features.stt === true || newRecommendedPlan.features.tts === true;
+    if (planIncludesVoice && !newValues.voice) {
+      newValues.voice = true;
+      valuesChanged = true;
+    }
+    
+    if (valuesChanged) {
+        setValues(newValues);
+    }
+    
     setRecommendedPlan(newRecommendedPlan);
 
   }, [values, recommendedPlan.id]);
@@ -214,7 +252,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     {billingCycle === 'monthly' && recommendedPlan.price.yearly > 0 && (
                          <p className="text-sm font-bold text-muted-foreground">{t('pricing.configurator.yearly_price', { price: formatPrice(recommendedPlan.price.yearly) })}</p>
                     )}
-                     {billingCycle === 'yearly' && (
+                     {billingCycle === 'yearly' && recommendedPlan.price.monthly > 0 && (
                          <p className="text-sm font-bold text-muted-foreground">{t('pricing.configurator.monthly_price', { price: formatPrice(recommendedPlan.price.monthly) })}</p>
                     )}
                 </div>
@@ -273,3 +311,5 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
+
+    
