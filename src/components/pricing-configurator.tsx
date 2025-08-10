@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -22,6 +22,8 @@ type ConfiguratorValues = {
   integrations: boolean;
   voice: boolean;
 };
+
+type UserInteractionSource = keyof ConfiguratorValues | null;
 
 const wordSteps = [3000, 10000, 30000, 50000];
 const conversationSteps = [300, 1000, 3000, 5000];
@@ -53,57 +55,70 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   });
   
   const [recommendedPlan, setRecommendedPlan] = useState<PricingPlan>(pricingConfig.plans[0]);
+  const userInteractionSource = useRef<UserInteractionSource>(null);
+
+  const handleValueChange = useCallback((source: keyof ConfiguratorValues, value: any) => {
+    userInteractionSource.current = source;
+    setValues(prev => ({ ...prev, [source]: value }));
+  }, []);
 
   useEffect(() => {
-    const currentPlan = getPlanByValues(values);
-    setRecommendedPlan(currentPlan);
+    const newPlan = getPlanByValues(values);
+    setRecommendedPlan(newPlan);
+    
+    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === newPlan.id);
+    const previousPlan = getPlanByValues({
+        ...values,
+        [userInteractionSource.current!]: values[userInteractionSource.current!], 
+    });
+    const previousPlanIndex = pricingConfig.plans.findIndex(p => p.id === previousPlan.id);
 
-    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === currentPlan.id);
-    const oldPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
-
-    // Sync upwards only if the new plan is higher than the previous one
-    if (currentPlanIndex > oldPlanIndex) {
+    // Only update other values if the plan has been upgraded by user interaction
+    if (currentPlanIndex > previousPlanIndex && userInteractionSource.current) {
         let newValues = { ...values };
-        
-        const planFeatures = currentPlan.features;
+        const planFeatures = newPlan.features;
 
-        const syncValue = (key: keyof ConfiguratorValues, steps: number[], featureValue: TranslationKey) => {
+        const syncSlider = (key: 'words' | 'conversations' | 'languages', steps: number[], featureValue: TranslationKey) => {
             const featureString = t(featureValue);
             const requiredValue = parseInt(featureString.replace(/\D/g, ''));
-            if (!isNaN(requiredValue) && (newValues[key] as number) < requiredValue) {
-                (newValues[key] as number) = requiredValue;
+            if (!isNaN(requiredValue) && newValues[key] < requiredValue) {
+                newValues[key] = requiredValue;
             } else if (featureString.toLowerCase().includes('unlimited') || featureString.toLowerCase().includes('bez limitu')) {
-                 (newValues[key] as number) = steps[steps.length - 1];
+                newValues[key] = steps[steps.length - 1];
             }
-        }
+        };
 
-        syncValue('words', wordSteps, planFeatures.words as TranslationKey);
-        syncValue('conversations', conversationSteps, planFeatures.conversations as TranslationKey);
-        syncValue('languages', languageSteps, planFeatures.languages as TranslationKey);
+        syncSlider('words', wordSteps, planFeatures.words as TranslationKey);
+        syncSlider('conversations', conversationSteps, planFeatures.conversations as TranslationKey);
+        syncSlider('languages', languageSteps, planFeatures.languages as TranslationKey);
         
         newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
         newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
         newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
         newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
 
+        // Prevent chain reaction by setting values directly without triggering another interaction source
+        userInteractionSource.current = null;
         setValues(newValues);
-    } else {
-         // Sync downwards for switches if sliders are moved down
-         let newValues = { ...values };
-         const planFeatures = currentPlan.features;
-         newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
-         newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
-         newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
-         newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
-         setValues(newValues);
+
+    } else if (userInteractionSource.current) {
+        // Sync downwards for switches if sliders are moved down
+        let newValues = { ...values };
+        const planFeatures = newPlan.features;
+        newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
+        newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
+        newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
+        newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
+        
+        // Only update if there's a change to prevent infinite loops
+        if (JSON.stringify(newValues) !== JSON.stringify(values)) {
+            userInteractionSource.current = null;
+            setValues(newValues);
+        }
     }
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [values.words, values.conversations, values.languages, values.pdfWord, values.excelWeb, values.integrations, values.voice]);
-  
-  const handleValueChange = (newValues: Partial<ConfiguratorValues>) => {
-    setValues(prev => ({ ...prev, ...newValues }));
-  }
+  }, [values, t]);
 
   const formatNumber = (num: number, type: 'words' | 'conversations' | 'languages') => {
     if (type === 'words' && num >= 50000) return t('pricing.values.knowledge_base_premium_short');
@@ -136,12 +151,12 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     max={wordSteps.length - 1} 
                     step={1} 
                     value={[wordStepIndex]} 
-                    onValueChange={(val) => handleValueChange({ words: wordSteps[val[0]] })} 
+                    onValueChange={(val) => handleValueChange('words', wordSteps[val[0]])} 
                     className="mt-2"
                 />
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {wordSteps.map((step, index) => (
-                        <span key={step} className={cn("cursor-pointer flex-1 text-center", wordStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange({ words: step })}>
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", wordStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange('words', step)}>
                            {step === 50000 ? t("pricing.values.knowledge_base_premium_short") : formatNumber(step, 'words')}
                         </span>
                     ))}
@@ -155,12 +170,12 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     max={conversationSteps.length - 1} 
                     step={1} 
                     value={[conversationStepIndex]} 
-                    onValueChange={(val) => handleValueChange({ conversations: conversationSteps[val[0]] })} 
+                    onValueChange={(val) => handleValueChange('conversations', conversationSteps[val[0]])} 
                     className="mt-2"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {conversationSteps.map((step, index) => (
-                        <span key={step} className={cn("cursor-pointer flex-1 text-center", conversationStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange({ conversations: step })}>
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", conversationStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange('conversations', step)}>
                            {step === 5000 ? t("pricing.values.conversations_premium_short") : formatNumber(step, 'conversations')}
                         </span>
                     ))}
@@ -174,12 +189,12 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     max={languageSteps.length - 1} 
                     step={1} 
                     value={[languageStepIndex]} 
-                    onValueChange={(val) => handleValueChange({ languages: languageSteps[val[0]] })} 
+                    onValueChange={(val) => handleValueChange('languages', languageSteps[val[0]])} 
                     className="mt-2"
                 />
                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {languageSteps.map((step, index) => (
-                        <span key={step} className={cn("cursor-pointer flex-1 text-center", languageStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange({ languages: step })}>
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", languageStepIndex === index && "text-primary font-bold")} onClick={() => handleValueChange('languages', step)}>
                             {step === 10 ? t("pricing.values.languages_premium_short") : formatNumber(step, 'languages')}
                         </span>
                     ))}
@@ -190,19 +205,19 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         <div className="space-y-4">
             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="pdf-word-switch" className="flex-1 text-sm">{t('pricing.configurator.pdf_word_description')}</Label>
-                <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={(checked) => handleValueChange({ pdfWord: checked })} />
+                <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={(checked) => handleValueChange('pdfWord', checked)} />
             </div>
             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="excel-web-switch" className="flex-1 text-sm">{t('pricing.configurator.excel_web_description')}</Label>
-                <Switch id="excel-web-switch" checked={values.excelWeb} onCheckedChange={(checked) => handleValueChange({ excelWeb: checked })} />
+                <Switch id="excel-web-switch" checked={values.excelWeb} onCheckedChange={(checked) => handleValueChange('excelWeb', checked)} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="integrations-switch" className="flex-1 text-sm">{t('pricing.configurator.integrations_description')}</Label>
-                <Switch id="integrations-switch" checked={values.integrations} onCheckedChange={(checked) => handleValueChange({ integrations: checked })} />
+                <Switch id="integrations-switch" checked={values.integrations} onCheckedChange={(checked) => handleValueChange('integrations', checked)} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="voice-switch" className="flex-1 text-sm">{t('pricing.configurator.voice_description')}</Label>
-                <Switch id="voice-switch" checked={values.voice} onCheckedChange={(checked) => handleValueChange({ voice: checked })} />
+                <Switch id="voice-switch" checked={values.voice} onCheckedChange={(checked) => handleValueChange('voice', checked)} />
             </div>
         </div>
       </div>
