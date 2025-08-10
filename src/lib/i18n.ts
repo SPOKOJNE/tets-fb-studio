@@ -126,7 +126,10 @@ const en = {
   "pricing.features.chatbot_communication.tts": "Voice Output (TTS)",
   
   "pricing.features.support": "Support",
-  "pricing.features.support.type": "Support Type",
+  "pricing.features.support.ai": "AI Chatbot",
+  "pricing.features.support.email": "Email",
+  "pricing.features.support.chat": "Chat with human",
+  "pricing.features.support.phone": "Phone",
   
   "pricing.features.integration": "Integrations",
   "pricing.features.integration.web": "WEB",
@@ -151,8 +154,9 @@ const en = {
   "pricing.values.languages_medium": "2",
   "pricing.values.languages_pro": "3",
   "pricing.values.languages_premium": "10",
-  "pricing.values.support_community": "Community",
-  "pricing.values.support_priority": "Priority",
+  "pricing.values.support_email_medium": "3 business days",
+  "pricing.values.support_email_pro": "2 business days",
+  "pricing.values.support_email_premium": "1 business day",
   "pricing.values.block_updates_basic": "5",
   "pricing.values.block_updates_medium": "30",
   "pricing.values.block_updates_pro": "300",
@@ -183,8 +187,11 @@ const en = {
   "pricing.tooltips.chatbot_communication_tts": "The chatbot can respond with a synthesized voice (Text-to-Speech).",
 
   "pricing.tooltips.support": "The level of customer support you will receive.",
-  "pricing.tooltips.support_type": "Community support is provided via forums, while Priority support gives you direct access to our support team.",
-  
+  "pricing.tooltips.support_ai": "Get help and guidance from our dedicated support AI chatbot.",
+  "pricing.tooltips.support_email": "Receive support from our team via email with a guaranteed response time.",
+  "pricing.tooltips.support_chat": "Chat directly with a human support agent for real-time assistance.",
+  "pricing.tooltips.support_phone": "Get direct phone support for your most urgent issues.",
+
   "pricing.tooltips.integration": "Options for connecting the chatbot with other systems.",
   "pricing.tooltips.integration_web": "Embed the chatbot on your website.",
   "pricing.tooltips.integration_emails": "Connect the chatbot to your email to handle inquiries.",
@@ -321,8 +328,11 @@ const sk: typeof en = {
   "pricing.features.chatbot_communication.tts": "Hlasový výstup (TTS)",
 
   "pricing.features.support": "Podpora",
-  "pricing.features.support.type": "Typ podpory",
-  
+  "pricing.features.support.ai": "AI Chatbot",
+  "pricing.features.support.email": "Email",
+  "pricing.features.support.chat": "Chat s človekom",
+  "pricing.features.support.phone": "Telefonicky",
+
   "pricing.features.integration": "Integrácie",
   "pricing.features.integration.web": "WEB",
   "pricing.features.integration.emails": "Emaily",
@@ -346,11 +356,12 @@ const sk: typeof en = {
   "pricing.values.languages_medium": "2",
   "pricing.values.languages_pro": "3",
   "pricing.values.languages_premium": "10",
-  "pricing.values.support_community": "Komunitná",
-  "pricing.values.support_priority": "Prioritná",
+  "pricing.values.support_email_medium": "3 pracovné dni",
+  "pricing.values.support_email_pro": "2 pracovné dni",
+  "pricing.values.support_email_premium": "1 pracovný deň",
   "pricing.values.block_updates_basic": "5",
   "pricing.values.block_updates_medium": "15",
-  "pricing.values.block_updates_pro": "Neobmedzene",
+  "pricing.values.block_updates_pro": "300",
   "pricing.values.block_updates_premium": "Neobmedzene",
   "pricing.values.erp_crm_pro": "1 ročne",
   "pricing.values.erp_crm_premium": "3 ročne",
@@ -378,8 +389,11 @@ const sk: typeof en = {
   "pricing.tooltips.chatbot_communication_tts": "Chatbot môže odpovedať syntetizovaným hlasom (konverzia textu na reč).",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
-  "pricing.tooltips.support_type": "Komunitná podpora je poskytovaná prostredníctvom fór, zatiaľ čo Prioritná podpora vám poskytuje priamy prístup k nášmu tímu podpory.",
-  
+  "pricing.tooltips.support_ai": "Získajte pomoc a rady od nášho dedikovaného AI chatbota podpory.",
+  "pricing.tooltips.support_email": "Získajte podporu od nášho tímu prostredníctvom e-mailu s garantovanou dobou odozvy.",
+  "pricing.tooltips.support_chat": "Chatujte priamo s ľudským agentom podpory pre pomoc v reálnom čase.",
+  "pricing.tooltips.support_phone": "Získajte priamu telefonickú podporu pre vaše najnaliehavejšie problémy.",
+
   "pricing.tooltips.integration": "Možnosti prepojenia chatbota s inými systémami.",
   "pricing.tooltips.integration_web": "Vložte chatbota na svoju webovú stránku.",
   "pricing.tooltips.integration_emails": "Prepojte chatbota so svojím e-mailom na spracovanie dopytov.",

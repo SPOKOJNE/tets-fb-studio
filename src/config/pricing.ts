@@ -81,7 +81,10 @@ export const pricingFeatures: FeatureCategory[] = [
       name: 'pricing.features.support',
       tooltipKey: 'pricing.tooltips.support',
       features: [
-        { id: 'support_type', name: 'pricing.features.support.type', tooltipKey: 'pricing.tooltips.support_type' },
+        { id: 'support_ai', name: 'pricing.features.support.ai', tooltipKey: 'pricing.tooltips.support_ai' },
+        { id: 'support_email', name: 'pricing.features.support.email', tooltipKey: 'pricing.tooltips.support_email' },
+        { id: 'support_chat', name: 'pricing.features.support.chat', tooltipKey: 'pricing.tooltips.support_chat' },
+        { id: 'support_phone', name: 'pricing.features.support.phone', tooltipKey: 'pricing.tooltips.support_phone' },
       ]
     },
 ];
@@ -137,8 +140,10 @@ export const pricingConfig: PricingConfig = {
         erp_crm: false,
         whatsapp: false,
         messenger: false,
-        support_type: "pricing.values.support_community",
-        custom_integration: false,
+        support_ai: true,
+        support_email: false,
+        support_chat: false,
+        support_phone: false,
       },
     },
     {
@@ -157,7 +162,7 @@ export const pricingConfig: PricingConfig = {
         formulation_correction: true,
         anonymization: true,
         block_optimization: false,
-        pdf: false,
+        pdf: true,
         word: false,
         excel: false,
         web_extract: false,
@@ -172,8 +177,10 @@ export const pricingConfig: PricingConfig = {
         erp_crm: false,
         whatsapp: false,
         messenger: false,
-        support_type: "pricing.values.support_priority",
-        custom_integration: false
+        support_ai: true,
+        support_email: "pricing.values.support_email_medium",
+        support_chat: false,
+        support_phone: false,
       },
       highlight: true,
     },
@@ -208,8 +215,10 @@ export const pricingConfig: PricingConfig = {
         erp_crm: "pricing.values.erp_crm_pro",
         whatsapp: false,
         messenger: false,
-        support_type: "pricing.values.support_priority",
-        custom_integration: false
+        support_ai: true,
+        support_email: "pricing.values.support_email_pro",
+        support_chat: true,
+        support_phone: false,
       },
     },
     {
@@ -243,8 +252,10 @@ export const pricingConfig: PricingConfig = {
         erp_crm: "pricing.values.erp_crm_premium",
         whatsapp: true,
         messenger: true,
-        support_type: "pricing.values.support_priority",
-        custom_integration: true
+        support_ai: true,
+        support_email: "pricing.values.support_email_premium",
+        support_chat: true,
+        support_phone: true,
       },
     },
   ],
