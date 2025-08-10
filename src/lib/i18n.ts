@@ -124,6 +124,12 @@ const en = {
   "pricing.features.chatbot_communication.auto_translate": "Automatic translations",
   "pricing.features.chatbot_communication.stt": "Voice Input (STT)",
   "pricing.features.chatbot_communication.tts": "Voice Output (TTS)",
+
+  "pricing.features.reporting_management": "Reports and Management",
+  "pricing.features.reporting_management.usage_graph": "Usage Graph",
+  "pricing.features.reporting_management.conversation_log": "Conversation Log",
+  "pricing.features.reporting_management.full_communication_archive": "Full Communication Archive",
+  "pricing.features.reporting_management.customer_ratings": "Customer Ratings",
   
   "pricing.features.support": "Support",
   "pricing.features.support.ai": "AI Chatbot",
@@ -185,6 +191,12 @@ const en = {
   "pricing.tooltips.chatbot_communication_auto_translate": "The chatbot can automatically translate its responses to the user's language.",
   "pricing.tooltips.chatbot_communication_stt": "Allows users to interact with the chatbot using their voice (Speech-to-Text).",
   "pricing.tooltips.chatbot_communication_tts": "The chatbot can respond with a synthesized voice (Text-to-Speech).",
+
+  "pricing.tooltips.reporting_management": "Features related to monitoring and managing chatbot performance.",
+  "pricing.tooltips.reporting_management.usage_graph": "Visual representation of chatbot usage statistics over time.",
+  "pricing.tooltips.reporting_management.conversation_log": "Access to a log of recent conversations for review and analysis.",
+  "pricing.tooltips.reporting_management.full_communication_archive": "Complete archive of all conversations for compliance and in-depth analysis.",
+  "pricing.tooltips.reporting_management.customer_ratings": "Collect and view ratings and feedback from users about their conversation experience.",
 
   "pricing.tooltips.support": "The level of customer support you will receive.",
   "pricing.tooltips.support_ai": "Get help and guidance from our dedicated support AI chatbot.",
@@ -327,6 +339,12 @@ const sk: typeof en = {
   "pricing.features.chatbot_communication.stt": "Hlasový vstup (STT)",
   "pricing.features.chatbot_communication.tts": "Hlasový výstup (TTS)",
 
+  "pricing.features.reporting_management": "Reporty a správa",
+  "pricing.features.reporting_management.usage_graph": "Graf používania",
+  "pricing.features.reporting_management.conversation_log": "Log konverzácií",
+  "pricing.features.reporting_management.full_communication_archive": "Archív celej komunikácie",
+  "pricing.features.reporting_management.customer_ratings": "Hodnotenia zákazníkmi",
+
   "pricing.features.support": "Podpora",
   "pricing.features.support.ai": "AI Chatbot",
   "pricing.features.support.email": "Email",
@@ -387,6 +405,12 @@ const sk: typeof en = {
   "pricing.tooltips.chatbot_communication_auto_translate": "Automatické preklady znalostnej databázy do zvolených jazykov. Umožní vám zadať znalostné dáta iba v primárnom jazyku ale AI ChatBot bude komunikovať aj v ďalších jazykoch podľa zvoleného balíčka a nastavení.",
   "pricing.tooltips.chatbot_communication_stt": "Umožňuje používateľom komunikovať s chatbotom pomocou hlasu (konverzia reči na text).",
   "pricing.tooltips.chatbot_communication_tts": "Chatbot môže odpovedať syntetizovaným hlasom (konverzia textu na reč).",
+  
+  "pricing.tooltips.reporting_management": "Funkcie súvisiace s monitorovaním a správou výkonnosti chatbota.",
+  "pricing.tooltips.reporting_management.usage_graph": "Vizuálne znázornenie štatistík používania chatbota v čase.",
+  "pricing.tooltips.reporting_management.conversation_log": "Prístup k záznamu posledných konverzácií na kontrolu a analýzu.",
+  "pricing.tooltips.reporting_management.full_communication_archive": "Kompletný archív všetkých konverzácií pre účely zhody a hĺbkovej analýzy.",
+  "pricing.tooltips.reporting_management.customer_ratings": "Zbierajte a prezerajte hodnotenia a spätnú väzbu od používateľov o ich konverzačných skúsenostiach.",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
   "pricing.tooltips.support_ai": "Získajte pomoc a rady od nášho dedikovaného AI chatbota podpory.",
