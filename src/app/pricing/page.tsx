@@ -117,7 +117,7 @@ export default function PricingPage() {
 
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden pt-4">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
                 {/* Features Column */}
                 <div className="col-span-1 hidden md:block">
                      <div className="h-12 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
@@ -165,7 +165,7 @@ export default function PricingPage() {
                             <div className="flex-1">
                                 {pricingFeatures.map((category) => (
                                     <div key={category.id} className="md:border-t">
-                                        <div className="md:hidden h-12 bg-secondary/30 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
+                                        <div className="h-12 bg-transparent md:bg-secondary/30 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
                                         {category.features.map((feature) => (
                                         <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
                                             <span className="md:hidden font-semibold">{t(feature.name)}</span>
