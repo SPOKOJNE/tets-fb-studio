@@ -42,6 +42,12 @@ export default function PricingPage() {
     return t(value);
   }
 
+  const formatPrice = (price: number, separator: string = ' ') => {
+    if (price >= 1000) {
+        return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+    }
+    return price.toString();
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -121,7 +127,7 @@ export default function PricingPage() {
                 <div className="grid grid-cols-1 md:grid-cols-5">
                     <div className="hidden md:block"></div>
                      {pricingConfig.plans.map((plan) => (
-                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-end", plan.highlight && "bg-primary/5")}>
+                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-end py-2", plan.highlight && "bg-primary/5")}>
                             {plan.highlight && (
                                 <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                     {t("pricing.most_popular")}
@@ -140,7 +146,7 @@ export default function PricingPage() {
                             <p className="text-sm text-muted-foreground mt-1 h-10">{t(plan.description)}</p>
                              <div className="mt-4">
                                 <span className="text-4xl font-bold">
-                                €{billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly}
+                                €{formatPrice(billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly)}
                                 </span>
                                 <span className="text-muted-foreground">
                                 /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year")}

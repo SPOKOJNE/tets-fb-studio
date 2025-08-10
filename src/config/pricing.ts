@@ -97,8 +97,8 @@ export const pricingConfig: PricingConfig = {
       name: "pricing.medium.name",
       description: "pricing.medium.description",
       price: {
-        monthly: 59,
-        yearly: 599,
+        monthly: 69,
+        yearly: 699,
       },
       features: {
         words: "pricing.values.knowledge_base_medium",
@@ -120,8 +120,8 @@ export const pricingConfig: PricingConfig = {
       name: "pricing.pro.name",
       description: "pricing.pro.description",
       price: {
-        monthly: 99,
-        yearly: 949,
+        monthly: 139,
+        yearly: 1299,
       },
       features: {
         words: "pricing.values.knowledge_base_pro",
@@ -142,8 +142,8 @@ export const pricingConfig: PricingConfig = {
       name: "pricing.premium.name",
       description: "pricing.premium.description",
       price: {
-        monthly: 149,
-        yearly: 1339,
+        monthly: 399,
+        yearly: 2999,
       },
       features: {
         words: "pricing.values.knowledge_base_premium",
