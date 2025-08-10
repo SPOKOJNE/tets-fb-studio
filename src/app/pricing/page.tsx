@@ -20,6 +20,7 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
+import { ChatBuilderLogo } from "@/components/icons";
 
 export default function PricingPage() {
   const { t, language, setLanguage } = useLanguage();
