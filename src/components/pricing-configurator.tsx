@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CheckCircle2, ArrowRight, Zap } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/hooks/use-language';
 import { pricingConfig, PricingPlan } from '@/config/pricing';
 import { cn } from '@/lib/utils';
@@ -209,31 +209,19 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         {/* Switches */}
         <div className="space-y-4">
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="pdf-word-switch" className="flex flex-col gap-1">
-                    <span className="font-semibold">{t('pricing.configurator.pdf_word_label')}</span>
-                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.pdf_word_description')}</span>
-                </Label>
+                <Label htmlFor="pdf-word-switch" className="flex-1 text-sm">{t('pricing.configurator.pdf_word_description')}</Label>
                 <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={handleSwitchChange('pdfWord')} />
             </div>
             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="excel-web-switch" className="flex flex-col gap-1">
-                    <span className="font-semibold">{t('pricing.configurator.excel_web_label')}</span>
-                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.excel_web_description')}</span>
-                </Label>
+                <Label htmlFor="excel-web-switch" className="flex-1 text-sm">{t('pricing.configurator.excel_web_description')}</Label>
                 <Switch id="excel-web-switch" checked={values.excelWeb} onCheckedChange={handleSwitchChange('excelWeb')} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="integrations-switch" className="flex flex-col gap-1">
-                    <span className="font-semibold">{t('pricing.configurator.integrations_label')}</span>
-                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.integrations_description')}</span>
-                </Label>
+                <Label htmlFor="integrations-switch" className="flex-1 text-sm">{t('pricing.configurator.integrations_description')}</Label>
                 <Switch id="integrations-switch" checked={values.integrations} onCheckedChange={handleSwitchChange('integrations')} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="voice-switch" className="flex flex-col gap-1">
-                    <span className="font-semibold">{t('pricing.configurator.voice_label')}</span>
-                     <span className="text-xs text-muted-foreground">{t('pricing.configurator.voice_description')}</span>
-                </Label>
+                <Label htmlFor="voice-switch" className="flex-1 text-sm">{t('pricing.configurator.voice_description')}</Label>
                 <Switch id="voice-switch" checked={values.voice} onCheckedChange={handleSwitchChange('voice')} />
             </div>
         </div>
@@ -259,41 +247,41 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground mb-4">{t(recommendedPlan.description as TranslationKey)}</p>
-            <ul className="space-y-2 text-sm">
+            <p className="text-sm text-muted-foreground mb-4">{t('pricing.configurator.includes_title')}</p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
                 <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                     <span>{t('pricing.configurator.includes_words', {count: formatNumber(values.words, 'words')})}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                     <span>{t('pricing.configurator.includes_conversations', {count: formatNumber(values.conversations, 'conversations')})}</span>
                 </li>
                 <li className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                     <span>{t('pricing.configurator.includes_languages', {count: formatNumber(values.languages, 'languages')})}</span>
                 </li>
                  {values.pdfWord && (
                     <li className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                         <span>{t('pricing.configurator.includes_pdf_word')}</span>
                     </li>
                 )}
                 {values.excelWeb && (
                     <li className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                         <span>{t('pricing.configurator.includes_excel_web')}</span>
                     </li>
                 )}
                  {values.integrations && (
                     <li className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                         <span>{t('pricing.configurator.includes_integrations')}</span>
                     </li>
                 )}
                  {values.voice && (
                     <li className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <CheckCircle2 className="h-4 w-4 text-green-500 flex-shrink-0" />
                         <span>{t('pricing.configurator.includes_voice')}</span>
                     </li>
                  )}

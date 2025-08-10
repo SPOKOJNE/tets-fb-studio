@@ -1,4 +1,5 @@
 
+
 const en = {
   // General
   "error": "Error",
@@ -219,22 +220,19 @@ const en = {
   "pricing.configurator.cta_button": "Help me choose a plan",
   "pricing.configurator.modal_title": "Plan Configurator",
   "pricing.configurator.modal_description": "Adjust the sliders and options to find the best plan for your needs.",
-  "pricing.configurator.pdf_word_label": "Knowledge Import from PDF & Word",
   "pricing.configurator.pdf_word_description": "Upload knowledge base from PDF and Word documents.",
-  "pricing.configurator.excel_web_label": "Excel Files & Web Extract",
   "pricing.configurator.excel_web_description": "Use Excel files or extract data from websites.",
-  "pricing.configurator.integrations_label": "External Integrations",
   "pricing.configurator.integrations_description": "Includes Emails, ERP/CRM, and messaging apps.",
-  "pricing.configurator.voice_label": "Voice Communication",
   "pricing.configurator.voice_description": "Includes Voice Input (STT) and Voice Output (TTS).",
   "pricing.configurator.recommendation_title": "Recommended Plan",
-  "pricing.configurator.includes_words": "Includes up to {{count}} words",
-  "pricing.configurator.includes_conversations": "Includes up to {{count}} conversations",
-  "pricing.configurator.includes_languages": "Includes up to {{count}} languages",
-  "pricing.configurator.includes_pdf_word": "Includes PDF & Word file uploads",
-  "pricing.configurator.includes_excel_web": "Includes Excel & Web-Extract uploads",
-  "pricing.configurator.includes_integrations": "Includes external integrations",
-  "pricing.configurator.includes_voice": "Includes voice communication",
+  "pricing.configurator.includes_title": "Includes:",
+  "pricing.configurator.includes_words": "Up to {{count}} words",
+  "pricing.configurator.includes_conversations": "Up to {{count}} conversations",
+  "pricing.configurator.includes_languages": "Up to {{count}} languages",
+  "pricing.configurator.includes_pdf_word": "PDF & Word file uploads",
+  "pricing.configurator.includes_excel_web": "Excel & Web-Extract uploads",
+  "pricing.configurator.includes_integrations": "External integrations",
+  "pricing.configurator.includes_voice": "Voice communication",
   "pricing.configurator.yearly_price": "Yearly price: {{price}}",
   "pricing.configurator.monthly_price": "Monthly price: {{price}}"
 };
@@ -460,22 +458,19 @@ const sk: typeof en = {
   "pricing.configurator.cta_button": "Pomôžte mi vybrať balíček",
   "pricing.configurator.modal_title": "Konfigurátor balíčkov",
   "pricing.configurator.modal_description": "Upravte posuvníky a možnosti, aby ste našli najlepší balíček pre vaše potreby.",
-  "pricing.configurator.pdf_word_label": "Import znalostí z PDF a Word",
   "pricing.configurator.pdf_word_description": "Nahrávajte znalostnú bázu z dokumentov PDF a Word.",
-  "pricing.configurator.excel_web_label": "Súbory Excel a extrakt z webu",
   "pricing.configurator.excel_web_description": "Použite súbory Excel alebo extrahujte dáta z webových stránok.",
-  "pricing.configurator.integrations_label": "Externé integrácie",
   "pricing.configurator.integrations_description": "Zahŕňa emaily, ERP/CRM a chatovacie aplikácie.",
-  "pricing.configurator.voice_label": "Hlasová komunikácia",
   "pricing.configurator.voice_description": "Zahŕňa hlasový vstup (STT) a hlasový výstup (TTS).",
   "pricing.configurator.recommendation_title": "Odporúčaný balíček",
-  "pricing.configurator.includes_words": "Zahŕňa až {{count}} slov",
-  "pricing.configurator.includes_conversations": "Zahŕňa až {{count}} konverzácií",
-  "pricing.configurator.includes_languages": "Zahŕňa až {{count}} jazykov",
-  "pricing.configurator.includes_pdf_word": "Zahŕňa nahrávanie súborov PDF a Word",
-  "pricing.configurator.includes_excel_web": "Zahŕňa nahrávanie súborov Excel a extrakt z webu",
-  "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie",
-  "pricing.configurator.includes_voice": "Zahŕňa hlasovú komunikáciu",
+  "pricing.configurator.includes_title": "Zahŕňa:",
+  "pricing.configurator.includes_words": "Do {{count}} slov",
+  "pricing.configurator.includes_conversations": "Do {{count}} konverzácií",
+  "pricing.configurator.includes_languages": "Do {{count}} jazykov",
+  "pricing.configurator.includes_pdf_word": "Nahrávanie súborov PDF a Word",
+  "pricing.configurator.includes_excel_web": "Nahrávanie Excel a extrakt z webu",
+  "pricing.configurator.includes_integrations": "Externé integrácie",
+  "pricing.configurator.includes_voice": "Hlasová komunikácia",
   "pricing.configurator.yearly_price": "Ročná cena: {{price}}",
   "pricing.configurator.monthly_price": "Mesačná cena: {{price}}"
 };
@@ -483,4 +478,5 @@ const sk: typeof en = {
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
 
+    
     
