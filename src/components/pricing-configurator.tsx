@@ -55,69 +55,92 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   });
   
   const [recommendedPlan, setRecommendedPlan] = useState<PricingPlan>(pricingConfig.plans[0]);
-  const userInteractionSource = useRef<UserInteractionSource>(null);
+  const interactionSource = useRef<UserInteractionSource>(null);
+  const isUpdating = useRef(false);
 
-  const handleValueChange = useCallback((source: keyof ConfiguratorValues, value: any) => {
-    userInteractionSource.current = source;
+  const handleValueChange = (source: keyof ConfiguratorValues, value: any) => {
+    interactionSource.current = source;
     setValues(prev => ({ ...prev, [source]: value }));
-  }, []);
+  };
 
   useEffect(() => {
-    const newPlan = getPlanByValues(values);
-    setRecommendedPlan(newPlan);
+    if (isUpdating.current) return;
+
+    const source = interactionSource.current;
+    if (!source) {
+        setRecommendedPlan(getPlanByValues(values));
+        return;
+    };
+
+    const currentRecommendedPlan = getPlanByValues(values);
+    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === currentRecommendedPlan.id);
     
-    const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === newPlan.id);
-    const previousPlan = getPlanByValues({
-        ...values,
-        [userInteractionSource.current!]: values[userInteractionSource.current!], 
-    });
-    const previousPlanIndex = pricingConfig.plans.findIndex(p => p.id === previousPlan.id);
-
-    // Only update other values if the plan has been upgraded by user interaction
-    if (currentPlanIndex > previousPlanIndex && userInteractionSource.current) {
-        let newValues = { ...values };
-        const planFeatures = newPlan.features;
-
-        const syncSlider = (key: 'words' | 'conversations' | 'languages', steps: number[], featureValue: TranslationKey) => {
-            const featureString = t(featureValue);
-            const requiredValue = parseInt(featureString.replace(/\D/g, ''));
-            if (!isNaN(requiredValue) && newValues[key] < requiredValue) {
-                newValues[key] = requiredValue;
-            } else if (featureString.toLowerCase().includes('unlimited') || featureString.toLowerCase().includes('bez limitu')) {
-                newValues[key] = steps[steps.length - 1];
-            }
-        };
-
-        syncSlider('words', wordSteps, planFeatures.words as TranslationKey);
-        syncSlider('conversations', conversationSteps, planFeatures.conversations as TranslationKey);
-        syncSlider('languages', languageSteps, planFeatures.languages as TranslationKey);
-        
-        newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
-        newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
-        newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
-        newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
-
-        // Prevent chain reaction by setting values directly without triggering another interaction source
-        userInteractionSource.current = null;
-        setValues(newValues);
-
-    } else if (userInteractionSource.current) {
-        // Sync downwards for switches if sliders are moved down
-        let newValues = { ...values };
-        const planFeatures = newPlan.features;
-        newValues.pdfWord = planFeatures.pdf === true || planFeatures.word === true;
-        newValues.excelWeb = planFeatures.excel === true || planFeatures.web_extract === true;
-        newValues.integrations = planFeatures.erp_crm !== false || planFeatures.whatsapp === true;
-        newValues.voice = planFeatures.stt === true || planFeatures.tts === true;
-        
-        // Only update if there's a change to prevent infinite loops
-        if (JSON.stringify(newValues) !== JSON.stringify(values)) {
-            userInteractionSource.current = null;
-            setValues(newValues);
-        }
+    let oldValues = {...values};
+    // Revert the current change to get the previous state
+    // This is a bit tricky, but needed to find the "previous plan"
+    if(typeof values[source] === 'boolean') {
+        oldValues[source] = !values[source];
+    } else if (source === 'words') {
+        const currentIndex = wordSteps.indexOf(values[source]);
+        oldValues[source] = wordSteps[Math.max(0, currentIndex -1 )];
+    } else if (source === 'conversations') {
+        const currentIndex = conversationSteps.indexOf(values[source]);
+        oldValues[source] = conversationSteps[Math.max(0, currentIndex - 1)];
+    } else if (source === 'languages') {
+        const currentIndex = languageSteps.indexOf(values[source]);
+        oldValues[source] = languageSteps[Math.max(0, currentIndex - 1)];
     }
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    const previousRecommendedPlan = getPlanByValues(oldValues);
+    const previousPlanIndex = pricingConfig.plans.findIndex(p => p.id === previousRecommendedPlan.id);
+
+    if (currentPlanIndex > previousPlanIndex) {
+        isUpdating.current = true;
+        let newValues = { ...values };
+        const targetPlanFeatures = currentRecommendedPlan.features;
+
+        const getNumericValue = (featureValue: TranslationKey): number => {
+            const featureString = t(featureValue);
+            return parseInt(featureString.replace(/\D/g, '')) || 0;
+        }
+
+        // Sync Sliders up
+        const targetWords = getNumericValue(targetPlanFeatures.words as TranslationKey);
+        if (newValues.words < targetWords) newValues.words = targetWords;
+        
+        const targetConversations = getNumericValue(targetPlanFeatures.conversations as TranslationKey);
+        if (newValues.conversations < targetConversations) newValues.conversations = targetConversations;
+
+        const targetLanguages = getNumericValue(targetPlanFeatures.languages as TranslationKey);
+        if (newValues.languages < targetLanguages) newValues.languages = targetLanguages;
+
+        // Sync Switches up
+        if (targetPlanFeatures.pdf || targetPlanFeatures.word) newValues.pdfWord = true;
+        if (targetPlanFeatures.excel || targetPlanFeatures.web_extract) newValues.excelWeb = true;
+        if (targetPlanFeatures.erp_crm || targetPlanFeatures.whatsapp || targetPlanFeatures.messenger) newValues.integrations = true;
+        if (targetPlanFeatures.stt || targetPlanFeatures.tts) newValues.voice = true;
+
+        setValues(newValues);
+        setRecommendedPlan(currentRecommendedPlan);
+
+        // Allow updates again in the next render cycle
+        setTimeout(() => {
+          isUpdating.current = false
+          interactionSource.current = null;
+        }, 0)
+    } else {
+        // Sync switches down if sliders are moved down
+        let newValues = {...values};
+        newValues.pdfWord = currentRecommendedPlan.features.pdf === true || currentRecommendedPlan.features.word === true;
+        newValues.excelWeb = currentRecommendedPlan.features.excel === true || currentRecommendedPlan.features.web_extract === true;
+        newValues.integrations = !!currentRecommendedPlan.features.erp_crm || currentRecommendedPlan.features.whatsapp === true || currentRecommendedPlan.features.messenger === true;
+        newValues.voice = currentRecommendedPlan.features.stt === true || currentRecommendedPlan.features.tts === true;
+        if(JSON.stringify(newValues) !== JSON.stringify(values)) {
+            setValues(newValues)
+        }
+        setRecommendedPlan(currentRecommendedPlan);
+    }
+
   }, [values, t]);
 
   const formatNumber = (num: number, type: 'words' | 'conversations' | 'languages') => {
@@ -204,19 +227,19 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         {/* Switches */}
         <div className="space-y-4">
             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="pdf-word-switch" className="flex-1 text-sm">{t('pricing.configurator.pdf_word_description')}</Label>
+                <Label htmlFor="pdf-word-switch" className="flex-1 text-sm cursor-pointer">{t('pricing.configurator.pdf_word_description')}</Label>
                 <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={(checked) => handleValueChange('pdfWord', checked)} />
             </div>
             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="excel-web-switch" className="flex-1 text-sm">{t('pricing.configurator.excel_web_description')}</Label>
+                <Label htmlFor="excel-web-switch" className="flex-1 text-sm cursor-pointer">{t('pricing.configurator.excel_web_description')}</Label>
                 <Switch id="excel-web-switch" checked={values.excelWeb} onCheckedChange={(checked) => handleValueChange('excelWeb', checked)} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="integrations-switch" className="flex-1 text-sm">{t('pricing.configurator.integrations_description')}</Label>
+                <Label htmlFor="integrations-switch" className="flex-1 text-sm cursor-pointer">{t('pricing.configurator.integrations_description')}</Label>
                 <Switch id="integrations-switch" checked={values.integrations} onCheckedChange={(checked) => handleValueChange('integrations', checked)} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="voice-switch" className="flex-1 text-sm">{t('pricing.configurator.voice_description')}</Label>
+                <Label htmlFor="voice-switch" className="flex-1 text-sm cursor-pointer">{t('pricing.configurator.voice_description')}</Label>
                 <Switch id="voice-switch" checked={values.voice} onCheckedChange={(checked) => handleValueChange('voice', checked)} />
             </div>
         </div>
@@ -294,3 +317,5 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
+
+    
