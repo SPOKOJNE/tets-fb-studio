@@ -44,7 +44,7 @@ export default function PricingPage() {
       // Default to icons
       return value 
         ? <Check className={cn("text-primary", featureDisplayConfig.size)} /> 
-        : <X className={cn("text-foreground", featureDisplayConfig.size)} />;
+        : <X className={cn("text-muted-foreground", featureDisplayConfig.size)} />;
     }
     return t(value);
   }
@@ -131,7 +131,7 @@ export default function PricingPage() {
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
             <div className="border rounded-lg overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-5">
+                 <div className="grid grid-cols-1 md:grid-cols-5">
                     <div className="hidden md:block"></div>
                      {pricingConfig.plans.map((plan) => (
                         <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-end py-2", plan.highlight && "bg-primary/5")}>
