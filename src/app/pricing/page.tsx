@@ -131,10 +131,10 @@ export default function PricingPage() {
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
             <div className="border rounded-lg overflow-hidden">
-                 <div className="grid grid-cols-1 md:grid-cols-5">
-                    <div className="hidden md:block"></div>
-                     {pricingConfig.plans.map((plan) => (
-                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-end py-2", plan.highlight && "bg-primary/5")}>
+                 <div className="grid grid-cols-1 md:grid-cols-5 border-t">
+                    <div className="hidden md:block h-8"></div>
+                     {pricingConfig.plans.map((plan, index) => (
+                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-center", plan.highlight && "bg-primary/5", index > 0 && "md:border-l")}>
                             {plan.highlight && (
                                 <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                     {t("pricing.most_popular")}
@@ -214,3 +214,5 @@ export default function PricingPage() {
     </div>
   );
 }
+
+    
