@@ -62,7 +62,8 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     return pricingConfig.plans[0];
   }, [values]);
 
-  const formatNumber = (num: number) => {
+  const formatNumber = (num: number, isWordSlider: boolean = false) => {
+    if (isWordSlider && num >= 50000) return t('pricing.values.knowledge_base_premium');
     if (num >= 50000) return t('pricing.values.knowledge_base_premium');
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
@@ -84,7 +85,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         {/* Sliders */}
         <div className="space-y-8">
             <div>
-                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words)}</span></Label>
+                <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words, true)}</span></Label>
                 <Slider 
                     id="words-slider" 
                     min={0} 
@@ -96,8 +97,8 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 />
                  <div className="flex justify-between text-xs text-muted-foreground mt-2">
                     {wordSteps.map((step, index) => (
-                        <span key={step} className={cn("cursor-pointer", wordStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, words: step }))}>
-                            {formatNumber(step)}
+                        <span key={step} className={cn("cursor-pointer flex-1 text-center", wordStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, words: step }))}>
+                            {formatNumber(step, true)}
                         </span>
                     ))}
                 </div>
