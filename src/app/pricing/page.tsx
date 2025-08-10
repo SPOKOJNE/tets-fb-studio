@@ -58,7 +58,7 @@ export default function PricingPage() {
         <nav className="flex items-center gap-4">
            <div className="flex items-center gap-2">
            <Globe className="h-4 w-4 text-muted-foreground" />
-            <Select value={language} onValuechange={(value) => setLanguage(value as 'en' | 'sk')}>
+            <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'sk')}>
                 <SelectTrigger className="w-auto text-xs h-8">
                     <SelectValue placeholder={t('language')} />
                 </SelectTrigger>
@@ -134,7 +134,7 @@ export default function PricingPage() {
                 </div>
 
                 {/* Plan Columns */}
-                {pricingConfig.plans.map((plan, index) => (
+                {pricingConfig.plans.map((plan) => (
                     <div key={plan.id} className={cn("col-span-1 flex flex-col border-b md:border-b-0 md:border-l", plan.highlight && "bg-primary/5")}>
                         <div className="relative p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-transparent">
                              {plan.highlight && (
@@ -166,7 +166,7 @@ export default function PricingPage() {
                                 {pricingFeatures.map((category) => (
                                     <div key={category.id} className="md:border-t">
                                         <div className="h-12 bg-transparent flex items-center p-4 font-bold text-lg md:hidden">{t(category.name)}</div>
-                                        <div className="md:hidden h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">&nbsp;</div>
+                                        <div className="md:hidden h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg md:bg-transparent">&nbsp;</div>
                                         {category.features.map((feature) => (
                                         <div key={feature.id} className="h-8 text-center flex flex-col justify-center items-center p-4 border-t md:border-t-0">
                                             <span className="md:hidden font-semibold">{t(feature.name)}</span>
@@ -193,3 +193,4 @@ export default function PricingPage() {
       </footer>
     </div>
   );
+}
