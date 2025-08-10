@@ -84,14 +84,6 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'support_type', name: 'pricing.features.support.type', tooltipKey: 'pricing.tooltips.support_type' },
       ]
     },
-    {
-      id: 'custom_integration_section',
-      name: 'pricing.features.custom_integration_section',
-      tooltipKey: 'pricing.tooltips.integration',
-      features: [
-        { id: 'custom_integration', name: 'pricing.features.integration.custom', tooltipKey: 'pricing.tooltips.integration_custom' },
-      ]
-    },
 ];
 
 export type PricingPlan = {
