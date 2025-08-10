@@ -121,6 +121,8 @@ const en = {
   "pricing.features.chatbot_communication.conversations": "Conversations/month",
   "pricing.features.chatbot_communication.languages": "Number of languages",
   "pricing.features.chatbot_communication.auto_translate": "Automatic translations",
+  "pricing.features.chatbot_communication.stt": "Voice Input (STT)",
+  "pricing.features.chatbot_communication.tts": "Voice Output (TTS)",
   
   "pricing.features.support": "Support",
   "pricing.features.support.type": "Support Type",
@@ -164,7 +166,9 @@ const en = {
   "pricing.tooltips.chatbot_communication_conversations": "The maximum number of conversations your chatbot can have with users per month.",
   "pricing.tooltips.chatbot_communication_languages": "The number of languages your chatbot can understand and respond in.",
   "pricing.tooltips.chatbot_communication_auto_translate": "The chatbot can automatically translate its responses to the user's language.",
-  
+  "pricing.tooltips.chatbot_communication.stt": "Allows users to interact with the chatbot using their voice (Speech-to-Text).",
+  "pricing.tooltips.chatbot_communication.tts": "The chatbot can respond with a synthesized voice (Text-to-Speech).",
+
   "pricing.tooltips.support": "The level of customer support you will receive.",
   "pricing.tooltips.support_type": "Community support is provided via forums, while Priority support gives you direct access to our support team.",
   "pricing.tooltips.integration": "Options for connecting the chatbot with other systems.",
@@ -294,6 +298,8 @@ const sk: typeof en = {
   "pricing.features.chatbot_communication.conversations": "Konverzácií za mesiac",
   "pricing.features.chatbot_communication.languages": "Počet jazykov",
   "pricing.features.chatbot_communication.auto_translate": "Automatické preklady",
+  "pricing.features.chatbot_communication.stt": "Hlasový vstup (STT)",
+  "pricing.features.chatbot_communication.tts": "Hlasový výstup (TTS)",
 
   "pricing.features.support": "Podpora",
   "pricing.features.support.type": "Typ podpory",
@@ -337,6 +343,8 @@ const sk: typeof en = {
   "pricing.tooltips.chatbot_communication_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
   "pricing.tooltips.chatbot_communication_languages": "Počet jazykov, ktorým váš chatbot rozumie a dokáže v nich komunikovať.",
   "pricing.tooltips.chatbot_communication_auto_translate": "Automatické preklady znalostnej databázy do zvolených jazykov. Umožní vám zadať znalostné dáta iba v primárnom jazyku ale AI ChatBot bude komunikovať aj v ďalších jazykoch podľa zvoleného balíčka a nastavení.",
+  "pricing.tooltips.chatbot_communication.stt": "Umožňuje používateľom komunikovať s chatbotom pomocou hlasu (prepis reči na text).",
+  "pricing.tooltips.chatbot_communication.tts": "Chatbot môže odpovedať syntetizovaným hlasom (prepis textu na reč).",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
   "pricing.tooltips.support_type": "Komunitná podpora je poskytovaná prostredníctvom fór, zatiaľ čo Prioritná podpora vám poskytuje priamy prístup k nášmu tímu podpory.",

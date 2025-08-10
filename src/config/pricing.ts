@@ -59,6 +59,8 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'conversations', name: 'pricing.features.chatbot_communication.conversations', tooltipKey: 'pricing.tooltips.chatbot_communication_conversations' },
         { id: 'languages', name: 'pricing.features.chatbot_communication.languages', tooltipKey: 'pricing.tooltips.chatbot_communication_languages' },
         { id: 'auto_translate', name: 'pricing.features.chatbot_communication.auto_translate', tooltipKey: 'pricing.tooltips.chatbot_communication_auto_translate' },
+        { id: 'stt', name: 'pricing.features.chatbot_communication.stt', tooltipKey: 'pricing.tooltips.chatbot_communication_stt' },
+        { id: 'tts', name: 'pricing.features.chatbot_communication.tts', tooltipKey: 'pricing.tooltips.chatbot_communication_tts' },
       ]
     },
     { 
@@ -122,6 +124,8 @@ export const pricingConfig: PricingConfig = {
         languages: "pricing.values.languages_basic",
         auto_translate: false,
         conversations: "pricing.values.conversations_basic",
+        stt: false,
+        tts: false,
         support_type: "pricing.values.support_community",
         custom_integration: false
       },
@@ -149,6 +153,8 @@ export const pricingConfig: PricingConfig = {
         languages: "pricing.values.languages_medium",
         auto_translate: true,
         conversations: "pricing.values.conversations_medium",
+        stt: false,
+        tts: false,
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -177,6 +183,8 @@ export const pricingConfig: PricingConfig = {
         languages: "pricing.values.languages_pro",
         auto_translate: true,
         conversations: "pricing.values.conversations_pro",
+        stt: false,
+        tts: false,
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -187,7 +195,7 @@ export const pricingConfig: PricingConfig = {
       description: "pricing.premium.description",
       price: {
         monthly: 499,
-        yearly: 4499,
+        yearly: 4199,
       },
       features: {
         words: "pricing.values.knowledge_base_premium",
@@ -204,6 +212,8 @@ export const pricingConfig: PricingConfig = {
         languages: "pricing.values.languages_premium",
         auto_translate: true,
         conversations: "pricing.values.conversations_premium",
+        stt: true,
+        tts: true,
         support_type: "pricing.values.support_priority",
         custom_integration: true
       },
