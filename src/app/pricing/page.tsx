@@ -28,6 +28,11 @@ export default function PricingPage() {
     const savings = yearlyTotal - plan.price.yearly;
     return Math.round((savings / yearlyTotal) * 100);
   };
+  
+  const getHighestSavings = () => {
+    return Math.max(...pricingConfig.plans.map(calculateSavings));
+  };
+
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -78,7 +83,7 @@ export default function PricingPage() {
               <Label htmlFor="billing-cycle" className="flex items-center gap-2">
                 {t("pricing.yearly")}
                 <span className="text-xs font-semibold bg-primary/20 text-primary px-2 py-0.5 rounded-full">
-                  {t("pricing.save_up_to", { percentage: calculateSavings(pricingConfig.plans[3]) })}%
+                  {t("pricing.save_up_to", { percentage: getHighestSavings() })}%
                 </span>
               </Label>
             </div>
@@ -109,6 +114,11 @@ export default function PricingPage() {
                       <span className="text-muted-foreground">
                         /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year" as any)}
                       </span>
+                       {billingCycle === 'yearly' && calculateSavings(plan) > 0 && (
+                          <div className="text-sm font-semibold text-primary mt-2">
+                             {t('pricing.save_now', { percentage: calculateSavings(plan) })}%
+                          </div>
+                       )}
                     </div>
                     <ul className="space-y-3">
                       {plan.features.map((feature, fIndex) => (
