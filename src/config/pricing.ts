@@ -1,6 +1,24 @@
 
 import { TranslationKey } from "@/lib/i12n";
 
+export type FeatureDisplayConfig = {
+  style: 'icons' | 'emojis';
+  size: string; // TailwindCSS size classes e.g., 'h-6 w-6'
+  emojis: {
+    included: string;
+    excluded: string;
+  };
+};
+
+export const featureDisplayConfig: FeatureDisplayConfig = {
+  style: 'icons', // 'icons' or 'emojis'
+  size: 'h-6 w-6', // e.g., 'h-5 w-5', 'h-6 w-6'
+  emojis: {
+    included: '✅',
+    excluded: '❌'
+  }
+};
+
 export type SubFeature = {
   id: string;
   name: TranslationKey;

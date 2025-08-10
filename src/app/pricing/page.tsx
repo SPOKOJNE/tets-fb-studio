@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Check, Bot, Globe, Zap, X } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
-import { pricingConfig, PricingPlan, pricingFeatures } from "@/config/pricing";
+import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig } from "@/config/pricing";
 import {
   Select,
   SelectContent,
@@ -37,7 +37,14 @@ export default function PricingPage() {
 
   const renderFeatureValue = (value: TranslationKey | boolean) => {
     if (typeof value === 'boolean') {
-      return value ? <Check className="h-6 w-6 text-primary" /> : <X className="h-6 w-6 text-muted-foreground" />;
+      if (featureDisplayConfig.style === 'emojis') {
+        const emoji = value ? featureDisplayConfig.emojis.included : featureDisplayConfig.emojis.excluded;
+        return <span className={cn(featureDisplayConfig.size, 'flex items-center justify-center', !value && 'opacity-50')}>{emoji}</span>;
+      }
+      // Default to icons
+      return value 
+        ? <Check className={cn("text-primary", featureDisplayConfig.size)} /> 
+        : <X className={cn("text-muted-foreground", featureDisplayConfig.size)} />;
     }
     return t(value);
   }
