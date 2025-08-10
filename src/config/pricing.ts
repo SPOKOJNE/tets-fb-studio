@@ -33,8 +33,8 @@ export type FeatureCategory = {
 };
 
 export const pricingFeatures: FeatureCategory[] = [
-    { 
-      id: 'knowledge_base', 
+    {
+      id: 'knowledge_base',
       name: 'pricing.features.knowledge_base',
       tooltipKey: 'pricing.tooltips.knowledge_base',
       features: [
@@ -45,14 +45,14 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'formulation_correction', name: 'pricing.features.knowledge_base.formulation_correction', tooltipKey: 'pricing.tooltips.knowledge_base_formulation_correction' },
         { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization', tooltipKey: 'pricing.tooltips.knowledge_base_anonymization' },
         { id: 'block_optimization', name: 'pricing.features.knowledge_base.block_optimization', tooltipKey: 'pricing.tooltips.knowledge_base_block_optimization' },
-        { id: 'pdf', name: 'pricing.features.knowledge_base.pdf', tooltipKey: 'pricing.tooltips.knowledge_base.pdf' },
+        { id: 'pdf', name: 'pricing.features.knowledge_base.pdf', tooltipKey: 'pricing.tooltips.knowledge_base_pdf' },
         { id: 'word', name: 'pricing.features.knowledge_base.word', tooltipKey: 'pricing.tooltips.knowledge_base_word' },
         { id: 'excel', name: 'pricing.features.knowledge_base.excel', tooltipKey: 'pricing.tooltips.knowledge_base_excel' },
         { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract', tooltipKey: 'pricing.tooltips.knowledge_base_web_extract' },
       ]
     },
-    { 
-      id: 'chatbot_communication', 
+    {
+      id: 'chatbot_communication',
       name: 'pricing.features.chatbot_communication',
       tooltipKey: 'pricing.tooltips.chatbot_communication',
       features: [
@@ -64,17 +64,27 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'tts', name: 'pricing.features.chatbot_communication.tts', tooltipKey: 'pricing.tooltips.chatbot_communication_tts' },
       ]
     },
-    { 
-      id: 'support', 
+    {
+      id: 'integration',
+      name: 'pricing.features.integration',
+      tooltipKey: 'pricing.tooltips.integration',
+      features: [
+        { id: 'web', name: 'pricing.features.integration.web', tooltipKey: 'pricing.tooltips.integration_web' },
+        { id: 'emails', name: 'pricing.features.integration.emails', tooltipKey: 'pricing.tooltips.integration_emails' },
+        { id: 'erp_crm', name: 'pricing.features.integration.erp_crm', tooltipKey: 'pricing.tooltips.integration_erp_crm' },
+      ]
+    },
+    {
+      id: 'support',
       name: 'pricing.features.support',
       tooltipKey: 'pricing.tooltips.support',
       features: [
         { id: 'support_type', name: 'pricing.features.support.type', tooltipKey: 'pricing.tooltips.support_type' },
       ]
     },
-    { 
-      id: 'integration', 
-      name: 'pricing.features.integration',
+    {
+      id: 'custom_integration_section',
+      name: 'pricing.features.custom_integration_section',
       tooltipKey: 'pricing.tooltips.integration',
       features: [
         { id: 'custom_integration', name: 'pricing.features.integration.custom', tooltipKey: 'pricing.tooltips.integration_custom' },
@@ -128,8 +138,11 @@ export const pricingConfig: PricingConfig = {
         auto_translate: false,
         stt: false,
         tts: false,
+        web: true,
+        emails: false,
+        erp_crm: "pricing.values.erp_crm_basic",
         support_type: "pricing.values.support_community",
-        custom_integration: false
+        custom_integration: false,
       },
     },
     {
@@ -158,6 +171,9 @@ export const pricingConfig: PricingConfig = {
         auto_translate: true,
         stt: false,
         tts: false,
+        web: true,
+        emails: true,
+        erp_crm: "pricing.values.erp_crm_medium",
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -189,6 +205,9 @@ export const pricingConfig: PricingConfig = {
         auto_translate: true,
         stt: false,
         tts: false,
+        web: true,
+        emails: true,
+        erp_crm: "pricing.values.erp_crm_pro",
         support_type: "pricing.values.support_priority",
         custom_integration: false
       },
@@ -219,6 +238,9 @@ export const pricingConfig: PricingConfig = {
         auto_translate: true,
         stt: true,
         tts: true,
+        web: true,
+        emails: true,
+        erp_crm: "pricing.values.erp_crm_premium",
         support_type: "pricing.values.support_priority",
         custom_integration: true
       },

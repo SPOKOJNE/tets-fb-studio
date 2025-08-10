@@ -199,7 +199,7 @@ export default function PricingPage() {
                         {/* Features */}
                         {category.features.map(feature => (
                            <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
-                                <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80"> 
+                                <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80">
                                   {t(feature.name)}
                                   <InfoTooltip text={feature.tooltipKey} />
                                 </div>
@@ -213,7 +213,7 @@ export default function PricingPage() {
                         ))}
                     </div>
                 ))}
-                
+
                  {/* Footer/CTA */}
                  <div className="grid grid-cols-1 md:grid-cols-5 border-t">
                      <div className="hidden md:block"></div>
@@ -223,6 +223,9 @@ export default function PricingPage() {
                         </div>
                      ))}
                  </div>
+            </div>
+            <div className="mt-4 text-xs text-muted-foreground">
+              {t('pricing.values.yearly_payment_note')}
             </div>
           </div>
         </section>

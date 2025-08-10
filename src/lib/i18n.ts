@@ -128,8 +128,13 @@ const en = {
   "pricing.features.support": "Support",
   "pricing.features.support.type": "Support Type",
   
-  "pricing.features.integration": "Integration",
+  "pricing.features.custom_integration_section": "Integration",
   "pricing.features.integration.custom": "Custom Integration",
+  
+  "pricing.features.integration": "Integrations",
+  "pricing.features.integration.web": "WEB",
+  "pricing.features.integration.emails": "Emails",
+  "pricing.features.integration.erp_crm": "ERP/CRM Systems",
   
   "pricing.values.knowledge_base_basic": "Up to 3,000 words",
   "pricing.values.knowledge_base_medium": "Up to 10,000 words",
@@ -153,12 +158,17 @@ const en = {
   "pricing.values.block_updates_medium": "30",
   "pricing.values.block_updates_pro": "300",
   "pricing.values.block_updates_premium": "Unlimited",
-
+  "pricing.values.erp_crm_basic": "0",
+  "pricing.values.erp_crm_medium": "0",
+  "pricing.values.erp_crm_pro": "1 per year*",
+  "pricing.values.erp_crm_premium": "3 per year*",
+  "pricing.values.yearly_payment_note": "*With yearly payment",
+  
   "pricing.tooltips.knowledge_base": "Features related to providing data for the AI chatbot.",
   "pricing.tooltips.knowledge_base_words": "The maximum number of words the AI can learn from across all your data sources.",
   "pricing.tooltips.knowledge_base_copy_paste": "Allows you to directly paste text as a knowledge source.",
   "pricing.tooltips.knowledge_base_txt": "Upload plain text files (.txt) as a knowledge source.",
-  "pricing.tooltips.knowledge_base.pdf": "Upload PDF documents as a knowledge source. The text will be extracted.",
+  "pricing.tooltips.knowledge_base_pdf": "Upload PDF documents as a knowledge source. The text will be extracted.",
   "pricing.tooltips.knowledge_base_word": "Upload Microsoft Word documents (.docx) as a knowledge source.",
   "pricing.tooltips.knowledge_base_excel": "Upload Microsoft Excel spreadsheets (.xlsx) to provide structured data.",
   "pricing.tooltips.knowledge_base_web_extract": "Automatically extract information from a website by providing a URL.",
@@ -177,7 +187,11 @@ const en = {
 
   "pricing.tooltips.support": "The level of customer support you will receive.",
   "pricing.tooltips.support_type": "Community support is provided via forums, while Priority support gives you direct access to our support team.",
+  
   "pricing.tooltips.integration": "Options for connecting the chatbot with other systems.",
+  "pricing.tooltips.integration_web": "Embed the chatbot on your website.",
+  "pricing.tooltips.integration_emails": "Connect the chatbot to your email to handle inquiries.",
+  "pricing.tooltips.integration_erp_crm": "Integrate the chatbot with your existing ERP or CRM systems.",
   "pricing.tooltips.integration_custom": "We provide assistance with integrating the chatbot into your specific systems and workflows."
 };
 
@@ -283,7 +297,7 @@ const sk: typeof en = {
   "pricing.medium.name": "Medium",
   "pricing.medium.description": "Ak váš online rastie",
   "pricing.pro.name": "Pro",
-  "pricing.pro.description": "Pre zabehnuý online",
+  "pricing.pro.description": "Pre zabehnutý online",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "Pre online bez limitov",
 
@@ -311,8 +325,13 @@ const sk: typeof en = {
   "pricing.features.support": "Podpora",
   "pricing.features.support.type": "Typ podpory",
 
-  "pricing.features.integration": "Integrácia",
+  "pricing.features.custom_integration_section": "Integrácia",
   "pricing.features.integration.custom": "Vlastná integrácia",
+  
+  "pricing.features.integration": "Integrácie",
+  "pricing.features.integration.web": "WEB",
+  "pricing.features.integration.emails": "Emaily",
+  "pricing.features.integration.erp_crm": "ERP/CRM systémy",
 
   "pricing.values.knowledge_base_basic": "3 000",
   "pricing.values.knowledge_base_medium": "10 000",
@@ -336,12 +355,17 @@ const sk: typeof en = {
   "pricing.values.block_updates_medium": "15",
   "pricing.values.block_updates_pro": "Neobmedzene",
   "pricing.values.block_updates_premium": "Neobmedzene",
+  "pricing.values.erp_crm_basic": "0",
+  "pricing.values.erp_crm_medium": "0",
+  "pricing.values.erp_crm_pro": "1 ročne*",
+  "pricing.values.erp_crm_premium": "3 ročne*",
+  "pricing.values.yearly_payment_note": "*Pri ročnej platbe",
 
   "pricing.tooltips.knowledge_base": "Funkcionality súvisiace s nastavením a správou údajov pre znalosti vášho AI chatbota.",
   "pricing.tooltips.knowledge_base_words": "Maximálny počet slov v primárnom jazyku, spolu zo všetkých vašich znalostných zdrojov, z ktorých sa váš AI Chatbot môže učiť.",
   "pricing.tooltips.knowledge_base_copy_paste": "Texty pre znalosti AI ChatBota môžete vpísať priamo ako text, alebo vložiť pomocou Copy/Paste.",
   "pricing.tooltips.knowledge_base_txt": "Možnosť nahrať znalostné informácie ako textové súbory (.txt).",
-  "pricing.tooltips.knowledge_base.pdf": "Možnosť nahrávať PDF dokumenty ako zdroj znalostí.",
+  "pricing.tooltips.knowledge_base_pdf": "Možnosť nahrávať PDF dokumenty ako zdroj znalostí.",
   "pricing.tooltips.knowledge_base_word": "Možnosť nahrávať dokumenty Microsoft Word (.docx) ako zdroj znalostí.",
   "pricing.tooltips.knowledge_base_excel": "Možnosť nahrávať tabuľky Microsoft Excel (.xlsx) ako zdroj znalostí.",
   "pricing.tooltips.knowledge_base_web_extract": "Možnosť extrahovať znalostné informácie z webovej stránky zadaním URL adries.",
@@ -360,7 +384,11 @@ const sk: typeof en = {
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
   "pricing.tooltips.support_type": "Komunitná podpora je poskytovaná prostredníctvom fór, zatiaľ čo Prioritná podpora vám poskytuje priamy prístup k nášmu tímu podpory.",
+  
   "pricing.tooltips.integration": "Možnosti prepojenia chatbota s inými systémami.",
+  "pricing.tooltips.integration_web": "Vložte chatbota na svoju webovú stránku.",
+  "pricing.tooltips.integration_emails": "Prepojte chatbota so svojím e-mailom na spracovanie dopytov.",
+  "pricing.tooltips.integration_erp_crm": "Integrujte chatbota s vašimi existujúcimi systémami ERP alebo CRM.",
   "pricing.tooltips.integration_custom": "Poskytujeme pomoc s integráciou chatbota do vašich špecifických systémov a pracovných postupov."
 };
 
