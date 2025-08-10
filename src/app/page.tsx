@@ -86,9 +86,14 @@ export default function LandingPage() {
 
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
-              {t("landing.features.title")}
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
+                {t("landing.features.title")}
+              </h2>
+               <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
+                {t("landing.features.subtitle")}
+              </p>
+            </div>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               <Card>
                 <CardHeader>
