@@ -115,6 +115,7 @@ const en = {
   "pricing.features.knowledge_base.anonymization": "Anonymization",
   "pricing.features.knowledge_base.formulation_correction": "Formulation Correction",
   "pricing.features.knowledge_base.block_optimization": "Block Optimization",
+  "pricing.features.knowledge_base.block_updates": "Block Updates per Month",
   
   "pricing.features.chatbot_communication": "Chatbot Communication",
   "pricing.features.chatbot_communication.conversations": "Conversations/month",
@@ -141,6 +142,10 @@ const en = {
   "pricing.values.conversations_premium": "Unlimited",
   "pricing.values.support_community": "Community",
   "pricing.values.support_priority": "Priority",
+  "pricing.values.block_updates_basic": "5",
+  "pricing.values.block_updates_medium": "30",
+  "pricing.values.block_updates_pro": "300",
+  "pricing.values.block_updates_premium": "Unlimited",
 
   "pricing.tooltips.knowledge_base": "Features related to providing data for the AI chatbot.",
   "pricing.tooltips.knowledge_base_words": "The maximum number of words the AI can learn from across all your data sources.",
@@ -153,6 +158,7 @@ const en = {
   "pricing.tooltips.knowledge_base_anonymization": "Automatically detect and remove sensitive personal data (like names, emails) from your sources.",
   "pricing.tooltips.knowledge_base_formulation_correction": "AI corrects and improves the phrasing of your texts for better clarity and professionalism.",
   "pricing.tooltips.knowledge_base_block_optimization": "AI analyzes your knowledge base and suggests how to structure it into logical blocks for more effective responses.",
+  "pricing.tooltips.knowledge_base_block_updates": "The maximum number of blocks the AI can update or optimize in your knowledge base per month.",
   
   "pricing.tooltips.chatbot_communication": "Features related to the chatbot's communication capabilities and usage limits.",
   "pricing.tooltips.chatbot_communication_conversations": "The maximum number of conversations your chatbot can have with users per month.",
@@ -282,6 +288,7 @@ const sk: typeof en = {
   "pricing.features.knowledge_base.anonymization": "Anonymizácia",
   "pricing.features.knowledge_base.formulation_correction": "Korekcia formulácií",
   "pricing.features.knowledge_base.block_optimization": "Optimalizácia blokov",
+  "pricing.features.knowledge_base.block_updates": "Aktualizácia blokov za mesiac",
 
   "pricing.features.chatbot_communication": "Komunikácia chatbota",
   "pricing.features.chatbot_communication.conversations": "Konverzácií za mesiac",
@@ -308,6 +315,10 @@ const sk: typeof en = {
   "pricing.values.conversations_premium": "Neobmedzene",
   "pricing.values.support_community": "Komunitná",
   "pricing.values.support_priority": "Prioritná",
+  "pricing.values.block_updates_basic": "5",
+  "pricing.values.block_updates_medium": "30",
+  "pricing.values.block_updates_pro": "300",
+  "pricing.values.block_updates_premium": "Neobmedzene",
 
   "pricing.tooltips.knowledge_base": "Funkcionality súvisiace s nastavením a správou údajov pre znalosti vášho AI chatbota.",
   "pricing.tooltips.knowledge_base_words": "Maximálny počet slov v primárnom jazyku, spolu zo všetkých vašich znalostných zdrojov, z ktorých sa váš AI Chatbot môže učiť.",
@@ -320,6 +331,7 @@ const sk: typeof en = {
   "pricing.tooltips.knowledge_base_anonymization": "Automatická detekcia a odstránenie citlivých osobných údajov (ako mená, e-maily) z vašich znalostných zdrojov. POZOR: Niektoré zdroje znalostí, ako napríklad emailové komunikácie, môžu obsahovať osobné údaje, ktoré sú chránené legislatívou a za ochranu ktorých zodpovedáte.",
   "pricing.tooltips.knowledge_base_formulation_correction": "AI opraví a vylepší formulácie vašich textov pre lepšiu zrozumiteľnosť a profesionalitu.",
   "pricing.tooltips.knowledge_base_block_optimization": "AI analyzuje vašu znalostnú bázu a navrhne, ako ju štrukturovať do logických blokov pre efektívnejšie odpovede.",
+  "pricing.tooltips.knowledge_base_block_updates": "Maximálny počet blokov, ktoré môže AI vo vašej znalostnej báze aktualizovať alebo optimalizovať za mesiac.",
 
   "pricing.tooltips.chatbot_communication": "Funkcionality týkajúce sa komunikácie chatbota.",
   "pricing.tooltips.chatbot_communication_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
