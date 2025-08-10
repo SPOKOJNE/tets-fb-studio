@@ -18,7 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { TranslationKey } from "@/lib/i12n";
+import { TranslationKey } from "@/lib/i18n";
 
 export default function PricingPage() {
   const { t, language, setLanguage } = useLanguage();
@@ -117,7 +117,7 @@ export default function PricingPage() {
 
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden pt-4">
                 {/* Features Column */}
                 <div className="col-span-1 hidden md:block">
                      <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
@@ -137,7 +137,7 @@ export default function PricingPage() {
                 {pricingConfig.plans.map((plan, index) => (
                     <div key={plan.id} className={cn("col-span-1 flex flex-col", plan.highlight ? "border-primary border-x-2 relative" : "border-b md:border-b-0 md:border-l")}>
                         {plan.highlight && (
-                            <div className="absolute top-0 right-1/2 translate-x-1/2 -mt-3">
+                            <div className="absolute top-0 right-1/2 translate-x-1/2">
                                 <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                     {t("pricing.most_popular")}
                                 </div>
