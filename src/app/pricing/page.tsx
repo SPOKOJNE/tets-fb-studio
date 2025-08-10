@@ -120,12 +120,12 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden pt-4">
                 {/* Features Column */}
                 <div className="col-span-1 hidden md:block">
-                     <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
+                     <div className="h-12 flex items-center p-4 font-bold text-lg min-h-[13.5rem]">&nbsp;</div>
                     {pricingFeatures.map((category) => (
                         <div key={category.id}>
                             <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
                              {category.features.map((feature) => (
-                                <div key={feature.id} className="h-16 flex items-center font-semibold p-4 border-t">
+                                <div key={feature.id} className="h-16 flex items-center font-semibold text-sm p-4 border-t text-muted-foreground">
                                     {t(feature.name)}
                                 </div>
                             ))}
@@ -135,15 +135,15 @@ export default function PricingPage() {
 
                 {/* Plan Columns */}
                 {pricingConfig.plans.map((plan, index) => (
-                    <div key={plan.id} className={cn("col-span-1 flex flex-col", plan.highlight ? "border-primary border-x-2 relative" : "border-b md:border-b-0 md:border-l")}>
-                        {plan.highlight && (
-                            <div className="absolute top-0 right-1/2 translate-x-1/2">
-                                <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
-                                    {t("pricing.most_popular")}
+                    <div key={plan.id} className={cn("col-span-1 flex flex-col border-b md:border-b-0 md:border-l", plan.highlight && "bg-primary/5")}>
+                        <div className="relative p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-secondary/50">
+                             {plan.highlight && (
+                                <div className="absolute -top-3 right-1/2 translate-x-1/2">
+                                    <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
+                                        {t("pricing.most_popular")}
+                                    </div>
                                 </div>
-                            </div>
-                        )}
-                        <div className="p-6 text-center min-h-[13.5rem] flex flex-col justify-center bg-secondary/50">
+                            )}
                             <h3 className="text-xl font-bold">{t(plan.name)}</h3>
                             <p className="text-sm text-muted-foreground mt-1">{t(plan.description)}</p>
                             <div className="mt-4">
@@ -169,7 +169,7 @@ export default function PricingPage() {
                                         {category.features.map((feature) => (
                                         <div key={feature.id} className="h-16 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
                                             <span className="md:hidden font-semibold">{t(feature.name)}</span>
-                                            <span className="text-muted-foreground">{renderFeatureValue(plan.features[feature.id])}</span>
+                                            <span className="text-sm">{renderFeatureValue(plan.features[feature.id])}</span>
                                         </div>
                                         ))}
                                     </div>
@@ -193,5 +193,3 @@ export default function PricingPage() {
     </div>
   );
 }
-
-    
