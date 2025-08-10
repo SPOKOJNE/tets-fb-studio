@@ -17,7 +17,8 @@ type ConfiguratorValues = {
   words: number;
   conversations: number;
   languages: number;
-  advancedFiles: boolean;
+  pdfWord: boolean;
+  excelWeb: boolean;
   integrations: boolean;
   voice: boolean;
 };
@@ -32,7 +33,8 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     words: 3000,
     conversations: 300,
     languages: 1,
-    advancedFiles: false,
+    pdfWord: false,
+    excelWeb: false,
     integrations: false,
     voice: false,
   });
@@ -41,10 +43,10 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
   useEffect(() => {
     const getPlanByValues = (currentValues: ConfiguratorValues): PricingPlan => {
-      if (currentValues.voice || currentValues.integrations || currentValues.words > 30000 || currentValues.conversations > 3000 || currentValues.languages > 3) {
+      if (currentValues.voice || currentValues.integrations || currentValues.excelWeb || currentValues.words > 30000 || currentValues.conversations > 3000 || currentValues.languages > 3) {
         return pricingConfig.plans[3]; // Premium
       }
-      if (currentValues.advancedFiles || currentValues.words > 10000 || currentValues.conversations > 1000 || currentValues.languages > 2) {
+      if (currentValues.pdfWord || currentValues.words > 10000 || currentValues.conversations > 1000 || currentValues.languages > 2) {
         return pricingConfig.plans[2]; // Pro
       }
       if (currentValues.words > 3000 || currentValues.conversations > 300 || currentValues.languages > 1) {
@@ -59,17 +61,17 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
     if (newPlanIndex > currentPlanIndex) {
       // Logic to move sliders up
-      const targetPlanFeatures = newRecommendedPlan.features;
+      const targetPlan = newRecommendedPlan;
       const newValues = { ...values };
 
-      const planWords = wordSteps.find(w => `Up to ${w.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} words` === targetPlanFeatures.words || (w === 3000 && targetPlanFeatures.words === "pricing.values.knowledge_base_basic") || (w === 10000 && targetPlanFeatures.words === "pricing.values.knowledge_base_medium") || (w === 30000 && targetPlanFeatures.words === "pricing.values.knowledge_base_pro") || (w === 50000 && targetPlanFeatures.words === "pricing.values.knowledge_base_premium"));
-      const planConversations = conversationSteps.find(c => c.toString() === targetPlanFeatures.conversations || (c === 300 && targetPlanFeatures.conversations === "pricing.values.conversations_basic") || (c === 1000 && targetPlanFeatures.conversations === "pricing.values.conversations_medium") || (c === 3000 && targetPlanFeatures.conversations === "pricing.values.conversations_pro") || (c === 5000 && targetPlanFeatures.conversations === "pricing.values.conversations_premium"));
-      const planLanguages = languageSteps.find(l => l.toString() === targetPlanFeatures.languages || (l === 1 && targetPlanFeatures.languages === "pricing.values.languages_basic") || (l === 2 && targetPlanFeatures.languages === "pricing.values.languages_medium") || (l === 3 && targetPlanFeatures.languages === "pricing.values.languages_pro") || (l === 10 && targetPlanFeatures.languages === "pricing.values.languages_premium"));
+      const planWords = wordSteps[newPlanIndex]
+      const planConversations = conversationSteps[newPlanIndex];
+      const planLanguages = languageSteps[newPlanIndex];
 
       if (planWords && planWords > newValues.words) newValues.words = planWords;
       if (planConversations && planConversations > newValues.conversations) newValues.conversations = planConversations;
       if (planLanguages && planLanguages > newValues.languages) newValues.languages = planLanguages;
-
+      
       setValues(newValues);
     }
     setRecommendedPlan(newRecommendedPlan);
@@ -87,8 +89,8 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
   const formatNumber = (num: number, type: 'words' | 'conversations' | 'languages') => {
     if (type === 'words' && num >= 50000) return t('pricing.values.knowledge_base_premium_short');
-    if (type === 'conversations' && num >= 5000) return t('pricing.values.knowledge_base_premium_short');
-    if (type === 'languages' && num >= 10) return t('pricing.values.knowledge_base_premium_short');
+    if (type === 'conversations' && num >= 5000) return t('pricing.values.conversations_premium_short');
+    if (type === 'languages' && num >= 10) return t('pricing.values.languages_premium_short');
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
@@ -168,12 +170,19 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         </div>
         {/* Switches */}
         <div className="space-y-4">
-            <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
-                <Label htmlFor="advanced-files-switch" className="flex flex-col gap-1">
-                    <span className="font-semibold">{t('pricing.configurator.advanced_files_label')}</span>
-                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.advanced_files_description')}</span>
+             <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
+                <Label htmlFor="pdf-word-switch" className="flex flex-col gap-1">
+                    <span className="font-semibold">{t('pricing.configurator.pdf_word_label')}</span>
+                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.pdf_word_description')}</span>
                 </Label>
-                <Switch id="advanced-files-switch" checked={values.advancedFiles} onCheckedChange={handleSwitchChange('advancedFiles')} />
+                <Switch id="pdf-word-switch" checked={values.pdfWord} onCheckedChange={handleSwitchChange('pdfWord')} />
+            </div>
+            <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
+                <Label htmlFor="excel-web-switch" className="flex flex-col gap-1">
+                    <span className="font-semibold">{t('pricing.configurator.excel_web_label')}</span>
+                    <span className="text-xs text-muted-foreground">{t('pricing.configurator.excel_web_description')}</span>
+                </Label>
+                <Switch id="excel-web-switch" checked={values.excelWeb} onCheckedChange={handleSwitchChange('excelWeb')} />
             </div>
              <div className="flex items-center justify-between p-3 rounded-lg border bg-secondary/30">
                 <Label htmlFor="integrations-switch" className="flex flex-col gap-1">
@@ -202,7 +211,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 </div>
                  <div className="text-right">
                     <p className="text-2xl font-bold">{formatPrice(billingCycle === 'monthly' ? recommendedPlan.price.monthly : recommendedPlan.price.yearly)}<span className="text-sm font-normal text-muted-foreground">/{t(billingCycle === 'monthly' ? "pricing.month" : "pricing.year")}</span></p>
-                    {billingCycle === 'monthly' && (
+                    {billingCycle === 'monthly' && recommendedPlan.price.yearly > 0 && (
                          <p className="text-sm font-bold text-muted-foreground">{t('pricing.configurator.yearly_price', { price: formatPrice(recommendedPlan.price.yearly) })}</p>
                     )}
                      {billingCycle === 'yearly' && (
@@ -220,12 +229,22 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 </li>
                 <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-green-500" />
-                    <span>{t('pricing.configurat_conversations', {count: formatNumber(values.conversations, 'conversations')})}</span>
+                    <span>{t('pricing.configurator.includes_conversations', {count: formatNumber(values.conversations, 'conversations')})}</span>
                 </li>
-                 {values.advancedFiles && (
+                <li className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-green-500" />
+                    <span>{t('pricing.configurator.includes_languages', {count: formatNumber(values.languages, 'languages')})}</span>
+                </li>
+                 {values.pdfWord && (
                     <li className="flex items-center gap-2">
                         <CheckCircle2 className="h-4 w-4 text-green-500" />
-                        <span>{t('pricing.configurator.includes_advanced_files')}</span>
+                        <span>{t('pricing.configurator.includes_pdf_word')}</span>
+                    </li>
+                )}
+                {values.excelWeb && (
+                    <li className="flex items-center gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-green-500" />
+                        <span>{t('pricing.configurator.includes_excel_web')}</span>
                     </li>
                 )}
                  {values.integrations && (
@@ -254,5 +273,3 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
-
-    
