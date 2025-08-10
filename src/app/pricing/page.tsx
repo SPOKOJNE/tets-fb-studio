@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe, Zap, X } from "lucide-react";
+import { Check, Bot, Globe, Zap, X, Info } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig } from "@/config/pricing";
 import {
@@ -17,6 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
 
@@ -57,11 +58,12 @@ export default function PricingPage() {
   };
 
   return (
+    <TooltipProvider>
     <div className="flex flex-col min-h-screen bg-background">
       <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <Bot className="w-8 h-8 text-primary" />
+            <ChatBuilderLogo className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
           </Link>
            <Button variant="link" asChild>
@@ -134,7 +136,7 @@ export default function PricingPage() {
                  <div className="grid grid-cols-1 md:grid-cols-5 border-t">
                     <div className="hidden md:block h-8"></div>
                      {pricingConfig.plans.map((plan, index) => (
-                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-center", plan.highlight && "bg-primary/5", index > 0 && "md:border-l")}>
+                        <div key={`${plan.id}-popular-tag`} className={cn("h-8 flex justify-center items-center pt-2", plan.highlight && "bg-primary/5", index > 0 && "md:border-l")}>
                             {plan.highlight && (
                                 <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
                                     {t("pricing.most_popular")}
@@ -173,7 +175,17 @@ export default function PricingPage() {
                     <div key={category.id}>
                         {/* Category Header */}
                         <div className="grid grid-cols-1 md:grid-cols-5 border-t">
-                             <div className="h-10 bg-secondary/50 flex items-center p-2 font-bold text-sm">{t(category.name)}</div>
+                             <div className="h-10 bg-secondary/50 flex items-center gap-2 p-2 font-bold text-sm">
+                                {t(category.name)}
+                                 <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <Info className="h-3 w-3 text-muted-foreground cursor-pointer" />
+                                    </TooltipTrigger>
+                                    <TooltipContent>
+                                        <p>{t(category.tooltipKey)}</p>
+                                    </TooltipContent>
+                                </Tooltip>
+                             </div>
                              {pricingConfig.plans.map(plan => (
                                  <div key={`${plan.id}-${category.id}`} className={cn("hidden md:block h-10 bg-secondary/50 border-l", plan.highlight && "bg-primary/5")}></div>
                              ))}
@@ -181,7 +193,17 @@ export default function PricingPage() {
                         {/* Features */}
                         {category.features.map(feature => (
                            <div key={feature.id} className="grid grid-cols-1 md:grid-cols-5 border-t">
-                                <div className="min-h-[2rem] flex items-center font-semibold text-xs p-2 text-muted-foreground/80"> {t(feature.name)}</div>
+                                <div className="min-h-[2rem] flex items-center gap-2 font-semibold text-xs p-2 text-muted-foreground/80"> 
+                                  {t(feature.name)}
+                                  <Tooltip>
+                                      <TooltipTrigger asChild>
+                                          <Info className="h-3 w-3 text-muted-foreground cursor-pointer" />
+                                      </TooltipTrigger>
+                                      <TooltipContent>
+                                          <p>{t(feature.tooltipKey)}</p>
+                                      </TooltipContent>
+                                  </Tooltip>
+                                </div>
                                 {pricingConfig.plans.map(plan => (
                                     <div key={`${plan.id}-${feature.id}`} className={cn("min-h-[2rem] flex justify-center items-center p-2 border-t md:border-t-0 md:border-l text-sm", plan.highlight && "bg-primary/5")}>
                                       <span className="md:hidden font-semibold mr-2">{t(feature.name)}: </span>
@@ -212,7 +234,6 @@ export default function PricingPage() {
           </div>
       </footer>
     </div>
+    </TooltipProvider>
   );
 }
-
-    

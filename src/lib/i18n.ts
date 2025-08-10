@@ -132,7 +132,23 @@ const en = {
   "pricing.values.conversations_pro": "3,000",
   "pricing.values.conversations_premium": "Unlimited",
   "pricing.values.support_community": "Community",
-  "pricing.values.support_priority": "Priority"
+  "pricing.values.support_priority": "Priority",
+
+  "pricing.tooltips.knowledge_base": "Features related to providing data for the AI chatbot.",
+  "pricing.tooltips.knowledge_base_words": "The maximum number of words the AI can learn from across all your data sources.",
+  "pricing.tooltips.knowledge_base_copy_paste": "Allows you to directly paste text as a knowledge source.",
+  "pricing.tooltips.knowledge_base_txt": "Upload plain text files (.txt) as a knowledge source.",
+  "pricing.tooltips.knowledge_base_pdf": "Upload PDF documents as a knowledge source. The text will be extracted.",
+  "pricing.tooltips.knowledge_base_word": "Upload Microsoft Word documents (.docx) as a knowledge source.",
+  "pricing.tooltips.knowledge_base_excel": "Upload Microsoft Excel spreadsheets (.xlsx) to provide structured data.",
+  "pricing.tooltips.knowledge_base_web_extract": "Automatically extract information from a website by providing a URL.",
+  "pricing.tooltips.knowledge_base_anonymization": "Automatically detect and remove sensitive personal data (like names, emails) from your sources.",
+  "pricing.tooltips.chatbot_features": "Features related to the chatbot's functionality and usage limits.",
+  "pricing.tooltips.chatbot_features_conversations": "The maximum number of conversations your chatbot can have with users per month.",
+  "pricing.tooltips.support": "The level of customer support you will receive.",
+  "pricing.tooltips.support_type": "Community support is provided via forums, while Priority support gives you direct access to our support team.",
+  "pricing.tooltips.integration": "Options for connecting the chatbot with other systems.",
+  "pricing.tooltips.integration_custom": "We provide assistance with integrating the chatbot into your specific systems and workflows."
 };
 
 const sk: typeof en = {
@@ -260,16 +276,32 @@ const sk: typeof en = {
   "pricing.features.integration": "Integrácia",
   "pricing.features.integration.custom": "Vlastná integrácia",
 
-  "pricing.values.knowledge_base_basic": "Do 3 000 slov",
-  "pricing.values.knowledge_base_medium": "Do 10 000 slov",
-  "pricing.values.knowledge_base_pro": "Do 30 000 slov",
+  "pricing.values.knowledge_base_basic": "3 000",
+  "pricing.values.knowledge_base_medium": "10 000",
+  "pricing.values.knowledge_base_pro": "30 000",
   "pricing.values.knowledge_base_premium": "Neobmedzene",
   "pricing.values.conversations_basic": "300",
   "pricing.values.conversations_medium": "1 000",
   "pricing.values.conversations_pro": "3 000",
   "pricing.values.conversations_premium": "Neobmedzene",
   "pricing.values.support_community": "Komunitná",
-  "pricing.values.support_priority": "Prioritná"
+  "pricing.values.support_priority": "Prioritná",
+
+  "pricing.tooltips.knowledge_base": "Funkcie súvisiace s poskytovaním údajov pre AI chatbota.",
+  "pricing.tooltips.knowledge_base_words": "Maximálny počet slov, z ktorých sa AI môže učiť zo všetkých vašich dátových zdrojov.",
+  "pricing.tooltips.knowledge_base_copy_paste": "Umožňuje vám priamo vložiť text ako zdroj znalostí.",
+  "pricing.tooltips.knowledge_base_txt": "Nahrajte jednoduché textové súbory (.txt) ako zdroj znalostí.",
+  "pricing.tooltips.knowledge_base_pdf": "Nahrajte dokumenty PDF ako zdroj znalostí. Text bude extrahovaný.",
+  "pricing.tooltips.knowledge_base_word": "Nahrajte dokumenty Microsoft Word (.docx) ako zdroj znalostí.",
+  "pricing.tooltips.knowledge_base_excel": "Nahrajte tabuľky Microsoft Excel (.xlsx) na poskytnutie štruktúrovaných údajov.",
+  "pricing.tooltips.knowledge_base_web_extract": "Automaticky extrahujte informácie z webovej stránky zadaním URL.",
+  "pricing.tooltips.knowledge_base_anonymization": "Automaticky detegujte a odstráňte citlivé osobné údaje (ako mená, e-maily) z vašich zdrojov.",
+  "pricing.tooltips.chatbot_features": "Funkcie súvisiace s funkcionalitou a limitmi používania chatbota.",
+  "pricing.tooltips.chatbot_features_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
+  "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
+  "pricing.tooltips.support_type": "Komunitná podpora je poskytovaná prostredníctvom fór, zatiaľ čo Prioritná podpora vám poskytuje priamy prístup k nášmu tímu podpory.",
+  "pricing.tooltips.integration": "Možnosti prepojenia chatbota s inými systémami.",
+  "pricing.tooltips.integration_custom": "Poskytujeme pomoc s integráciou chatbota do vašich špecifických systémov a pracovných postupov."
 };
 
 export const translations = { en, sk };

@@ -12,7 +12,7 @@ export type FeatureDisplayConfig = {
 
 export const featureDisplayConfig: FeatureDisplayConfig = {
   style: 'icons', // 'icons' or 'emojis'
-  size: 'h-5 w-5', // e.g., 'h-5 w-5', 'h-6 w-6'
+  size: 'h-4 w-4', // e.g., 'h-5 w-5', 'h-6 w-6'
   emojis: {
     included: '😊',
     excluded: '😔'
@@ -22,48 +22,54 @@ export const featureDisplayConfig: FeatureDisplayConfig = {
 export type SubFeature = {
   id: string;
   name: TranslationKey;
+  tooltipKey: TranslationKey;
 }
 
 export type FeatureCategory = {
   id: string;
   name: TranslationKey;
   features: SubFeature[];
+  tooltipKey: TranslationKey;
 };
 
 export const pricingFeatures: FeatureCategory[] = [
     { 
       id: 'knowledge_base', 
       name: 'pricing.features.knowledge_base',
+      tooltipKey: 'pricing.tooltips.knowledge_base',
       features: [
-        { id: 'words', name: 'pricing.features.knowledge_base.words' },
-        { id: 'copy_paste', name: 'pricing.features.knowledge_base.copy_paste' },
-        { id: 'txt', name: 'pricing.features.knowledge_base.txt' },
-        { id: 'pdf', name: 'pricing.features.knowledge_base.pdf' },
-        { id: 'word', name: 'pricing.features.knowledge_base.word' },
-        { id: 'excel', name: 'pricing.features.knowledge_base.excel' },
-        { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract' },
-        { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization' },
+        { id: 'words', name: 'pricing.features.knowledge_base.words', tooltipKey: 'pricing.tooltips.knowledge_base_words' },
+        { id: 'copy_paste', name: 'pricing.features.knowledge_base.copy_paste', tooltipKey: 'pricing.tooltips.knowledge_base_copy_paste' },
+        { id: 'txt', name: 'pricing.features.knowledge_base.txt', tooltipKey: 'pricing.tooltips.knowledge_base_txt' },
+        { id: 'pdf', name: 'pricing.features.knowledge_base.pdf', tooltipKey: 'pricing.tooltips.knowledge_base_pdf' },
+        { id: 'word', name: 'pricing.features.knowledge_base.word', tooltipKey: 'pricing.tooltips.knowledge_base_word' },
+        { id: 'excel', name: 'pricing.features.knowledge_base.excel', tooltipKey: 'pricing.tooltips.knowledge_base_excel' },
+        { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract', tooltipKey: 'pricing.tooltips.knowledge_base_web_extract' },
+        { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization', tooltipKey: 'pricing.tooltips.knowledge_base_anonymization' },
       ]
     },
     { 
       id: 'chatbot_features', 
       name: 'pricing.features.chatbot_features',
+      tooltipKey: 'pricing.tooltips.chatbot_features',
       features: [
-        { id: 'conversations', name: 'pricing.features.chatbot_features.conversations' },
+        { id: 'conversations', name: 'pricing.features.chatbot_features.conversations', tooltipKey: 'pricing.tooltips.chatbot_features_conversations' },
       ]
     },
     { 
       id: 'support', 
       name: 'pricing.features.support',
+      tooltipKey: 'pricing.tooltips.support',
       features: [
-        { id: 'support_type', name: 'pricing.features.support.type' },
+        { id: 'support_type', name: 'pricing.features.support.type', tooltipKey: 'pricing.tooltips.support_type' },
       ]
     },
     { 
       id: 'integration', 
       name: 'pricing.features.integration',
+      tooltipKey: 'pricing.tooltips.integration',
       features: [
-        { id: 'custom_integration', name: 'pricing.features.integration.custom' },
+        { id: 'custom_integration', name: 'pricing.features.integration.custom', tooltipKey: 'pricing.tooltips.integration_custom' },
       ]
     },
 ];
