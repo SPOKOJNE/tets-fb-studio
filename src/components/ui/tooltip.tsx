@@ -16,7 +16,7 @@ const TooltipArrow = React.forwardRef<
   React.ElementRef<typeof TooltipPrimitive.Arrow>,
   React.ComponentPropsWithoutRef<typeof TooltipPrimitive.Arrow>
 >(({ className, ...props }, ref) => (
-  <TooltipPrimitive.Arrow ref={ref} className={cn("fill-current", className)} {...props} />
+  <TooltipPrimitive.Arrow ref={ref} width={12} height={6} className={cn("fill-current", className)} {...props} />
 ));
 TooltipArrow.displayName = TooltipPrimitive.Arrow.displayName;
 

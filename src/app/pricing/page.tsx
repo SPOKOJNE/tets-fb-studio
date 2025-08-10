@@ -63,9 +63,9 @@ export default function PricingPage() {
       <TooltipTrigger asChild>
         <Info className="h-3.5 w-3.5 text-primary/70 cursor-pointer" />
       </TooltipTrigger>
-      <TooltipContent side="right" className="max-w-xs bg-primary/10 border-primary/20 text-foreground text-xs">
+      <TooltipContent side="right" className="max-w-[250px] bg-primary/20 border-primary/30 text-foreground text-xs font-normal">
         <p>{t(text)}</p>
-        <TooltipArrow className="fill-primary/10" />
+        <TooltipArrow className="fill-primary/20" />
       </TooltipContent>
     </Tooltip>
   );
