@@ -41,7 +41,7 @@ export default function LandingPage() {
 
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter text-center mb-20">
+            <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
               {t("landing.how_it_works.title")}
             </h2>
             <div className="relative">
@@ -58,10 +58,7 @@ export default function LandingPage() {
                 ].map((step, index) => {
                   return (
                     <Card key={index} className="text-center bg-background z-10">
-                       <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background">
-                        {index + 1}
-                      </div>
-                      <CardHeader className="pt-12">
+                      <CardHeader>
                         <CardTitle className="flex flex-col items-center gap-4">
                           {t(`landing.how_it_works.${step.title}` as any)}
                         </CardTitle>
