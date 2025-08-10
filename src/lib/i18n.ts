@@ -80,6 +80,31 @@ const en = {
   "llm_settings.api_key_label": "Your API Key",
   "llm_settings.save_success": "API Key saved successfully.",
   "llm_settings.security_note": "Your API key is stored only in your browser's local storage. It is never sent to our servers.",
+  
+  // Pricing Page
+  "pricing.title": "Choose the Right Plan for You",
+  "pricing.subtitle": "Simple, transparent pricing. No hidden fees.",
+  "pricing.monthly": "Monthly",
+  "pricing.yearly": "Yearly",
+  "pricing.month": "mo",
+  "pricing.year": "yr",
+  "pricing.save_up_to": "Save {{percentage}}",
+  "pricing.cta_button": "Get Started",
+  "pricing.most_popular": "Most Popular",
+  "pricing.basic.name": "Basic",
+  "pricing.basic.description": "For individuals and small projects.",
+  "pricing.medium.name": "Medium",
+  "pricing.medium.description": "For small teams and growing businesses.",
+  "pricing.plus.name": "Plus",
+  "pricing.plus.description": "For established businesses and power users.",
+  "pricing.premium.name": "Premium",
+  "pricing.premium.description": "For large organizations with advanced needs.",
+  "pricing.features.feature1": "1 Chatbot",
+  "pricing.features.feature2": "1,000 Messages/mo",
+  "pricing.features.feature3": "Community Support",
+  "pricing.features.feature4": "5 Chatbots",
+  "pricing.features.feature5": "Priority Support",
+  "pricing.features.feature6": "Custom Integration"
 };
 
 const sk: typeof en = {
@@ -165,6 +190,31 @@ const sk: typeof en = {
   "llm_settings.api_key_label": "Váš API kľúč",
   "llm_settings.save_success": "API kľúč bol úspešne uložený.",
   "llm_settings.security_note": "Váš API kľúč je uložený iba v lokálnom úložisku vášho prehliadača. Nikdy sa neposiela na naše servery.",
+  
+  // Pricing Page
+  "pricing.title": "Vyberte si plán, ktorý vám vyhovuje",
+  "pricing.subtitle": "Jednoduché a transparentné ceny. Žiadne skryté poplatky.",
+  "pricing.monthly": "Mesačne",
+  "pricing.yearly": "Ročne",
+  "pricing.month": "mes",
+  "pricing.year": "rok",
+  "pricing.save_up_to": "Ušetrite {{percentage}}",
+  "pricing.cta_button": "Začať",
+  "pricing.most_popular": "Najpopulárnejší",
+  "pricing.basic.name": "Basic",
+  "pricing.basic.description": "Pre jednotlivcov a malé projekty.",
+  "pricing.medium.name": "Medium",
+  "pricing.medium.description": "Pre malé tímy a rastúce firmy.",
+  "pricing.plus.name": "Plus",
+  "pricing.plus.description": "Pre zabehnuté firmy a náročných používateľov.",
+  "pricing.premium.name": "Premium",
+  "pricing.premium.description": "Pre veľké organizácie s pokročilými potrebami.",
+  "pricing.features.feature1": "1 Chatbot",
+  "pricing.features.feature2": "1 000 správ/mesiac",
+  "pricing.features.feature3": "Komunitná podpora",
+  "pricing.features.feature4": "5 Chatbotov",
+  "pricing.features.feature5": "Prioritná podpora",
+  "pricing.features.feature6": "Vlastná integrácia"
 };
 
 export const translations = { en, sk };
