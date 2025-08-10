@@ -56,63 +56,40 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
 
   useEffect(() => {
     const newRecommendedPlan = getPlanByValues(values);
+    setRecommendedPlan(newRecommendedPlan);
+    
     const oldPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
     const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
     
-    let newValues = { ...values };
-    let valuesChanged = false;
-
-    // Logic to move sliders up when a feature is selected
+    // Auto-upgrade values only if the new plan is higher
     if (newPlanIndex > oldPlanIndex) {
-        const targetPlan = newRecommendedPlan;
-        const planWords = wordSteps[newPlanIndex]
-        const planConversations = conversationSteps[newPlanIndex];
-        const planLanguages = languageSteps[newPlanIndex];
+      const targetPlan = newRecommendedPlan;
+      let newValues = { ...values };
 
-        if (planWords && planWords > newValues.words) {
-            newValues.words = planWords;
-            valuesChanged = true;
-        }
-        if (planConversations && planConversations > newValues.conversations) {
-            newValues.conversations = planConversations;
-            valuesChanged = true;
-        }
-        if (planLanguages && planLanguages > newValues.languages) {
-            newValues.languages = planLanguages;
-            valuesChanged = true;
-        }
-    }
+      // Get minimum requirements for the target plan
+      const planWords = wordSteps[newPlanIndex];
+      const planConversations = conversationSteps[newPlanIndex];
+      const planLanguages = languageSteps[newPlanIndex];
 
-    // Logic to update switches based on the new plan
-    const planIncludesPdfWord = newRecommendedPlan.features.pdf === true || newRecommendedPlan.features.word === true;
-    if (planIncludesPdfWord !== newValues.pdfWord) {
-      newValues.pdfWord = planIncludesPdfWord;
-      valuesChanged = true;
-    }
-    
-    const planIncludesExcelWeb = newRecommendedPlan.features.excel === true || newRecommendedPlan.features.web_extract === true;
-    if (planIncludesExcelWeb !== newValues.excelWeb) {
-      newValues.excelWeb = planIncludesExcelWeb;
-      valuesChanged = true;
+      const planIncludesPdfWord = targetPlan.features.pdf === true || targetPlan.features.word === true;
+      const planIncludesExcelWeb = targetPlan.features.excel === true || targetPlan.features.web_extract === true;
+      const planIncludesIntegrations = targetPlan.features.erp_crm !== false || targetPlan.features.whatsapp === true;
+      const planIncludesVoice = targetPlan.features.stt === true || targetPlan.features.tts === true;
+      
+      // Update sliders
+      if (planWords && planWords > newValues.words) newValues.words = planWords;
+      if (planConversations && planConversations > newValues.conversations) newValues.conversations = planConversations;
+      if (planLanguages && planLanguages > newValues.languages) newValues.languages = planLanguages;
+
+      // Update switches
+      if (planIncludesPdfWord) newValues.pdfWord = true;
+      if (planIncludesExcelWeb) newValues.excelWeb = true;
+      if (planIncludesIntegrations) newValues.integrations = true;
+      if (planIncludesVoice) newValues.voice = true;
+      
+      setValues(newValues);
     }
 
-    const planIncludesIntegrations = newRecommendedPlan.features.erp_crm !== false || newRecommendedPlan.features.whatsapp === true;
-    if (planIncludesIntegrations !== newValues.integrations) {
-      newValues.integrations = planIncludesIntegrations;
-      valuesChanged = true;
-    }
-
-    const planIncludesVoice = newRecommendedPlan.features.stt === true || newRecommendedPlan.features.tts === true;
-    if (planIncludesVoice !== newValues.voice) {
-      newValues.voice = planIncludesVoice;
-      valuesChanged = true;
-    }
-    
-    setRecommendedPlan(newRecommendedPlan);
-    if (valuesChanged) {
-        setValues(newValues);
-    }
-    
   }, [values, recommendedPlan.id]);
 
 
@@ -298,3 +275,5 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
+
+    
