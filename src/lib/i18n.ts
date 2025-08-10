@@ -223,7 +223,7 @@ const en = {
   "pricing.configurator.voice_description": "Includes Voice Input (STT) and Voice Output (TTS).",
   "pricing.configurator.recommendation_title": "Recommended Plan",
   "pricing.configurator.includes_words": "Includes up to {{count}} words",
-  "pricing.configurator.includes_conversations": "Includes up to {{count}} conversations",
+  "pricing.configurat_conversations": "Includes up to {{count}} conversations",
   "pricing.configurator.includes_advanced_files": "Includes advanced file uploads",
   "pricing.configurator.includes_integrations": "Includes external integrations",
   "pricing.configurator.includes_voice": "Includes voice communication"
@@ -375,9 +375,9 @@ const sk: typeof en = {
   "pricing.features.integration.whatsapp": "Whatsapp",
   "pricing.features.integration.messenger": "Messenger",
 
-  "pricing.values.knowledge_base_basic": "3 000",
-  "pricing.values.knowledge_base_medium": "10 000",
-  "pricing.values.knowledge_base_pro": "30 000",
+  "pricing.values.knowledge_base_basic": "Do 3 000 slov",
+  "pricing.values.knowledge_base_medium": "Do 10 000 slov",
+  "pricing.values.knowledge_base_pro": "Do 30 000 slov",
   "pricing.values.knowledge_base_premium": "Neobmedzene",
   "pricing.values.conversations_basic": "300",
   "pricing.values.conversations_medium": "1 000",
@@ -454,7 +454,7 @@ const sk: typeof en = {
   "pricing.configurator.voice_description": "Zahŕňa hlasový vstup (STT) a hlasový výstup (TTS).",
   "pricing.configurator.recommendation_title": "Odporúčaný balíček",
   "pricing.configurator.includes_words": "Zahŕňa až {{count}} slov",
-  "pricing.configurator.includes_conversations": "Zahŕňa až {{count}} konverzácií",
+  "pricing.configurat_conversations": "Zahŕňa až {{count}} konverzácií",
   "pricing.configurator.includes_advanced_files": "Zahŕňa pokročilé nahrávanie súborov",
   "pricing.configurator.includes_integrations": "Zahŕňa externé integrácie",
   "pricing.configurator.includes_voice": "Zahŕňa hlasovú komunikáciu"
@@ -462,3 +462,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    

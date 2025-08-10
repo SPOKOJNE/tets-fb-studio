@@ -46,13 +46,24 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   };
 
   const recommendedPlan = useMemo(() => {
-    if (values.voice || values.integrations) return pricingConfig.plans[3]; // Premium
-    if (values.advancedFiles || values.words > 10000 || values.conversations > 1000 || values.languages > 2) return pricingConfig.plans[2]; // Pro
-    if (values.words > 3000 || values.conversations > 300 || values.languages > 1) return pricingConfig.plans[1]; // Medium
-    return pricingConfig.plans[0]; // Basic
+    // Premium features
+    if (values.voice || values.integrations || values.words > 30000 || values.conversations > 3000 || values.languages > 3) {
+      return pricingConfig.plans[3];
+    }
+    // Pro features
+    if (values.advancedFiles || values.words > 10000 || values.conversations > 1000 || values.languages > 2) {
+      return pricingConfig.plans[2];
+    }
+    // Medium features
+    if (values.words > 3000 || values.conversations > 300 || values.languages > 1) {
+      return pricingConfig.plans[1];
+    }
+    // Basic
+    return pricingConfig.plans[0];
   }, [values]);
 
   const formatNumber = (num: number) => {
+    if (num >= 50000) return t('pricing.values.knowledge_base_premium');
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   }
 
@@ -65,6 +76,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   
   const monthlyPrice = recommendedPlan.price.monthly;
   const yearlyPrice = recommendedPlan.price.yearly;
+  const wordStepIndex = wordSteps.indexOf(values.words);
 
   return (
     <div className="space-y-6 pt-4">
@@ -73,15 +85,30 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
         <div className="space-y-8">
             <div>
                 <Label htmlFor="words-slider">{t('pricing.features.knowledge_base.words')}: <span className="font-bold text-primary">{formatNumber(values.words)}</span></Label>
-                <Slider id="words-slider" min={0} max={wordSteps.length - 1} step={1} defaultValue={[wordSteps.indexOf(values.words)]} onValueChange={handleSliderChange('words', wordSteps)} />
+                <Slider 
+                    id="words-slider" 
+                    min={0} 
+                    max={wordSteps.length - 1} 
+                    step={1} 
+                    value={[wordStepIndex]} 
+                    onValueChange={handleSliderChange('words', wordSteps)} 
+                    className="mt-2"
+                />
+                 <div className="flex justify-between text-xs text-muted-foreground mt-2">
+                    {wordSteps.map((step, index) => (
+                        <span key={step} className={cn("cursor-pointer", wordStepIndex === index && "text-primary font-bold")} onClick={() => setValues(prev => ({ ...prev, words: step }))}>
+                            {formatNumber(step)}
+                        </span>
+                    ))}
+                </div>
             </div>
             <div>
                 <Label htmlFor="conversations-slider">{t('pricing.features.chatbot_communication.conversations')}: <span className="font-bold text-primary">{formatNumber(values.conversations)}</span></Label>
-                <Slider id="conversations-slider" min={0} max={conversationSteps.length - 1} step={1} defaultValue={[conversationSteps.indexOf(values.conversations)]} onValueChange={handleSliderChange('conversations', conversationSteps)} />
+                <Slider id="conversations-slider" min={0} max={conversationSteps.length - 1} step={1} value={[conversationSteps.indexOf(values.conversations)]} onValueChange={handleSliderChange('conversations', conversationSteps)} />
             </div>
             <div>
                 <Label htmlFor="languages-slider">{t('pricing.features.chatbot_communication.languages')}: <span className="font-bold text-primary">{values.languages}</span></Label>
-                <Slider id="languages-slider" min={0} max={languageSteps.length - 1} step={1} defaultValue={[languageSteps.indexOf(values.languages)]} onValueChange={handleSliderChange('languages', languageSteps)} />
+                <Slider id="languages-slider" min={0} max={languageSteps.length - 1} step={1} value={[languageSteps.indexOf(values.languages)]} onValueChange={handleSliderChange('languages', languageSteps)} />
             </div>
         </div>
         {/* Switches */}
@@ -119,8 +146,8 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                     <p className="text-2xl">{t(recommendedPlan.name as TranslationKey)}</p>
                 </div>
                  <div className="text-right">
-                    <p className="text-2xl font-bold">{formatPrice(monthlyPrice)}<span className="text-sm font-normal text-muted-foreground">/{t("pricing.month")}</span></p>
-                    <p className="text-base font-bold text-muted-foreground">{formatPrice(yearlyPrice)}<span className="text-sm font-normal">/{t("pricing.year")}</span></p>
+                    <p className="text-2xl font-bold">{formatPrice(billingCycle === 'monthly' ? recommendedPlan.price.monthly : recommendedPlan.price.yearly)}<span className="text-sm font-normal text-muted-foreground">/{t(billingCycle === 'monthly' ? "pricing.month" : "pricing.year")}</span></p>
+                    <p className="text-base font-bold text-muted-foreground">{formatPrice(billingCycle === 'monthly' ? recommendedPlan.price.yearly : recommendedPlan.price.monthly)}<span className="text-sm font-normal">/{t(billingCycle === 'monthly' ? "pricing.year" : "pricing.month")}</span></p>
                 </div>
             </CardTitle>
           </CardHeader>
@@ -133,7 +160,7 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
                 </li>
                 <li className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 text-green-500" />
-                    <span>{t('pricing.configurator.includes_conversations', {count: formatNumber(values.conversations)})}</span>
+                    <span>{t('pricing.configurat_conversations', {count: formatNumber(values.conversations)})}</span>
                 </li>
                  {values.advancedFiles && (
                     <li className="flex items-center gap-2">
@@ -167,3 +194,5 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     </div>
   );
 }
+
+    
