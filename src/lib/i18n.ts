@@ -113,6 +113,8 @@ const en = {
   "pricing.features.knowledge_base.excel": "Excel documents",
   "pricing.features.knowledge_base.web_extract": "Extract from WEB",
   "pricing.features.knowledge_base.anonymization": "Anonymization",
+  "pricing.features.knowledge_base.formulation_correction": "Formulation Correction",
+  "pricing.features.knowledge_base.block_optimization": "Block Optimization",
   
   "pricing.features.chatbot_communication": "Chatbot Communication",
   "pricing.features.chatbot_communication.conversations": "Conversations/month",
@@ -149,6 +151,8 @@ const en = {
   "pricing.tooltips.knowledge_base_excel": "Upload Microsoft Excel spreadsheets (.xlsx) to provide structured data.",
   "pricing.tooltips.knowledge_base_web_extract": "Automatically extract information from a website by providing a URL.",
   "pricing.tooltips.knowledge_base_anonymization": "Automatically detect and remove sensitive personal data (like names, emails) from your sources.",
+  "pricing.tooltips.knowledge_base_formulation_correction": "AI corrects and improves the phrasing of your texts for better clarity and professionalism.",
+  "pricing.tooltips.knowledge_base_block_optimization": "AI analyzes your knowledge base and suggests how to structure it into logical blocks for more effective responses.",
   
   "pricing.tooltips.chatbot_communication": "Features related to the chatbot's communication capabilities and usage limits.",
   "pricing.tooltips.chatbot_communication_conversations": "The maximum number of conversations your chatbot can have with users per month.",
@@ -267,7 +271,7 @@ const sk: typeof en = {
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "Pre online bez limitov",
 
-  "pricing.features.knowledge_base": "Znalostná báza",
+  "pricing.features.knowledge_base": "Znalostná báza chatbota",
   "pricing.features.knowledge_base.words": "Počet slov",
   "pricing.features.knowledge_base.copy_paste": "Text + Copy/Paste",
   "pricing.features.knowledge_base.txt": "TXT dokumenty",
@@ -276,9 +280,11 @@ const sk: typeof en = {
   "pricing.features.knowledge_base.excel": "Excel dokumenty",
   "pricing.features.knowledge_base.web_extract": "Extrakt z WEBu",
   "pricing.features.knowledge_base.anonymization": "Anonymizácia",
+  "pricing.features.knowledge_base.formulation_correction": "Korekcia formulácií",
+  "pricing.features.knowledge_base.block_optimization": "Optimalizácia blokov",
 
   "pricing.features.chatbot_communication": "Komunikácia chatbota",
-  "pricing.features.chatbot_communication.conversations": "Konverzácií/mesiac",
+  "pricing.features.chatbot_communication.conversations": "Konverzácií za mesiac",
   "pricing.features.chatbot_communication.languages": "Počet jazykov",
   "pricing.features.chatbot_communication.auto_translate": "Automatické preklady",
 
@@ -312,10 +318,12 @@ const sk: typeof en = {
   "pricing.tooltips.knowledge_base_excel": "Možnosť nahrávať tabuľky Microsoft Excel (.xlsx) ako zdroj znalostí.",
   "pricing.tooltips.knowledge_base_web_extract": "Možnosť extrahovať znalostné informácie z webovej stránky zadaním URL adries.",
   "pricing.tooltips.knowledge_base_anonymization": "Automatická detekcia a odstránenie citlivých osobných údajov (ako mená, e-maily) z vašich znalostných zdrojov. POZOR: Niektoré zdroje znalostí, ako napríklad emailové komunikácie, môžu obsahovať osobné údaje, ktoré sú chránené legislatívou a za ochranu ktorých zodpovedáte.",
+  "pricing.tooltips.knowledge_base_formulation_correction": "AI opraví a vylepší formulácie vašich textov pre lepšiu zrozumiteľnosť a profesionalitu.",
+  "pricing.tooltips.knowledge_base_block_optimization": "AI analyzuje vašu znalostnú bázu a navrhne, ako ju štrukturovať do logických blokov pre efektívnejšie odpovede.",
 
-  "pricing.tooltips.chatbot_communication": "Funkcie súvisiace s komunikačnými schopnosťami a limitmi používania chatbota.",
+  "pricing.tooltips.chatbot_communication": "Funkcionality týkajúce sa komunikácie chatbota.",
   "pricing.tooltips.chatbot_communication_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
-  "pricing.tooltips.chatbot_communication_languages": "Počet jazykov, v ktorým váš chatbot rozumie a dokáže v nich komunikovať.",
+  "pricing.tooltips.chatbot_communication_languages": "Počet jazykov, ktorým váš chatbot rozumie a dokáže v nich komunikovať.",
   "pricing.tooltips.chatbot_communication_auto_translate": "Automatické preklady znalostnej databázy do zvolených jazykov. Umožní vám zadať znalostné dáta iba v primárnom jazyku ale AI ChatBot bude komunikovať aj v ďalších jazykoch podľa zvoleného balíčka a nastavení.",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
