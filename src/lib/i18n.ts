@@ -1,3 +1,4 @@
+
 const en = {
   // General
   "error": "Error",
@@ -102,17 +103,20 @@ const en = {
   "pricing.pro.description": "For established businesses and power users.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "For large organizations with advanced needs.",
-  "pricing.features.knowledge_base_basic": "Knowledge base up to 3,000 words",
-  "pricing.features.knowledge_base_medium": "Knowledge base up to 10,000 words",
-  "pricing.features.knowledge_base_pro": "Knowledge base up to 30,000 words",
-  "pricing.features.knowledge_base_premium": "Unlimited knowledge base",
-  "pricing.features.conversations_basic": "300 conversations/month",
-  "pricing.features.conversations_medium": "1,000 conversations/month",
-  "pricing.features.conversations_pro": "3,000 conversations/month",
-  "pricing.features.conversations_premium": "Unlimited conversations/month",
-  "pricing.features.support_community": "Community Support",
-  "pricing.features.support_priority": "Priority Support",
-  "pricing.features.integration_custom": "Custom Integration"
+  "pricing.features.knowledge_base": "Knowledge Base",
+  "pricing.features.conversations": "Conversations/month",
+  "pricing.features.support": "Support",
+  "pricing.features.integration": "Custom Integration",
+  "pricing.values.knowledge_base_basic": "Up to 3,000 words",
+  "pricing.values.knowledge_base_medium": "Up to 10,000 words",
+  "pricing.values.knowledge_base_pro": "Up to 30,000 words",
+  "pricing.values.knowledge_base_premium": "Unlimited",
+  "pricing.values.conversations_basic": "300",
+  "pricing.values.conversations_medium": "1,000",
+  "pricing.values.conversations_pro": "3,000",
+  "pricing.values.conversations_premium": "Unlimited",
+  "pricing.values.support_community": "Community",
+  "pricing.values.support_priority": "Priority"
 };
 
 const sk: typeof en = {
@@ -220,17 +224,20 @@ const sk: typeof en = {
   "pricing.pro.description": "Pre zabehnuté firmy a náročných používateľov.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "Pre veľké organizácie s pokročilými potrebami.",
-  "pricing.features.knowledge_base_basic": "Znalostná báza do 3 000 slov",
-  "pricing.features.knowledge_base_medium": "Znalostná báza do 10 000 slov",
-  "pricing.features.knowledge_base_pro": "Znalostná báza do 30 000 slov",
-  "pricing.features.knowledge_base_premium": "Neobmedzená znalostná báza",
-  "pricing.features.conversations_basic": "300 konverzácií/mesiac",
-  "pricing.features.conversations_medium": "1 000 konverzácií/mesiac",
-  "pricing.features.conversations_pro": "3 000 konverzácií/mesiac",
-  "pricing.features.conversations_premium": "Neobmedzené konverzácie/mesiac",
-  "pricing.features.support_community": "Komunitná podpora",
-  "pricing.features.support_priority": "Prioritná podpora",
-  "pricing.features.integration_custom": "Vlastná integrácia"
+  "pricing.features.knowledge_base": "Znalostná báza",
+  "pricing.features.conversations": "Konverzácií/mesiac",
+  "pricing.features.support": "Podpora",
+  "pricing.features.integration": "Vlastná integrácia",
+  "pricing.values.knowledge_base_basic": "Do 3 000 slov",
+  "pricing.values.knowledge_base_medium": "Do 10 000 slov",
+  "pricing.values.knowledge_base_pro": "Do 30 000 slov",
+  "pricing.values.knowledge_base_premium": "Neobmedzene",
+  "pricing.values.conversations_basic": "300",
+  "pricing.values.conversations_medium": "1 000",
+  "pricing.values.conversations_pro": "3 000",
+  "pricing.values.conversations_premium": "Neobmedzene",
+  "pricing.values.support_community": "Komunitná",
+  "pricing.values.support_priority": "Prioritná"
 };
 
 export const translations = { en, sk };

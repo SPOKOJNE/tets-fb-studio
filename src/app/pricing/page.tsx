@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -6,9 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe, Zap } from "lucide-react";
+import { Check, Bot, Globe, Zap, X } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
-import { pricingConfig, PricingPlan } from "@/config/pricing";
+import { pricingConfig, PricingPlan, pricingFeatures, Feature } from "@/config/pricing";
 import {
   Select,
   SelectContent,
@@ -17,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { TranslationKey } from "@/lib/i12n";
 
 export default function PricingPage() {
   const { t, language, setLanguage } = useLanguage();
@@ -32,6 +34,13 @@ export default function PricingPage() {
   const getHighestSavings = () => {
     return Math.max(...pricingConfig.plans.map(calculateSavings));
   };
+
+  const renderFeatureValue = (value: TranslationKey | boolean) => {
+    if (typeof value === 'boolean') {
+      return value ? <Check className="h-6 w-6 text-primary" /> : <X className="h-6 w-6 text-muted-foreground" />;
+    }
+    return t(value);
+  }
 
 
   return (
@@ -108,48 +117,62 @@ export default function PricingPage() {
 
         <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              {pricingConfig.plans.map((plan, index) => (
-                <Card key={plan.id} className={cn("flex flex-col", plan.highlight ? "border-primary border-2 shadow-lg" : "")}>
-                  <CardHeader className="relative">
-                    {plan.highlight && (
-                        <div className="absolute top-0 right-4 -mt-3">
-                           <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
-                             {t("pricing.most_popular")}
-                           </div>
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
+                {/* Features Column */}
+                <div className="col-span-1 hidden md:block">
+                  <div className="h-48 bg-secondary/50"></div>
+                  <div className="space-y-4 p-4">
+                    {pricingFeatures.map((feature) => (
+                      <div key={feature.id} className="h-16 flex items-center font-semibold">
+                        {t(feature.name)}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Plan Columns */}
+                {pricingConfig.plans.map((plan, index) => (
+                    <div key={plan.id} className={cn("col-span-1 flex flex-col", plan.highlight ? "border-primary border-x-2 relative" : "border-b md:border-b-0 md:border-l")}>
+                        {plan.highlight && (
+                            <div className="absolute top-0 right-4 -mt-3">
+                                <div className="bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded-full">
+                                    {t("pricing.most_popular")}
+                                </div>
+                            </div>
+                        )}
+                        <div className="p-6 text-center h-48 flex flex-col justify-center bg-secondary/50">
+                            <h3 className="text-xl font-bold">{t(plan.name)}</h3>
+                            <p className="text-sm text-muted-foreground mt-1">{t(plan.description)}</p>
+                            <div className="mt-4">
+                                <span className="text-4xl font-bold">
+                                €{billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly}
+                                </span>
+                                <span className="text-muted-foreground">
+                                /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year")}
+                                </span>
+                                {billingCycle === 'yearly' && calculateSavings(plan) > 0 && (
+                                    <div className="text-sm font-semibold text-primary mt-2">
+                                        {t('pricing.save_now', { percentage: calculateSavings(plan) })}%
+                                    </div>
+                                )}
+                            </div>
                         </div>
-                    )}
-                    <CardTitle>{t(plan.name as any)}</CardTitle>
-                    <CardDescription>{t(plan.description as any)}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-1 space-y-6">
-                    <div>
-                      <span className="text-4xl font-bold">
-                        €{billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly}
-                      </span>
-                      <span className="text-muted-foreground">
-                        /{t(billingCycle === "monthly" ? "pricing.month" : "pricing.year" as any)}
-                      </span>
-                       {billingCycle === 'yearly' && calculateSavings(plan) > 0 && (
-                          <div className="text-sm font-semibold text-primary mt-2">
-                             {t('pricing.save_now', { percentage: calculateSavings(plan) })}%
-                          </div>
-                       )}
+
+                        <div className="flex-1 flex flex-col">
+                            <div className="flex-1 p-4 space-y-4">
+                                {pricingFeatures.map((feature) => (
+                                <div key={feature.id} className="h-16 text-center flex flex-col justify-center items-center">
+                                    <span className="md:hidden font-semibold">{t(feature.name)}</span>
+                                    <span className="text-muted-foreground">{renderFeatureValue(plan.features[feature.id])}</span>
+                                </div>
+                                ))}
+                            </div>
+                            <div className="p-6 mt-auto">
+                                <Button className="w-full">{t("pricing.cta_button")}</Button>
+                            </div>
+                        </div>
                     </div>
-                    <ul className="space-y-3">
-                      {plan.features.map((feature, fIndex) => (
-                        <li key={fIndex} className="flex items-center gap-2">
-                          <Check className="h-5 w-5 text-primary flex-shrink-0" />
-                          <span className="text-sm">{t(feature as any)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                  <CardFooter>
-                    <Button className="w-full">{t("pricing.cta_button")}</Button>
-                  </CardFooter>
-                </Card>
-              ))}
+                ))}
             </div>
           </div>
         </section>
