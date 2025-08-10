@@ -41,62 +41,42 @@ export default function LandingPage() {
 
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tighter text-center mb-20">
               {t("landing.how_it_works.title")}
             </h2>
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              <Card className="text-center">
-                <CardHeader>
-                  <CardTitle className="flex flex-col items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary">
-                      <Package className="w-6 h-6" />
-                    </div>
-                    {t("landing.how_it_works.step1_title")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{t("landing.how_it_works.step1_content")}</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center">
-                <CardHeader>
-                  <CardTitle className="flex flex-col items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary">
-                      <FileInput className="w-6 h-6" />
-                    </div>
-                    {t("landing.how_it_works.step2_title")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                   <p className="text-muted-foreground">{t("landing.how_it_works.step2_content")}</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center">
-                <CardHeader>
-                  <CardTitle className="flex flex-col items-center gap-4">
-                    <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary">
-                      <Cog className="w-6 h-6" />
-                    </div>
-                    {t("landing.how_it_works.step3_title")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                   <p className="text-muted-foreground">{t("landing.how_it_works.step3_content")}</p>
-                </CardContent>
-              </Card>
-              <Card className="text-center">
-                <CardHeader>
-                  <CardTitle className="flex flex-col items-center gap-4">
-                     <div className="flex items-center justify-center w-12 h-12 rounded-full bg-primary/10 text-primary">
-                      <Code className="w-6 h-6" />
-                    </div>
-                    {t("landing.how_it_works.step4_title")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                   <p className="text-muted-foreground">{t("landing.how_it_works.step4_content")}</p>
-                </CardContent>
-              </Card>
+            <div className="relative">
+              <div className="absolute top-1/2 left-0 w-full h-px -translate-y-1/2">
+                 <div className="hidden lg:block w-full border-t-2 border-dashed border-primary/50"></div>
+              </div>
+
+              <div className="relative grid gap-16 md:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { icon: Package, title: "step1_title", content: "step1_content" },
+                  { icon: FileInput, title: "step2_title", content: "step2_content" },
+                  { icon: Cog, title: "step3_title", content: "step3_content" },
+                  { icon: Code, title: "step4_title", content: "step4_content" },
+                ].map((step, index) => {
+                  const Icon = step.icon;
+                  return (
+                    <Card key={index} className="text-center bg-background z-10">
+                       <div className="absolute -top-10 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-2xl border-4 border-background">
+                        {index + 1}
+                      </div>
+                      <CardHeader className="pt-12">
+                        <CardTitle className="flex flex-col items-center gap-4">
+                          <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary">
+                            <Icon className="w-8 h-8" />
+                          </div>
+                          {t(`landing.how_it_works.${step.title}` as any)}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-muted-foreground">{t(`landing.how_it_works.${step.content}` as any)}</p>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
