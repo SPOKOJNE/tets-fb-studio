@@ -93,7 +93,7 @@ const sk: typeof en = {
 
   // Landing Page
   "landing.header.title": "ChatBuilder",
-  "landing.hero.title": "Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov",
+  "landing.hero.title": "Vytvorte si AI Chatbota pre svoje podnikanie!",
   "landing.hero.subtitle": "Predávajte, získavajte leady, odpovedajte zákazníkom, odbremeňte podporu! To všetko na základej vašej znalostnej bázy a nepretržite 24/7.",
   "landing.hero.cta_button": "Vytvoriť AI Chatbota",
   "landing.how_it_works.title": "Iba štyri jednoduché kroky",
@@ -105,15 +105,14 @@ const sk: typeof en = {
   "landing.how_it_works.step3_title": "Vygenerujte AI Chatbota",
   "landing.how_it_works.step3_content": "Naša platforma vám na základe údajov AI chatbota vygeneruje",
   "landing.how_it_works.step4_title": "Začnite ho používať",
-  "landing.how_it_works.step4_content": "Jednoducho vložte nami pripravený kód na stránku a je to",
-  "landing.features.title": "Nechajte umelú inteligenciu podnikať za vás",
-  "landing.features.subtitle": "Nerobte prácne, draho a neefektívne to čo AI zvlánde lepšie a lacnejšie.",
+  "landing.how_it_works.step4_content": "Jednoducho vložte nami pripravený kód na svoju stránku a je to",
+  "landing.features.title": "Podporte svoje podnikanie",
   "landing.features.card1_title": "Zvýšte spokojnosť zákazníkov",
-  "landing.features.card1_content": "Vytvorte AI Chatbota, vložte ho na svoju stránku a nechajte ho odpovedať zákazníkom aj mimo pracovnú dobu.",
+  "landing.features.card1_content": "AI Chatbota neotravuje opakovane odpovedať na tie isté otázky. Zvládne to slušne aj v nedeľu o 3:00 ráno keď ste na dovolenke.",
   "landing.features.card2_title": "Ušetrite čas a peniaze",
-  "landing.features.card2_content": "Zverte riešenie opakujúcich sa úloh umelej inteligencii. Zozbiera dáta klientov, odpovie na ich otázky, naplánuje stretnutia, posunie zložitejšie úlohy na podporu.",
+  "landing.features.card2_content": "Zverte opakované úlohy umelej inteligencii. Zozbiera dáta klientov, odpovie im na otázky, naplánuje stretnutia, posunie zložitejšie úlohy na podporu.",
   "landing.features.card3_title": "Automatizujte predaje",
-  "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal návštevníkov nákupným procesom. Ponúkne im produkty a odporúčania na základe komunikácie s nimi.",
+  "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal vašich návštevníkov nákupným procesom. Ponúkne im produkty a dá im odporúčania na základe vašej znalostnej DB a komunikácie s nimi.",
   "landing.footer.copyright": "© 2024 ChatBuilder. Všetky práva vyhradené.",
 
 

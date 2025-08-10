@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Bot, Zap, Clock, Package, FileInput, Cog, Code } from "lucide-react";
+import { Check, Bot, Zap, Clock, Package, FileInput, Cog, Code, Globe } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function LandingPage() {
-  const { t } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -16,7 +23,19 @@ export default function LandingPage() {
           <Bot className="w-8 h-8 text-primary" />
           <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
         </div>
-        <nav className="flex gap-4">
+        <nav className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+           <Globe className="h-5 w-5 text-muted-foreground" />
+            <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'sk')}>
+                <SelectTrigger className="w-[120px]">
+                    <SelectValue placeholder={t('language')} />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="sk">Slovenčina</SelectItem>
+                    <SelectItem value="en">English</SelectItem>
+                </SelectContent>
+            </Select>
+         </div>
           <Button asChild>
             <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
           </Button>
