@@ -408,9 +408,9 @@ const sk: typeof en = {
   
   "pricing.tooltips.reporting_management": "Funkcie súvisiace s monitorovaním a správou výkonnosti chatbota.",
   "pricing.tooltips.reporting_management.usage_graph": "Vizuálne znázornenie štatistík používania chatbota v čase.",
-  "pricing.tooltips.reporting_management.conversation_log": "Prístup k záznamu posledných konverzácií na kontrolu a analýzu.",
-  "pricing.tooltips.reporting_management.full_communication_archive": "Kompletný archív všetkých konverzácií pre účely zhody a hĺbkovej analýzy.",
-  "pricing.tooltips.reporting_management.customer_ratings": "Zbierajte a prezerajte hodnotenia a spätnú väzbu od používateľov o ich konverzačných skúsenostiach.",
+  "pricing.tooltips.reporting_management.conversation_log": "Prístup k záznamu nedávnych konverzácií na kontrolu a analýzu.",
+  "pricing.tooltips.reporting_management.full_communication_archive": "Kompletný archív všetkých konverzácií pre účely súladu a hĺbkovej analýzy.",
+  "pricing.tooltips.reporting_management.customer_ratings": "Zbierajte a prezerajte si hodnotenia a spätnú väzbu od používateľov o ich konverzačných skúsenostiach.",
 
   "pricing.tooltips.support": "Úroveň zákazníckej podpory, ktorú dostanete.",
   "pricing.tooltips.support_ai": "Získajte pomoc a rady od nášho dedikovaného AI chatbota podpory.",
@@ -428,3 +428,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    
