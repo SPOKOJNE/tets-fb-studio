@@ -46,16 +46,16 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'excel', name: 'pricing.features.knowledge_base.excel', tooltipKey: 'pricing.tooltips.knowledge_base_excel' },
         { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract', tooltipKey: 'pricing.tooltips.knowledge_base_web_extract' },
         { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization', tooltipKey: 'pricing.tooltips.knowledge_base_anonymization' },
-        { id: 'languages', name: 'pricing.features.knowledge_base.languages', tooltipKey: 'pricing.tooltips.knowledge_base_languages' },
-        { id: 'auto_translate', name: 'pricing.features.knowledge_base.auto_translate', tooltipKey: 'pricing.tooltips.knowledge_base_auto_translate' },
       ]
     },
     { 
-      id: 'chatbot_features', 
-      name: 'pricing.features.chatbot_features',
-      tooltipKey: 'pricing.tooltips.chatbot_features',
+      id: 'chatbot_communication', 
+      name: 'pricing.features.chatbot_communication',
+      tooltipKey: 'pricing.tooltips.chatbot_communication',
       features: [
-        { id: 'conversations', name: 'pricing.features.chatbot_features.conversations', tooltipKey: 'pricing.tooltips.chatbot_features_conversations' },
+        { id: 'conversations', name: 'pricing.features.chatbot_communication.conversations', tooltipKey: 'pricing.tooltips.chatbot_communication_conversations' },
+        { id: 'languages', name: 'pricing.features.chatbot_communication.languages', tooltipKey: 'pricing.tooltips.chatbot_communication_languages' },
+        { id: 'auto_translate', name: 'pricing.features.chatbot_communication.auto_translate', tooltipKey: 'pricing.tooltips.chatbot_communication_auto_translate' },
       ]
     },
     { 
