@@ -46,6 +46,8 @@ export const pricingFeatures: FeatureCategory[] = [
         { id: 'excel', name: 'pricing.features.knowledge_base.excel', tooltipKey: 'pricing.tooltips.knowledge_base_excel' },
         { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract', tooltipKey: 'pricing.tooltips.knowledge_base_web_extract' },
         { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization', tooltipKey: 'pricing.tooltips.knowledge_base_anonymization' },
+        { id: 'languages', name: 'pricing.features.knowledge_base.languages', tooltipKey: 'pricing.tooltips.knowledge_base_languages' },
+        { id: 'auto_translate', name: 'pricing.features.knowledge_base.auto_translate', tooltipKey: 'pricing.tooltips.knowledge_base_auto_translate' },
       ]
     },
     { 
@@ -111,6 +113,8 @@ export const pricingConfig: PricingConfig = {
         excel: false,
         web_extract: false,
         anonymization: false,
+        languages: "pricing.values.languages_basic",
+        auto_translate: false,
         conversations: "pricing.values.conversations_basic",
         support_type: "pricing.values.support_community",
         custom_integration: false
@@ -133,6 +137,8 @@ export const pricingConfig: PricingConfig = {
         excel: false,
         web_extract: false,
         anonymization: false,
+        languages: "pricing.values.languages_medium",
+        auto_translate: true,
         conversations: "pricing.values.conversations_medium",
         support_type: "pricing.values.support_priority",
         custom_integration: false
@@ -156,6 +162,8 @@ export const pricingConfig: PricingConfig = {
         excel: true,
         web_extract: true,
         anonymization: false,
+        languages: "pricing.values.languages_pro",
+        auto_translate: true,
         conversations: "pricing.values.conversations_pro",
         support_type: "pricing.values.support_priority",
         custom_integration: false
@@ -178,6 +186,8 @@ export const pricingConfig: PricingConfig = {
         excel: true,
         web_extract: true,
         anonymization: true,
+        languages: "pricing.values.languages_premium",
+        auto_translate: true,
         conversations: "pricing.values.conversations_premium",
         support_type: "pricing.values.support_priority",
         custom_integration: true
