@@ -30,7 +30,7 @@ export default function LandingPage() {
           <div className="flex items-center gap-2">
            <Globe className="h-5 w-5 text-muted-foreground" />
             <Select value={language} onValueChange={(value) => setLanguage(value as 'en' | 'sk')}>
-                <SelectTrigger className="w-[120px]">
+                <SelectTrigger className="w-auto">
                     <SelectValue placeholder={t('language')} />
                 </SelectTrigger>
                 <SelectContent>
