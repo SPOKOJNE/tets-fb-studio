@@ -1,16 +1,53 @@
 
 import { TranslationKey } from "@/lib/i12n";
 
-export type Feature = {
-  id: 'knowledge_base' | 'conversations' | 'support' | 'integration';
+export type SubFeature = {
+  id: string;
   name: TranslationKey;
+}
+
+export type FeatureCategory = {
+  id: string;
+  name: TranslationKey;
+  features: SubFeature[];
 };
 
-export const pricingFeatures: Feature[] = [
-    { id: 'knowledge_base', name: 'pricing.features.knowledge_base' },
-    { id: 'conversations', name: 'pricing.features.conversations' },
-    { id: 'support', name: 'pricing.features.support' },
-    { id: 'integration', name: 'pricing.features.integration' },
+export const pricingFeatures: FeatureCategory[] = [
+    { 
+      id: 'knowledge_base', 
+      name: 'pricing.features.knowledge_base',
+      features: [
+        { id: 'words', name: 'pricing.features.knowledge_base.words' },
+        { id: 'copy_paste', name: 'pricing.features.knowledge_base.copy_paste' },
+        { id: 'txt', name: 'pricing.features.knowledge_base.txt' },
+        { id: 'pdf', name: 'pricing.features.knowledge_base.pdf' },
+        { id: 'word', name: 'pricing.features.knowledge_base.word' },
+        { id: 'excel', name: 'pricing.features.knowledge_base.excel' },
+        { id: 'web_extract', name: 'pricing.features.knowledge_base.web_extract' },
+        { id: 'anonymization', name: 'pricing.features.knowledge_base.anonymization' },
+      ]
+    },
+    { 
+      id: 'chatbot_features', 
+      name: 'pricing.features.chatbot_features',
+      features: [
+        { id: 'conversations', name: 'pricing.features.chatbot_features.conversations' },
+      ]
+    },
+    { 
+      id: 'support', 
+      name: 'pricing.features.support',
+      features: [
+        { id: 'support_type', name: 'pricing.features.support.type' },
+      ]
+    },
+    { 
+      id: 'integration', 
+      name: 'pricing.features.integration',
+      features: [
+        { id: 'custom_integration', name: 'pricing.features.integration.custom' },
+      ]
+    },
 ];
 
 export type PricingPlan = {
@@ -22,7 +59,7 @@ export type PricingPlan = {
     yearly: number;
   };
   features: {
-    [key in Feature['id']]: TranslationKey | boolean;
+    [key: string]: TranslationKey | boolean;
   };
   highlight?: boolean;
 };
@@ -42,10 +79,17 @@ export const pricingConfig: PricingConfig = {
         yearly: 309,
       },
       features: {
-        knowledge_base: "pricing.values.knowledge_base_basic",
+        words: "pricing.values.knowledge_base_basic",
+        copy_paste: true,
+        txt: true,
+        pdf: false,
+        word: false,
+        excel: false,
+        web_extract: false,
+        anonymization: false,
         conversations: "pricing.values.conversations_basic",
-        support: "pricing.values.support_community",
-        integration: false
+        support_type: "pricing.values.support_community",
+        custom_integration: false
       },
     },
     {
@@ -57,10 +101,17 @@ export const pricingConfig: PricingConfig = {
         yearly: 599,
       },
       features: {
-        knowledge_base: "pricing.values.knowledge_base_medium",
+        words: "pricing.values.knowledge_base_medium",
+        copy_paste: true,
+        txt: true,
+        pdf: true,
+        word: false,
+        excel: false,
+        web_extract: false,
+        anonymization: false,
         conversations: "pricing.values.conversations_medium",
-        support: "pricing.values.support_priority",
-        integration: false
+        support_type: "pricing.values.support_priority",
+        custom_integration: false
       },
       highlight: true,
     },
@@ -73,10 +124,17 @@ export const pricingConfig: PricingConfig = {
         yearly: 949,
       },
       features: {
-        knowledge_base: "pricing.values.knowledge_base_pro",
+        words: "pricing.values.knowledge_base_pro",
+        copy_paste: true,
+        txt: true,
+        pdf: true,
+        word: true,
+        excel: true,
+        web_extract: true,
+        anonymization: false,
         conversations: "pricing.values.conversations_pro",
-        support: "pricing.values.support_priority",
-        integration: false
+        support_type: "pricing.values.support_priority",
+        custom_integration: false
       },
     },
     {
@@ -88,10 +146,17 @@ export const pricingConfig: PricingConfig = {
         yearly: 1339,
       },
       features: {
-        knowledge_base: "pricing.values.knowledge_base_premium",
+        words: "pricing.values.knowledge_base_premium",
+        copy_paste: true,
+        txt: true,
+        pdf: true,
+        word: true,
+        excel: true,
+        web_extract: true,
+        anonymization: true,
         conversations: "pricing.values.conversations_premium",
-        support: "pricing.values.support_priority",
-        integration: true
+        support_type: "pricing.values.support_priority",
+        custom_integration: true
       },
     },
   ],

@@ -103,10 +103,26 @@ const en = {
   "pricing.pro.description": "For established businesses and power users.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "For large organizations with advanced needs.",
+  
   "pricing.features.knowledge_base": "Knowledge Base",
-  "pricing.features.conversations": "Conversations/month",
+  "pricing.features.knowledge_base.words": "Number of words",
+  "pricing.features.knowledge_base.copy_paste": "Text Copy/Paste",
+  "pricing.features.knowledge_base.txt": "TXT documents",
+  "pricing.features.knowledge_base.pdf": "PDF documents",
+  "pricing.features.knowledge_base.word": "Word documents",
+  "pricing.features.knowledge_base.excel": "Excel documents",
+  "pricing.features.knowledge_base.web_extract": "Extract from WEB",
+  "pricing.features.knowledge_base.anonymization": "Anonymization",
+  
+  "pricing.features.chatbot_features": "Chatbot Features",
+  "pricing.features.chatbot_features.conversations": "Conversations/month",
+  
   "pricing.features.support": "Support",
-  "pricing.features.integration": "Custom Integration",
+  "pricing.features.support.type": "Support Type",
+  
+  "pricing.features.integration": "Integration",
+  "pricing.features.integration.custom": "Custom Integration",
+  
   "pricing.values.knowledge_base_basic": "Up to 3,000 words",
   "pricing.values.knowledge_base_medium": "Up to 10,000 words",
   "pricing.values.knowledge_base_pro": "Up to 30,000 words",
@@ -224,10 +240,26 @@ const sk: typeof en = {
   "pricing.pro.description": "Pre zabehnuté firmy a náročných používateľov.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "Pre veľké organizácie s pokročilými potrebami.",
+
   "pricing.features.knowledge_base": "Znalostná báza",
-  "pricing.features.conversations": "Konverzácií/mesiac",
+  "pricing.features.knowledge_base.words": "Počet slov",
+  "pricing.features.knowledge_base.copy_paste": "Text Copy/Paste",
+  "pricing.features.knowledge_base.txt": "TXT dokumenty",
+  "pricing.features.knowledge_base.pdf": "PDF dokumenty",
+  "pricing.features.knowledge_base.word": "Word dokumenty",
+  "pricing.features.knowledge_base.excel": "Excel dokumenty",
+  "pricing.features.knowledge_base.web_extract": "Extrakt z WEBu",
+  "pricing.features.knowledge_base.anonymization": "Anonymizácia",
+
+  "pricing.features.chatbot_features": "Funkcie chatbota",
+  "pricing.features.chatbot_features.conversations": "Konverzácií/mesiac",
+
   "pricing.features.support": "Podpora",
-  "pricing.features.integration": "Vlastná integrácia",
+  "pricing.features.support.type": "Typ podpory",
+
+  "pricing.features.integration": "Integrácia",
+  "pricing.features.integration.custom": "Vlastná integrácia",
+
   "pricing.values.knowledge_base_basic": "Do 3 000 slov",
   "pricing.values.knowledge_base_medium": "Do 10 000 slov",
   "pricing.values.knowledge_base_pro": "Do 30 000 slov",

@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Check, Bot, Globe, Zap, X } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
-import { pricingConfig, PricingPlan, pricingFeatures, Feature } from "@/config/pricing";
+import { pricingConfig, PricingPlan, pricingFeatures } from "@/config/pricing";
 import {
   Select,
   SelectContent,
@@ -120,14 +120,16 @@ export default function PricingPage() {
             <div className="grid grid-cols-1 md:grid-cols-5 gap-0 border rounded-lg overflow-hidden">
                 {/* Features Column */}
                 <div className="col-span-1 hidden md:block">
-                  <div className="h-48 bg-secondary/50"></div>
-                  <div className="space-y-4 p-4">
-                    {pricingFeatures.map((feature) => (
-                      <div key={feature.id} className="h-16 flex items-center font-semibold">
-                        {t(feature.name)}
-                      </div>
+                    {pricingFeatures.map((category) => (
+                        <div key={category.id}>
+                            <div className="h-12 bg-secondary/50 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
+                             {category.features.map((feature) => (
+                                <div key={feature.id} className="h-16 flex items-center font-semibold p-4 border-t">
+                                    {t(feature.name)}
+                                </div>
+                            ))}
+                        </div>
                     ))}
-                  </div>
                 </div>
 
                 {/* Plan Columns */}
@@ -140,7 +142,7 @@ export default function PricingPage() {
                                 </div>
                             </div>
                         )}
-                        <div className="p-6 text-center h-48 flex flex-col justify-center bg-secondary/50">
+                        <div className="p-6 text-center min-h-48 flex flex-col justify-center bg-secondary/50">
                             <h3 className="text-xl font-bold">{t(plan.name)}</h3>
                             <p className="text-sm text-muted-foreground mt-1">{t(plan.description)}</p>
                             <div className="mt-4">
@@ -159,15 +161,20 @@ export default function PricingPage() {
                         </div>
 
                         <div className="flex-1 flex flex-col">
-                            <div className="flex-1 p-4 space-y-4">
-                                {pricingFeatures.map((feature) => (
-                                <div key={feature.id} className="h-16 text-center flex flex-col justify-center items-center">
-                                    <span className="md:hidden font-semibold">{t(feature.name)}</span>
-                                    <span className="text-muted-foreground">{renderFeatureValue(plan.features[feature.id])}</span>
-                                </div>
+                            <div className="flex-1">
+                                {pricingFeatures.map((category) => (
+                                    <div key={category.id} className="md:border-t">
+                                        <div className="md:hidden h-12 bg-secondary/30 flex items-center p-4 font-bold text-lg">{t(category.name)}</div>
+                                        {category.features.map((feature) => (
+                                        <div key={feature.id} className="h-16 text-center flex flex-col justify-center items-center p-4 border-t md:border-0">
+                                            <span className="md:hidden font-semibold">{t(feature.name)}</span>
+                                            <span className="text-muted-foreground">{renderFeatureValue(plan.features[feature.id])}</span>
+                                        </div>
+                                        ))}
+                                    </div>
                                 ))}
                             </div>
-                            <div className="p-6 mt-auto">
+                            <div className="p-6 mt-auto border-t">
                                 <Button className="w-full">{t("pricing.cta_button")}</Button>
                             </div>
                         </div>
