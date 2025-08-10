@@ -41,9 +41,14 @@ export default function LandingPage() {
 
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6">
-            <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
-              {t("landing.how_it_works.title")}
-            </h2>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter">
+                {t("landing.how_it_works.title")}
+              </h2>
+              <p className="mx-auto max-w-[700px] text-muted-foreground md:text-lg mt-2">
+                {t("landing.how_it_works.subtitle")}
+              </p>
+            </div>
             <div className="relative">
               <div className="absolute top-1/2 left-0 w-full h-px -translate-y-1/2">
                  <div className="hidden lg:block w-full border-t-2 border-dashed border-primary/50"></div>
