@@ -38,6 +38,7 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 240 5.9% 90%;
     --sidebar-ring: 240 10% 3.9%;
+    --tooltip-background: 90 80% 95%;
   }
 
   .dark {
@@ -74,6 +75,7 @@ body {
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 240 30% 40%;
     --sidebar-ring: 90 97% 45%;
+    --tooltip-background: 90 97% 15%;
   }
 }
 
