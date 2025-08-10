@@ -23,7 +23,7 @@ export default function LandingPage() {
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6 text-center">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-              Vytvorte si vlastného AI Chatbota v priebehu niekoľkých minút
+              Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov
             </h1>
             <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
               Zvýšte angažovanosť zákazníkov a automatizujte podporu s naším ľahko použiteľným nástrojom na tvorbu chatbotov.
