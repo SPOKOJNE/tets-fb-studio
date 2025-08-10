@@ -4,18 +4,21 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check, Bot, Zap, Clock } from "lucide-react";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function LandingPage() {
+  const { t } = useLanguage();
+
   return (
     <div className="flex flex-col min-h-screen">
       <header className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Bot className="w-8 h-8 text-primary" />
-          <h1 className="text-xl font-bold">ChatBuilder</h1>
+          <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
         </div>
         <nav className="flex gap-4">
           <Button variant="ghost" asChild>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
           </Button>
         </nav>
       </header>
@@ -23,14 +26,14 @@ export default function LandingPage() {
         <section className="w-full py-12 md:py-24 lg:py-32">
           <div className="container px-4 md:px-6 text-center">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
-              Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov
+              {t("landing.hero.title")}
             </h1>
             <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
-              Zvýšte angažovanosť zákazníkov a automatizujte podporu s naším ľahko použiteľným nástrojom na tvorbu chatbotov.
+              {t("landing.hero.subtitle")}
             </p>
             <div className="mt-8">
               <Button size="lg" asChild>
-                <Link href="/dashboard">Vytvoriť AI Chatbota</Link>
+                <Link href="/dashboard">{t("landing.hero.cta_button")}</Link>
               </Button>
             </div>
           </div>
@@ -39,40 +42,40 @@ export default function LandingPage() {
         <section className="w-full py-12 md:py-24 lg:py-32 bg-secondary">
           <div className="container px-4 md:px-6">
             <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">
-              Výhody AI Chatbota pre vaše podnikanie
+              {t("landing.features.title")}
             </h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Zap className="w-6 h-6 text-primary" />
-                    Okamžité odpovede
+                    {t("landing.features.card1_title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  Poskytnite zákazníkom 24/7 podporu a okamžite odpovedajte na ich otázky, čím sa zvýši spokojnosť a udržanie zákazníkov.
+                  {t("landing.features.card1_content")}
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Bot className="w-6 h-6 text-primary" />
-                    Automatizácia úloh
+                    {t("landing.features.card2_title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  Ušetrite čas a zdroje automatizáciou opakujúcich sa úloh, ako je zhromažďovanie údajov, plánovanie a odpovedanie na často kladené otázky.
+                  {t("landing.features.card2_content")}
                 </CardContent>
               </Card>
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Clock className="w-6 h-6 text-primary" />
-                    Zvýšenie predaja
+                    {t("landing.features.card3_title")}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  Sprievodca používateľov cez nákupný proces, ponúkanie personalizovaných odporúčaní a zvýšenie konverzií.
+                  {t("landing.features.card3_content")}
                 </CardContent>
               </Card>
             </div>
@@ -81,7 +84,7 @@ export default function LandingPage() {
       </main>
       <footer className="bg-secondary py-6">
           <div className="container mx-auto px-4 md:px-6 text-center text-muted-foreground text-sm">
-            © 2024 ChatBuilder. Všetky práva vyhradené.
+            {t("landing.footer.copyright")}
           </div>
       </footer>
     </div>

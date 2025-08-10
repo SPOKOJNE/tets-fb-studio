@@ -8,6 +8,20 @@ const en = {
   "save_changes": "Save Changes",
   "language": "Language",
 
+  // Landing Page
+  "landing.header.title": "ChatBuilder",
+  "landing.hero.title": "Create an AI Chatbot with your knowledge base in a few clicks",
+  "landing.hero.subtitle": "Increase customer engagement and automate support with our easy-to-use chatbot builder.",
+  "landing.hero.cta_button": "Create AI Chatbot",
+  "landing.features.title": "Benefits of an AI Chatbot for your business",
+  "landing.features.card1_title": "Instant Answers",
+  "landing.features.card1_content": "Provide customers with 24/7 support and answer their questions instantly, increasing customer satisfaction and retention.",
+  "landing.features.card2_title": "Task Automation",
+  "landing.features.card2_content": "Save time and resources by automating repetitive tasks like data collection, scheduling, and answering frequently asked questions.",
+  "landing.features.card3_title": "Increased Sales",
+  "landing.features.card3_content": "Guide users through the buying process, offer personalized recommendations, and increase conversions.",
+  "landing.footer.copyright": "© 2024 ChatBuilder. All rights reserved.",
+
   // Sidebar
   "sidebar.dashboard": "Dashboard",
   "sidebar.knowledge_base": "Knowledge Base",
@@ -65,6 +79,21 @@ const sk: typeof en = {
   "uploading": "Nahrávam...",
   "save_changes": "Uložiť zmeny",
   "language": "Jazyk",
+
+  // Landing Page
+  "landing.header.title": "ChatBuilder",
+  "landing.hero.title": "Vytvorte AI Chatbota s vašou znalostnou bázou na pár klikov",
+  "landing.hero.subtitle": "Zvýšte angažovanosť zákazníkov a automatizujte podporu s naším ľahko použiteľným nástrojom na tvorbu chatbotov.",
+  "landing.hero.cta_button": "Vytvoriť AI Chatbota",
+  "landing.features.title": "Výhody AI Chatbota pre vaše podnikanie",
+  "landing.features.card1_title": "Okamžité odpovede",
+  "landing.features.card1_content": "Poskytnite zákazníkom 24/7 podporu a okamžite odpovedajte na ich otázky, čím sa zvýši spokojnosť a udržanie zákazníkov.",
+  "landing.features.card2_title": "Automatizácia úloh",
+  "landing.features.card2_content": "Ušetrite čas a zdroje automatizáciou opakujúcich sa úloh, ako je zhromažďovanie údajov, plánovanie a odpovedanie na často kladené otázky.",
+  "landing.features.card3_title": "Zvýšenie predaja",
+  "landing.features.card3_content": "Sprievodca používateľov cez nákupný proces, ponúkanie personalizovaných odporúčaní a zvýšenie konverzií.",
+  "landing.footer.copyright": "© 2024 ChatBuilder. Všetky práva vyhradené.",
+
 
   // Sidebar
   "sidebar.dashboard": "Nástenka",
