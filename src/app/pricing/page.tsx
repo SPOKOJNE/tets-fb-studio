@@ -81,7 +81,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="w-full pt-12 md:pt-16 lg:pt-24 lg:pb-16">
+        <section className="w-full pt-8 md:pt-12 lg:pt-16 pb-8 lg:pb-16">
           <div className="container px-4 md:px-6 text-center">
             <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl/none">
               {t("pricing.title")}
@@ -106,7 +106,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="w-full pt-12 pb-12 md:pb-24 lg:pb-32">
+        <section className="w-full pb-12 md:pb-24 lg:pb-32">
           <div className="container px-4 md:px-6">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
               {pricingConfig.plans.map((plan, index) => (

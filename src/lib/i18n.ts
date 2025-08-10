@@ -83,7 +83,7 @@ const en = {
   
   // Pricing Page
   "pricing.title": "Choose the Right Plan for You",
-  "pricing.subtitle": "Simple, transparent pricing. No hidden fees.",
+  "pricing.subtitle": "Configure your plan or consult with our AI chatbot.",
   "pricing.monthly": "Monthly",
   "pricing.yearly": "Yearly",
   "pricing.month": "mo",
@@ -196,7 +196,7 @@ const sk: typeof en = {
   
   // Pricing Page
   "pricing.title": "Vyberte si plán, ktorý vám vyhovuje",
-  "pricing.subtitle": "Jednoduché a transparentné ceny. Žiadne skryté poplatky.",
+  "pricing.subtitle": "Nakonfigurujte si plán alebo sa poraďe s naším AI chatbotom.",
   "pricing.monthly": "Mesačne",
   "pricing.yearly": "Ročne",
   "pricing.month": "mes",
@@ -205,8 +205,8 @@ const sk: typeof en = {
   "pricing.save_now": "Ušetrite {{percentage}}",
   "pricing.cta_button": "Začať",
   "pricing.most_popular": "Najpopulárnejší",
-  "pricing.free_trial.title": "Vyskúšajte zadarmo!",
-  "pricing.free_trial.description": "Vygenerujte si AI Chatbota zadarmo v rámci akéhokoľvek balíka. Skúšobná verzia platí 7 dní alebo do 20 konverzácií, podľa toho, čo nastane skôr. Nevyžaduje sa kreditná karta.",
+  "pricing.free_trial.title": "Vyskúšajte zadarmo 7 dní, aleb 30 konverzácií!",
+  "pricing.free_trial.description": "Vygenerujte si AI Chatbota v rámci ľubovoľného balíka a vyskúšajte si ho počas 7 dní alebo 30 konverzácií. Nevyžaduje sa kreditná karta.",
   "pricing.basic.name": "Basic",
   "pricing.basic.description": "Pre jednotlivcov a malé projekty.",
   "pricing.medium.name": "Medium",
