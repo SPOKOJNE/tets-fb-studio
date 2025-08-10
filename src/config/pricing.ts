@@ -14,7 +14,7 @@ export type PricingConfig = {
   plans: PricingPlan[];
 };
 
-import { TranslationKey } from "@/lib/i18n";
+import { TranslationKey } from "@/lib/i12n";
 
 export const pricingConfig: PricingConfig = {
   plans: [
@@ -27,9 +27,9 @@ export const pricingConfig: PricingConfig = {
         yearly: 309,
       },
       features: [
-        "pricing.features.feature1",
-        "pricing.features.feature2",
-        "pricing.features.feature3",
+        "pricing.features.knowledge_base_basic",
+        "pricing.features.conversations_basic",
+        "pricing.features.support_community",
       ],
     },
     {
@@ -41,27 +41,24 @@ export const pricingConfig: PricingConfig = {
         yearly: 599,
       },
       features: [
-        "pricing.features.feature1",
-        "pricing.features.feature2",
-        "pricing.features.feature3",
-        "pricing.features.feature4",
+        "pricing.features.knowledge_base_medium",
+        "pricing.features.conversations_medium",
+        "pricing.features.support_priority",
       ],
       highlight: true,
     },
     {
-      id: "plus",
-      name: "pricing.plus.name",
-      description: "pricing.plus.description",
+      id: "pro",
+      name: "pricing.pro.name",
+      description: "pricing.pro.description",
       price: {
         monthly: 99,
         yearly: 949,
       },
       features: [
-        "pricing.features.feature1",
-        "pricing.features.feature2",
-        "pricing.features.feature3",
-        "pricing.features.feature4",
-        "pricing.features.feature5",
+        "pricing.features.knowledge_base_pro",
+        "pricing.features.conversations_pro",
+        "pricing.features.support_priority",
       ],
     },
     {
@@ -73,12 +70,10 @@ export const pricingConfig: PricingConfig = {
         yearly: 1339,
       },
       features: [
-        "pricing.features.feature1",
-        "pricing.features.feature2",
-        "pricing.features.feature3",
-        "pricing.features.feature4",
-        "pricing.features.feature5",
-        "pricing.features.feature6",
+        "pricing.features.knowledge_base_premium",
+        "pricing.features.conversations_premium",
+        "pricing.features.support_priority",
+        "pricing.features.integration_custom",
       ],
     },
   ],

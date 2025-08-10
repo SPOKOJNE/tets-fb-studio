@@ -98,16 +98,21 @@ const en = {
   "pricing.basic.description": "For individuals and small projects.",
   "pricing.medium.name": "Medium",
   "pricing.medium.description": "For small teams and growing businesses.",
-  "pricing.plus.name": "Plus",
-  "pricing.plus.description": "For established businesses and power users.",
+  "pricing.pro.name": "Pro",
+  "pricing.pro.description": "For established businesses and power users.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "For large organizations with advanced needs.",
-  "pricing.features.feature1": "1 Chatbot",
-  "pricing.features.feature2": "1,000 Messages/mo",
-  "pricing.features.feature3": "Community Support",
-  "pricing.features.feature4": "5 Chatbots",
-  "pricing.features.feature5": "Priority Support",
-  "pricing.features.feature6": "Custom Integration"
+  "pricing.features.knowledge_base_basic": "Knowledge base up to 3,000 words",
+  "pricing.features.knowledge_base_medium": "Knowledge base up to 10,000 words",
+  "pricing.features.knowledge_base_pro": "Knowledge base up to 30,000 words",
+  "pricing.features.knowledge_base_premium": "Unlimited knowledge base",
+  "pricing.features.conversations_basic": "300 conversations/month",
+  "pricing.features.conversations_medium": "1,000 conversations/month",
+  "pricing.features.conversations_pro": "3,000 conversations/month",
+  "pricing.features.conversations_premium": "Unlimited conversations/month",
+  "pricing.features.support_community": "Community Support",
+  "pricing.features.support_priority": "Priority Support",
+  "pricing.features.integration_custom": "Custom Integration"
 };
 
 const sk: typeof en = {
@@ -195,8 +200,8 @@ const sk: typeof en = {
   "llm_settings.security_note": "Váš API kľúč je uložený iba v lokálnom úložisku vášho prehliadača. Nikdy sa neposiela na naše servery.",
   
   // Pricing Page
-  "pricing.title": "Vyberte si plán, ktorý vám vyhovuje",
-  "pricing.subtitle": "Nakonfigurujte si plán alebo sa poraďe s naším AI chatbotom.",
+  "pricing.title": "Aký plán vám vyhovuje",
+  "pricing.subtitle": "Nakonfigurujte si plán alebo sa poraďte s naším AI chatbotom.",
   "pricing.monthly": "Mesačne",
   "pricing.yearly": "Ročne",
   "pricing.month": "mes",
@@ -205,22 +210,27 @@ const sk: typeof en = {
   "pricing.save_now": "Ušetrite {{percentage}}",
   "pricing.cta_button": "Začať",
   "pricing.most_popular": "Najpopulárnejší",
-  "pricing.free_trial.title": "Vyskúšajte zadarmo 7 dní, aleb 30 konverzácií!",
-  "pricing.free_trial.description": "Vygenerujte si AI Chatbota v rámci ľubovoľného balíka a vyskúšajte si ho počas 7 dní alebo 30 konverzácií. Nevyžaduje sa kreditná karta.",
+  "pricing.free_trial.title": "Vyskúšajte zadarmo",
+  "pricing.free_trial.description": "Vygenerujte si AI Chatbota zadarmo a vyskúšajte si ho počas 7 dní, alebo 20 konverzácií, podľa toho čo nastane skôr. Nemusíte zadávať číslo kreditnej karty.",
   "pricing.basic.name": "Basic",
   "pricing.basic.description": "Pre jednotlivcov a malé projekty.",
   "pricing.medium.name": "Medium",
   "pricing.medium.description": "Pre malé tímy a rastúce firmy.",
-  "pricing.plus.name": "Plus",
-  "pricing.plus.description": "Pre zabehnuté firmy a náročných používateľov.",
+  "pricing.pro.name": "Pro",
+  "pricing.pro.description": "Pre zabehnuté firmy a náročných používateľov.",
   "pricing.premium.name": "Premium",
   "pricing.premium.description": "Pre veľké organizácie s pokročilými potrebami.",
-  "pricing.features.feature1": "1 Chatbot",
-  "pricing.features.feature2": "1 000 správ/mesiac",
-  "pricing.features.feature3": "Komunitná podpora",
-  "pricing.features.feature4": "5 Chatbotov",
-  "pricing.features.feature5": "Prioritná podpora",
-  "pricing.features.feature6": "Vlastná integrácia"
+  "pricing.features.knowledge_base_basic": "Znalostná báza do 3 000 slov",
+  "pricing.features.knowledge_base_medium": "Znalostná báza do 10 000 slov",
+  "pricing.features.knowledge_base_pro": "Znalostná báza do 30 000 slov",
+  "pricing.features.knowledge_base_premium": "Neobmedzená znalostná báza",
+  "pricing.features.conversations_basic": "300 konverzácií/mesiac",
+  "pricing.features.conversations_medium": "1 000 konverzácií/mesiac",
+  "pricing.features.conversations_pro": "3 000 konverzácií/mesiac",
+  "pricing.features.conversations_premium": "Neobmedzené konverzácie/mesiac",
+  "pricing.features.support_community": "Komunitná podpora",
+  "pricing.features.support_priority": "Prioritná podpora",
+  "pricing.features.integration_custom": "Vlastná integrácia"
 };
 
 export const translations = { en, sk };
