@@ -27,6 +27,19 @@ const wordSteps = [3000, 10000, 30000, 50000];
 const conversationSteps = [300, 1000, 3000, 5000];
 const languageSteps = [1, 2, 3, 10];
 
+const getPlanByValues = (currentValues: ConfiguratorValues): PricingPlan => {
+    if (currentValues.voice || currentValues.integrations || currentValues.excelWeb || currentValues.words >= 50000 || currentValues.conversations >= 5000 || currentValues.languages >= 10) {
+    return pricingConfig.plans[3]; // Premium
+    }
+    if (currentValues.pdfWord || currentValues.words >= 30000 || currentValues.conversations >= 3000 || currentValues.languages >= 3) {
+    return pricingConfig.plans[2]; // Pro
+    }
+    if (currentValues.words >= 10000 || currentValues.conversations >= 1000 || currentValues.languages >= 2) {
+    return pricingConfig.plans[1]; // Medium
+    }
+    return pricingConfig.plans[0]; // Basic
+};
+
 export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' | 'yearly' }) {
   const { t } = useLanguage();
   const [values, setValues] = useState<ConfiguratorValues>({
@@ -42,48 +55,37 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
   const [recommendedPlan, setRecommendedPlan] = useState<PricingPlan>(pricingConfig.plans[0]);
 
   useEffect(() => {
-    const getPlanByValues = (currentValues: ConfiguratorValues): PricingPlan => {
-      if (currentValues.voice || currentValues.integrations || currentValues.excelWeb || currentValues.words > 30000 || currentValues.conversations > 3000 || currentValues.languages > 3) {
-        return pricingConfig.plans[3]; // Premium
-      }
-      if (currentValues.pdfWord || currentValues.words > 10000 || currentValues.conversations > 1000 || currentValues.languages > 2) {
-        return pricingConfig.plans[2]; // Pro
-      }
-      if (currentValues.words > 3000 || currentValues.conversations > 300 || currentValues.languages > 1) {
-        return pricingConfig.plans[1]; // Medium
-      }
-      return pricingConfig.plans[0]; // Basic
-    };
-
     const newRecommendedPlan = getPlanByValues(values);
+    setRecommendedPlan(newRecommendedPlan);
+
     const currentPlanIndex = pricingConfig.plans.findIndex(p => p.id === recommendedPlan.id);
     const newPlanIndex = pricingConfig.plans.findIndex(p => p.id === newRecommendedPlan.id);
-
-    const newValues = { ...values };
+    
+    let newValues = { ...values };
     let valuesChanged = false;
 
-    // Logic to move sliders up
+    // Logic to move sliders up when a feature is selected
     if (newPlanIndex > currentPlanIndex) {
-      const targetPlan = newRecommendedPlan;
-      const planWords = wordSteps[newPlanIndex]
-      const planConversations = conversationSteps[newPlanIndex];
-      const planLanguages = languageSteps[newPlanIndex];
+        const targetPlan = newRecommendedPlan;
+        const planWords = wordSteps[newPlanIndex]
+        const planConversations = conversationSteps[newPlanIndex];
+        const planLanguages = languageSteps[newPlanIndex];
 
-      if (planWords && planWords > newValues.words) {
-        newValues.words = planWords;
-        valuesChanged = true;
-      }
-      if (planConversations && planConversations > newValues.conversations) {
-        newValues.conversations = planConversations;
-        valuesChanged = true;
-      }
-      if (planLanguages && planLanguages > newValues.languages) {
-        newValues.languages = planLanguages;
-        valuesChanged = true;
-      }
+        if (planWords && planWords > newValues.words) {
+            newValues.words = planWords;
+            valuesChanged = true;
+        }
+        if (planConversations && planConversations > newValues.conversations) {
+            newValues.conversations = planConversations;
+            valuesChanged = true;
+        }
+        if (planLanguages && planLanguages > newValues.languages) {
+            newValues.languages = planLanguages;
+            valuesChanged = true;
+        }
     }
-    
-    // Logic to check switches based on plan
+
+    // Logic to update switches based on the new plan
     const planIncludesPdfWord = newRecommendedPlan.features.pdf === true || newRecommendedPlan.features.word === true;
     if (planIncludesPdfWord && !newValues.pdfWord) {
       newValues.pdfWord = true;
@@ -111,8 +113,6 @@ export function PricingConfigurator({ billingCycle }: { billingCycle: 'monthly' 
     if (valuesChanged) {
         setValues(newValues);
     }
-    
-    setRecommendedPlan(newRecommendedPlan);
 
   }, [values, recommendedPlan.id]);
 
