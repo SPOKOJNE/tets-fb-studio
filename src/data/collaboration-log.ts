@@ -1,6 +1,7 @@
 
 export type LogEntry = {
   prompt: string;
+  summary: string;
   promptTimestamp: string;
   version: number;
   versionTimestamp: string;
@@ -10,50 +11,51 @@ export type LogEntry = {
 // This acts as a persistent log of our interactions.
 // In a real application, this would be a database.
 export const collaborationLog: LogEntry[] = [
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-07T09:00:00Z", version: -60, versionTimestamp: "2025-08-07T09:00:00Z", changedLines: 3 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-07T16:00:00Z", version: -59, versionTimestamp: "2025-08-07T16:00:00Z", changedLines: 15 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-08T14:00:00Z", version: -58, versionTimestamp: "2025-08-08T14:00:00Z", changedLines: 8 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-08T15:30:00Z", version: -57, versionTimestamp: "2025-08-08T15:30:00Z", changedLines: 20 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-09T10:00:00Z", version: -56, versionTimestamp: "2025-08-09T10:00:00Z", changedLines: 5 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-09T11:00:00Z", version: -55, versionTimestamp: "2025-08-09T11:00:00Z", changedLines: 12 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:00:00Z", version: -53, versionTimestamp: "2025-08-10T09:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:15:00Z", version: -52, versionTimestamp: "2025-08-10T09:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:30:00Z", version: -51, versionTimestamp: "2025-08-10T09:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:45:00Z", version: -50, versionTimestamp: "2025-08-10T09:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:00:00Z", version: -49, versionTimestamp: "2025-08-10T10:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:15:00Z", version: -48, versionTimestamp: "2025-08-10T10:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:30:00Z", version: -47, versionTimestamp: "2025-08-10T10:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:45:00Z", version: -46, versionTimestamp: "2025-08-10T10:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:00:00Z", version: -45, versionTimestamp: "2025-08-10T11:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:15:00Z", version: -44, versionTimestamp: "2025-08-10T11:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:30:00Z", version: -43, versionTimestamp: "2025-08-10T11:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:45:00Z", version: -42, versionTimestamp: "2025-08-10T11:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:00:00Z", version: -41, versionTimestamp: "2025-08-10T12:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:15:00Z", version: -40, versionTimestamp: "2025-08-10T12:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:30:00Z", version: -39, versionTimestamp: "2025-08-10T12:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:45:00Z", version: -38, versionTimestamp: "2025-08-10T12:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:00:00Z", version: -37, versionTimestamp: "2025-08-10T13:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:15:00Z", version: -36, versionTimestamp: "2025-08-10T13:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:30:00Z", version: -35, versionTimestamp: "2025-08-10T13:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:45:00Z", version: -34, versionTimestamp: "2025-08-10T13:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:00:00Z", version: -33, versionTimestamp: "2025-08-10T14:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:15:00Z", version: -32, versionTimestamp: "2025-08-10T14:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:30:00Z", version: -31, versionTimestamp: "2025-08-10T14:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:45:00Z", version: -30, versionTimestamp: "2025-08-10T14:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:00:00Z", version: -29, versionTimestamp: "2025-08-10T15:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:15:00Z", version: -28, versionTimestamp: "2025-08-10T15:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:30:00Z", version: -27, versionTimestamp: "2025-08-10T15:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:45:00Z", version: -26, versionTimestamp: "2025-08-10T15:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:00:00Z", version: -25, versionTimestamp: "2025-08-10T16:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:15:00Z", version: -24, versionTimestamp: "2025-08-10T16:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:30:00Z", version: -23, versionTimestamp: "2025-08-10T16:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:45:00Z", version: -22, versionTimestamp: "2025-08-10T16:45:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:00:00Z", version: -21, versionTimestamp: "2025-08-10T17:00:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:15:00Z", version: -20, versionTimestamp: "2025-08-10T17:15:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:30:00Z", version: -19, versionTimestamp: "2025-08-10T17:30:00Z", changedLines: 1 },
-  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:45:00Z", version: -18, versionTimestamp: "2025-08-10T17:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-07T09:00:00Z", version: -60, versionTimestamp: "2025-08-07T09:00:00Z", changedLines: 3 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-07T16:00:00Z", version: -59, versionTimestamp: "2025-08-07T16:00:00Z", changedLines: 15 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-08T14:00:00Z", version: -58, versionTimestamp: "2025-08-08T14:00:00Z", changedLines: 8 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-08T15:30:00Z", version: -57, versionTimestamp: "2025-08-08T15:30:00Z", changedLines: 20 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-09T10:00:00Z", version: -56, versionTimestamp: "2025-08-09T10:00:00Z", changedLines: 5 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-09T11:00:00Z", version: -55, versionTimestamp: "2025-08-09T11:00:00Z", changedLines: 12 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:00:00Z", version: -53, versionTimestamp: "2025-08-10T09:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:15:00Z", version: -52, versionTimestamp: "2025-08-10T09:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:30:00Z", version: -51, versionTimestamp: "2025-08-10T09:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T09:45:00Z", version: -50, versionTimestamp: "2025-08-10T09:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:00:00Z", version: -49, versionTimestamp: "2025-08-10T10:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:15:00Z", version: -48, versionTimestamp: "2025-08-10T10:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:30:00Z", version: -47, versionTimestamp: "2025-08-10T10:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T10:45:00Z", version: -46, versionTimestamp: "2025-08-10T10:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:00:00Z", version: -45, versionTimestamp: "2025-08-10T11:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:15:00Z", version: -44, versionTimestamp: "2025-08-10T11:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:30:00Z", version: -43, versionTimestamp: "2025-08-10T11:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T11:45:00Z", version: -42, versionTimestamp: "2025-08-10T11:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:00:00Z", version: -41, versionTimestamp: "2025-08-10T12:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:15:00Z", version: -40, versionTimestamp: "2025-08-10T12:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:30:00Z", version: -39, versionTimestamp: "2025-08-10T12:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T12:45:00Z", version: -38, versionTimestamp: "2025-08-10T12:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:00:00Z", version: -37, versionTimestamp: "2025-08-10T13:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:15:00Z", version: -36, versionTimestamp: "2025-08-10T13:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:30:00Z", version: -35, versionTimestamp: "2025-08-10T13:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T13:45:00Z", version: -34, versionTimestamp: "2025-08-10T13:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:00:00Z", version: -33, versionTimestamp: "2025-08-10T14:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:15:00Z", version: -32, versionTimestamp: "2025-08-10T14:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:30:00Z", version: -31, versionTimestamp: "2025-08-10T14:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T14:45:00Z", version: -30, versionTimestamp: "2025-08-10T14:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:00:00Z", version: -29, versionTimestamp: "2025-08-10T15:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:15:00Z", version: -28, versionTimestamp: "2025-08-10T15:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:30:00Z", version: -27, versionTimestamp: "2025-08-10T15:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T15:45:00Z", version: -26, versionTimestamp: "2025-08-10T15:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:00:00Z", version: -25, versionTimestamp: "2025-08-10T16:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:15:00Z", version: -24, versionTimestamp: "2025-08-10T16:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:30:00Z", version: -23, versionTimestamp: "2025-08-10T16:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T16:45:00Z", version: -22, versionTimestamp: "2025-08-10T16:45:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:00:00Z", version: -21, versionTimestamp: "2025-08-10T17:00:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:15:00Z", version: -20, versionTimestamp: "2025-08-10T17:15:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:30:00Z", version: -19, versionTimestamp: "2025-08-10T17:30:00Z", changedLines: 1 },
+  { prompt: "Ukážkový prompt pre históriu", summary: "Ukážkový prompt pre históriu", promptTimestamp: "2025-08-10T17:45:00Z", version: -18, versionTimestamp: "2025-08-10T17:45:00Z", changedLines: 1 },
   {
     prompt: `I see this error with the app, reported by NextJS, please fix it. Export AppleAuthProvider doesn't exist in target module.`,
+    summary: "Oprava chyby pri exporte AppleAuthProvider.",
     promptTimestamp: "2025-08-11T08:00:00Z",
     version: 1,
     versionTimestamp: "2025-08-11T08:00:15Z",
@@ -61,6 +63,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "pre Google registráciu doplň správnu ikonu, farebnú. Po kliknutí na Google registráciu dostanem stránku s textom \"The requested action is invalid.\"",
+    summary: "Pridanie farebnej Google ikony a riešenie problému s prihlásením.",
     promptTimestamp: "2025-08-11T08:05:00Z",
     version: 2,
     versionTimestamp: "2025-08-11T08:05:20Z",
@@ -68,6 +71,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "FirebaseError: Firebase: Error (auth/configuration-not-found).",
+    summary: "Riešenie chyby Firebase (auth/configuration-not-found).",
     promptTimestamp: "2025-08-11T08:10:00Z",
     version: 3,
     versionTimestamp: "2025-08-11T08:10:15Z",
@@ -75,6 +79,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "akú doménu mám do firebasse projektu pridať ak testujem zatiaľ iba z prostredia firebase studio?",
+    summary: "Otázka na autorizovanú doménu pre Firebase Studio.",
     promptTimestamp: "2025-08-11T08:12:00Z",
     version: 4,
     versionTimestamp: "2025-08-11T08:12:10Z",
@@ -82,6 +87,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "v uvedenom projekte nie je Authentication ani povolené/zapnuté",
+    summary: "Upozornenie na chýbajúce zapnutie Firebase Authentication.",
     promptTimestamp: "2025-08-11T08:15:00Z",
     version: 5,
     versionTimestamp: "2025-08-11T08:15:20Z",
@@ -89,6 +95,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "apple login daj zatiaľ preč. ostatné som nastavil.",
+    summary: "Odstránenie prihlasovania cez Apple.",
     promptTimestamp: "2025-08-11T08:20:00Z",
     version: 6,
     versionTimestamp: "2025-08-11T08:20:20Z",
@@ -96,6 +103,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "Po prihlásení chcem v hlavičke vidieť svoj profilový obrázok. Ak som prihlásený cez google nech sa zobrazí ten čo mám v google účte. Ak tam žiadny nemám nech sa zobrazí tá ikona čo tam je teraz. Tlačidlo 'Prihlásiť cze Google' nech na hover zelené. Rovnako tak položka menu 'Odhlásiť sa'.",
+    summary: "Zobrazenie profilového obrázku a úprava hover efektov.",
     promptTimestamp: "2025-08-11T08:25:00Z",
     version: 7,
     versionTimestamp: "2025-08-11T08:25:25Z",
@@ -103,6 +111,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "okolo profilového obrázka nech nie je čierny kruh a hover efekt nad profilovým obrázkom nech je tiež zelená kruh",
+    summary: "Vizuálne úpravy profilového obrázku v hlavičke.",
     promptTimestamp: "2025-08-11T08:30:00Z",
     version: 8,
     versionTimestamp: "2025-08-11T08:30:15Z",
@@ -110,6 +119,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `viem mi z histórie našej komunikácie povedať nasledovné čísla: 1. koľko hodín aktívneho vývoja sme spolu strávili? 2. koľko rôznoych promptov a slov som ti zadal? 3. Koľko rôznych verzií aplikácie si vygeneroval? 4. Koľko súborov a riadkov kódu si vygeneroval? 5. Koľko dní by trvalo jednému programátorovi kým by ten kód napísal bez tvojej asistencie? 6. Koľko by taká vývojárska práca stála?`,
+    summary: "Vytvorenie stránky 'Súhrn spolupráce' s metrikami.",
     promptTimestamp: "2025-08-11T08:40:00Z",
     version: 9,
     versionTimestamp: "2025-08-11T08:40:15Z",
@@ -117,6 +127,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `OK eviduj niekde permanentne (databáta alebo collections) každý jeden prompt ktorý zadám. Započítaj ho do počtu promptov aj počtu generovaných verzií. Eviduj dátum a čas promtu, verzie a tiež počet zmenených riadkov kódu. Na konci každého takéhoto promtu aktualizuj celkový počet súborov a riadkov kódu. Odhadni aj trvanie nášho spoločného vývoja. Počítaj to jednoducho tak, že zarátaj každých 15 minút dňa kedy zadám aspoň jeden prompt. AK v tých 15 minútách napr od 5:30 do 5:45 zadám viac promtov tak prompty zarátaj ako je uvedené vyššie ale 15 minútovku iba raz.`,
+    summary: "Zavedenie permanentného logovania promptov a metrík.",
     promptTimestamp: "2025-08-11T08:42:00Z",
     version: 10,
     versionTimestamp: "2025-08-11T08:42:20Z",
@@ -124,6 +135,7 @@ export const collaborationLog: LogEntry[] = [
   },
     {
     prompt: `alo do súhrnu spolupráce nezapočítavaš prompty čo som dnes zadal ani čas`,
+    summary: "Oprava nezapočítaných promptov a času v súhrne.",
     promptTimestamp: "2025-08-11T08:45:00Z",
     version: 11,
     versionTimestamp: "2025-08-11T08:45:15Z",
@@ -131,6 +143,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `po kliknutí na dlaždicu "Vaše prompty" chcem vidieť okno kde je história promptov od najnovších po najstaršie s možnosťou scrolovať v nich. Sú graficky oddelenné jednotlivé dni a dáta sa loadujú postupne ako skrolujem.`,
+    summary: "Implementácia modálneho okna s históriou promptov.",
     promptTimestamp: "2025-08-11T08:50:00Z",
     version: 12,
     versionTimestamp: "2025-08-11T08:50:25Z",
@@ -138,6 +151,7 @@ export const collaborationLog: LogEntry[] = [
   },
    {
     prompt: `náš posledný promt si tam nezahrnul. navyše sú tam nesprávne dátumy.`,
+    summary: "Oprava chýbajúceho promptu a nesprávnych dátumov v histórii.",
     promptTimestamp: "2025-08-11T08:55:00Z",
     version: 13,
     versionTimestamp: "2025-08-11T08:55:10Z",
@@ -145,6 +159,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `dnes je ale 11. augusta a všetky prompty sú dnešné`,
+    summary: "Korekcia dátumov v logu na aktuálny deň.",
     promptTimestamp: "2025-08-11T09:00:00Z",
     version: 14,
     versionTimestamp: "2025-08-11T09:00:10Z",
@@ -152,6 +167,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "chcem aby v histórii promptov hore bol graf. základné zobrazenie bude dni. na osi X bude dátum a hodnota grafu bude počet promptov v danom dni",
+    summary: "Pridanie stĺpcového grafu do histórie promptov.",
     promptTimestamp: "2025-08-11T09:05:00Z",
     version: 15,
     versionTimestamp: "2025-08-11T09:05:20Z",
@@ -159,6 +175,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "prečo si zase nezarátal predošlý prompt? prosím ulož si do pamäte že každý prompt čo sem píšem, aj tent treba započítať",
+    summary: "Oprava chýbajúceho promptu v logu.",
     promptTimestamp: "2025-08-11T09:10:00Z",
     version: 16,
     versionTimestamp: "2025-08-11T09:10:15Z",
@@ -166,6 +183,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "graf ale bude čiarový. bude ukazovať guličkov hodnotu aktuálneho dňa. pre účely historíe zaeviduje na dátum 10.8 hodnotu 53 promptov. nezabudni dne zaevidovať aj tento prompt",
+    summary: "Zmena grafu na čiarový a pridanie historických dát.",
     promptTimestamp: "2025-08-11T09:15:00Z",
     version: 17,
     versionTimestamp: "2025-08-11T09:15:20Z",
@@ -173,6 +191,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "v histórii promptov má byť dátum diež skrolovateľný spolu s obsahom komunikácie. zmeň tiež v slovenskej verzii texts \"prompts\" na \"Počer promptov\" a dátum uvádzaj vo formáte DD.MM.RRRR",
+    summary: "Úprava scrollu, formátu dátumu a prekladov v histórii.",
     promptTimestamp: "2025-08-11T09:20:00Z",
     version: 18,
     versionTimestamp: "2025-08-11T09:20:15Z",
@@ -180,6 +199,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "pre slovenskú verziu premenuj text \"Dummy prompt for history\"",
+    summary: "Preklad textu 'Dummy prompt for history' do slovenčiny.",
     promptTimestamp: "2025-08-11T09:25:00Z",
     version: 19,
     versionTimestamp: "2025-08-11T09:25:10Z",
@@ -187,6 +207,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: "nech je grah \"draggable\". teda môžem ťahať guličku z jedného dňa na druhý a ako to robím scroluje sa mi aj text s promptami na začiatok daného dňa.",
+    summary: "Implementácia prepojenia grafu so scrollom v zozname promptov.",
     promptTimestamp: "2025-08-11T09:30:00Z",
     version: 20,
     versionTimestamp: "2025-08-11T09:30:20Z",
@@ -194,6 +215,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `aby som to mohol testovať pridaj "dummy" prompty aj pre di 9.8, 8.8 a 7.8. Keď robím drag v grafe chcem vidieť čiarkovanú vertikálnu čiaru k osi X aby som videl na ktorom som dni`,
+    summary: "Pridanie testovacích dát a vizuálne vylepšenie grafu.",
     promptTimestamp: "2025-08-11T09:35:00Z",
     version: 21,
     versionTimestamp: "2025-08-11T09:35:15Z",
@@ -201,6 +223,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `na stránke "Súhrn spolupráce" v časti "Čas vývoja" zobrazuje iba celkový čas, nie aj násobky 15 minút. Pre účely histórie zarátaj za deň 10.8.2025 9 hodín vývoja. K položke "Odhadovaný čas vývoja" daj mernú jednotku "dni". Pre odhadovanú cenu uveď do textu aj spôsob ako si sumu vypočítal. či z počtu dní a hodinovej sadzby alebo počtu riadkov kódu`,
+    summary: "Spresnenie metrík a popisov na stránke súhrnu spolupráce.",
     promptTimestamp: "2025-08-11T09:40:00Z",
     version: 22,
     versionTimestamp: "2025-08-11T09:40:15Z",
@@ -208,6 +231,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `uveď prosím aj akú priemernú hodinovú sadzbu počítaš. Rob po každom prompte aj aktualizáciu riadkov kódu, počtu súborov, odhadovaného času vývoja aj odhadovanej ceny`,
+    summary: "Doplnenie informácie o priemernej hodinovej sadzbe.",
     promptTimestamp: "2025-08-11T09:45:00Z",
     version: 23,
     versionTimestamp: "2025-08-11T09:45:15Z",
@@ -215,6 +239,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `dátumy na grafe usporiadaj chronologicky zľava doprava. odhadovanú priemernú sadzbu zmeň na dennú priemernú sadzbu a oprav vývočet.. Uvádzaš 10-15 dní ale odgadovaná cena je medzi 3500-7500 čo matematicky nesedí. z dátumu 11.8.2025 vyhoď všetky dummy propmty, tie sa používajú iba pre dni 10.8.2025 prípadne skôr`,
+    summary: "Oprava zoradenia grafu, výpočtu ceny a vyčistenie dát.",
     promptTimestamp: "2025-08-11T09:50:00Z",
     version: 24,
     versionTimestamp: "2025-08-11T09:50:15Z",
@@ -222,6 +247,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `na grafe stále vidím zle zoradené dátumy. sú v poradí 9.8.2025, 11.8.2025 10.8.2025. Zoraď ich prosím logicky v čase za sebou`,
+    summary: "Oprava chronologického zoradenia dátumov v grafe.",
     promptTimestamp: "2025-08-11T09:55:00Z",
     version: 25,
     versionTimestamp: "2025-08-11T09:55:15Z",
@@ -229,6 +255,7 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: `aha už viem kde je chyba. v dátumoch nesedí rok. všetky dáta majú byť z roku 2025. dnešné sú 11.08.2025, včerajšie 10.08.2025 a aj predošlé dni majú byť z roku 2025`,
+    summary: "Korekcia roku v dátumoch v celom logu.",
     promptTimestamp: "2025-08-11T10:00:00Z",
     version: 26,
     versionTimestamp: "2025-08-11T10:00:15Z",
@@ -236,13 +263,24 @@ export const collaborationLog: LogEntry[] = [
   },
   {
     prompt: 'na stránke "Súhrn spolupráce" nech má dlaždica "Vaše prompty" zelený rámik na mouse hover aby bolo jasné, že je klikateľná. Podobne aj dlaždica "Čas vývoja". Po kliknutí na dlaždicu "Čas vývoja" zobraz podobné okno s grafom ako je pre "Vaše prompty". V danom okne má byť v detaile vidieť, koľko hodín vývoja (po 15 min odstupňovaní) bolo v danom dni.',
+    summary: "Pridanie modálneho okna pre detailný čas vývoja.",
     promptTimestamp: "2025-08-11T10:05:00Z",
     version: 27,
     versionTimestamp: "2025-08-11T10:05:15Z",
     changedLines: 150,
+  },
+  {
+    prompt: `do detailných dát pre "Čas vývoja" zappisuj tebou generovaný súmár z promptu v danom čase. Jedoducho zober prompt, ktorý som ti zadal a sprav z neho nejaký slovný sumár, napríklad "Zmena vizuálu grafu v prehľade promptov." a doplň k tomu ikonu pre l"Detaily promptu". Keď na ňu používateľ klinke zobrazí sa mu v zelenej bubline konkrétny prompt, ktorý som vtedy zadal.`,
+    summary: "Zobrazenie sumáru a detailu promptu v časovom prehľade.",
+    promptTimestamp: "2025-08-11T10:10:00Z",
+    version: 28,
+    versionTimestamp: "2025-08-11T10:10:15Z",
+    changedLines: 160,
   }
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
 export const totalFiles = 80;
 export const totalLinesOfCode = 10250;
+
+    

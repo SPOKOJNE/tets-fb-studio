@@ -5,13 +5,14 @@ import { useRef, useMemo } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
+import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText } from "lucide-react";
 import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import type { Viewport } from "@/components/ui/scroll-area";
 
 
@@ -19,8 +20,14 @@ type GroupedLog = {
   [date: string]: LogEntry[];
 };
 
-type GroupedTime = {
-    [date: string]: string[];
+type GroupedTimeEntry = {
+  time: string;
+  summary: string;
+  prompt: string;
+}
+
+type GroupedTimeCollection = {
+    [date: string]: GroupedTimeEntry[];
 }
 
 function CollaborationSummaryPage() {
@@ -105,6 +112,7 @@ function CollaborationSummaryPage() {
     .sort((a, b) => {
         const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
         const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+        if (isNaN(dayA) || isNaN(dayB)) return 0;
         const dateA = new Date(yearA, monthA - 1, dayA);
         const dateB = new Date(yearB, monthB - 1, dayB);
         return dateA.getTime() - dateB.getTime();
@@ -112,6 +120,23 @@ function CollaborationSummaryPage() {
 
 
   const { groupedHours, hoursChartData } = useMemo(() => {
+    const grouped: GroupedTimeCollection = {};
+
+    collaborationLog.forEach(entry => {
+        const dateObj = new Date(entry.promptTimestamp);
+        const date = getLocaleDateString(dateObj);
+        if (!grouped[date]) {
+            grouped[date] = [];
+        }
+        grouped[date].push({
+            time: dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}),
+            summary: entry.summary,
+            prompt: entry.prompt,
+        });
+    });
+
+    Object.values(grouped).forEach(entries => entries.sort((a,b) => a.time.localeCompare(b.time)));
+
     const intervals = new Set<string>();
     collaborationLog.forEach(entry => {
         const d = new Date(entry.promptTimestamp);
@@ -124,27 +149,26 @@ function CollaborationSummaryPage() {
         intervals.add(intervalKey);
     });
 
-    const grouped = Array.from(intervals).reduce((acc: GroupedTime, key) => {
-        const [year, month, day, hour, quarter] = key.split('-').map(Number);
-        const dateObj = new Date(year, month, day, hour, quarter * 15);
-        const date = getLocaleDateString(dateObj);
+    const totalHoursPerDay = Array.from(intervals).reduce((acc: {[key: string]: number}, key) => {
+        const [year, month, day] = key.split('-').map(Number);
+        const date = getLocaleDateString(new Date(year, month, day));
         if (!acc[date]) {
-            acc[date] = [];
+            acc[date] = 0;
         }
-        acc[date].push(dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}));
+        acc[date] += 0.25;
         return acc;
     }, {});
-    
-    Object.values(grouped).forEach(times => times.sort());
 
-    const chartData = Object.entries(grouped)
-        .map(([date, entries]) => ({
+
+    const chartData = Object.entries(totalHoursPerDay)
+        .map(([date, hours]) => ({
             date: date,
-            [t('collaboration_summary.stats.hours.title')]: entries.length * 0.25,
+            [t('collaboration_summary.stats.hours.title')]: hours,
         }))
         .sort((a, b) => {
             const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
             const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+            if (isNaN(dayA) || isNaN(dayB)) return 0;
             const dateA = new Date(yearA, monthA - 1, dayA);
             const dateB = new Date(yearB, monthB - 1, dayB);
             return dateA.getTime() - dateB.getTime();
@@ -201,7 +225,7 @@ function CollaborationSummaryPage() {
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                           <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                           <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                          <Tooltip
+                          <RechartsTooltip
                               cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
                               contentStyle={{
                                   backgroundColor: 'hsl(var(--background))',
@@ -215,14 +239,30 @@ function CollaborationSummaryPage() {
               </div>
               <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={hoursScrollViewportRef}>
                   <div className="space-y-6">
-                      {Object.entries(groupedHours).map(([date, times]) => (
+                      {Object.entries(groupedHours).map(([date, entries]) => (
                           <div key={date} ref={(el) => (hoursDateRefs.current[date] = el)}>
                               <h3 className="text-lg font-semibold mb-3">{date}</h3>
                               <div className="space-y-4 ml-2 border-l pl-6">
-                                  {times.map(time => (
-                                      <div key={time} className="relative">
-                                          <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
-                                          <p className="text-sm text-muted-foreground leading-relaxed">{t('collaboration_summary.stats.hours.interval_log', { time })}</p>
+                                  {entries.map((entry, index) => (
+                                      <div key={`${entry.time}-${index}`} className="relative">
+                                          <div className="absolute -left-[27px] top-1.5 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
+                                          <div className="flex items-start gap-3">
+                                              <div className="flex-1">
+                                                <p className="text-sm text-muted-foreground leading-relaxed">
+                                                    <span className="font-semibold text-foreground">{entry.time}:</span> {entry.summary}
+                                                </p>
+                                              </div>
+                                              <TooltipProvider>
+                                                <Tooltip>
+                                                    <TooltipTrigger asChild>
+                                                        <MessageSquareText className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer mt-1" />
+                                                    </TooltipTrigger>
+                                                    <TooltipContent className="max-w-md bg-primary/20 border-primary/50 text-foreground">
+                                                        <p className="text-xs">{entry.prompt}</p>
+                                                    </TooltipContent>
+                                                </Tooltip>
+                                              </TooltipProvider>
+                                          </div>
                                       </div>
                                   ))}
                               </div>
@@ -253,7 +293,7 @@ function CollaborationSummaryPage() {
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                         <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                         <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                        <Tooltip
+                        <RechartsTooltip
                             cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
                             contentStyle={{
                                 backgroundColor: 'hsl(var(--background))',
@@ -329,3 +369,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
