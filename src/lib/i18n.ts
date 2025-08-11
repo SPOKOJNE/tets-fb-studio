@@ -240,8 +240,8 @@ const en = {
   // Collaboration Summary
   "collaboration_summary.title": "Collaboration Summary",
   "collaboration_summary.subtitle": "Metrics and estimates from our joint development.",
-  "collaboration_summary.stats.hours.title": "Development Interactions",
-  "collaboration_summary.stats.hours.description": "Number of main development interactions.",
+  "collaboration_summary.stats.hours.title": "Development Time",
+  "collaboration_summary.stats.hours.description": "Total active development time.",
   "collaboration_summary.stats.prompts.title": "Your Prompts",
   "collaboration_summary.stats.prompts.description": "Number of key prompts defining functionality.",
   "collaboration_summary.stats.versions.title": "Generated Versions",
@@ -500,8 +500,8 @@ const sk: typeof en = {
   // Collaboration Summary
   "collaboration_summary.title": "Súhrn spolupráce",
   "collaboration_summary.subtitle": "Metriky a odhady z nášho spoločného vývoja.",
-  "collaboration_summary.stats.hours.title": "Vývojové interakcie",
-  "collaboration_summary.stats.hours.description": "Počet hlavných vývojových interakcií.",
+  "collaboration_summary.stats.hours.title": "Čas vývoja",
+  "collaboration_summary.stats.hours.description": "Celkový aktívny čas vývoja.",
   "collaboration_summary.stats.prompts.title": "Vaše prompty",
   "collaboration_summary.stats.prompts.description": "Počet kľúčových promptov definujúcich funkčnosť.",
   "collaboration_summary.stats.versions.title": "Vygenerované verzie",

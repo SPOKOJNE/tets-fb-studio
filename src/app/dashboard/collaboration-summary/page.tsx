@@ -3,39 +3,42 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart, Clock, Code, FileText, Bot, File, DollarSign, User } from "lucide-react";
+import { BarChart, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
+import { collaborationLog, totalFiles, totalLinesOfCode } from "@/data/collaboration-log";
+import { calculateCollaborationMetrics } from "@/lib/utils";
 
 export default function CollaborationSummaryPage() {
   const { t } = useLanguage();
+  const metrics = calculateCollaborationMetrics(collaborationLog);
 
   const stats = [
     {
       title: t("collaboration_summary.stats.hours.title"),
-      value: "11",
+      value: `${metrics.totalHours.toFixed(2)}h (${metrics.totalIntervals} x 15min)`,
       description: t("collaboration_summary.stats.hours.description"),
-      icon: Clock,
+      icon: CalendarClock,
     },
     {
       title: t("collaboration_summary.stats.prompts.title"),
-      value: "11",
+      value: metrics.totalPrompts.toString(),
       description: t("collaboration_summary.stats.prompts.description"),
       icon: FileText,
     },
     {
       title: t("collaboration_summary.stats.versions.title"),
-      value: "9",
+      value: metrics.totalVersions.toString(),
       description: t("collaboration_summary.stats.versions.description"),
       icon: Bot,
     },
     {
       title: t("collaboration_summary.stats.files.title"),
-      value: "80",
+      value: totalFiles.toString(),
       description: t("collaboration_summary.stats.files.description"),
       icon: File,
     },
      {
       title: t("collaboration_summary.stats.lines.title"),
-      value: "10 000+",
+      value: totalLinesOfCode.toLocaleString('sk-SK'),
       description: t("collaboration_summary.stats.lines.description"),
       icon: Code,
     },
