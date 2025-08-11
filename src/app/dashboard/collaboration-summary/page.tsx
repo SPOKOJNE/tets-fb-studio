@@ -236,7 +236,7 @@ function CollaborationSummaryPage() {
               <DialogHeader>
                   <DialogTitle>{t("collaboration_summary.stats.hours.title")}</DialogTitle>
               </DialogHeader>
-              <div className="h-32 mt-4 cursor-pointer">
+              <div className="h-16 mt-4 cursor-pointer">
                   <ResponsiveContainer width="100%" height="100%">
                       <LineChart
                           data={hoursChartData}
@@ -275,11 +275,11 @@ function CollaborationSummaryPage() {
                                     </TableHeader>
                                     <TableBody>
                                         {entries.map((entry, index) => (
-                                          <TableRow key={`${entry.time}-${index}`} className="relative h-10">
-                                              <TableCell className="font-medium py-2">{entry.time}</TableCell>
-                                              <TableCell className="py-2">{entry.summary}</TableCell>
-                                              <TableCell className="text-right py-2">{entry.changedLines}</TableCell>
-                                              <TableCell className="text-center py-2">
+                                          <TableRow key={`${entry.time}-${index}`} className="relative h-auto">
+                                              <TableCell className="font-medium py-1 text-xs">{entry.time}</TableCell>
+                                              <TableCell className="py-1 text-xs">{entry.summary}</TableCell>
+                                              <TableCell className="text-right py-1 text-xs">{entry.changedLines}</TableCell>
+                                              <TableCell className="text-center py-1 text-xs">
                                                 <TooltipProvider>
                                                     <Tooltip>
                                                         <TooltipTrigger asChild>
@@ -424,4 +424,5 @@ function CollaborationSummaryPage() {
 
 export default withAuth(CollaborationSummaryPage);
 
+    
     

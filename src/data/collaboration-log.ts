@@ -316,6 +316,27 @@ export const collaborationLog: LogEntry[] = [
     promptTimestamp: "2025-08-11T09:56:00Z",
     version: 34,
     versionTimestamp: "2025-08-11T09:56:15Z",
+  },
+  {
+    prompt: 'na stránke "Čas vývoja urob tieto zmeny: 1. Graf vertikálne o polovicu menší. 2. Tabuľka s aktivitami nech ide časovo od najnovších k najstarším teda novši dátumy vyššie a novšie časy vyššie. 3. riadkovanie tabuľky menžie na výšku.',
+    activities: [
+      { summary: "Zmenšenie výšky grafu v detaile času vývoja.", changedLines: 5 },
+      { summary: "Zoradenie tabuľky aktivít od najnovších po najstaršie.", changedLines: 10 },
+      { summary: "Zmenšenie výšky riadkov v tabuľke aktivít.", changedLines: 5 },
+    ],
+    promptTimestamp: "2025-08-11T10:01:00Z",
+    version: 35,
+    versionTimestamp: "2025-08-11T10:01:15Z",
+  },
+  {
+    prompt: "ok riadkovanie môže byť ešte o polovicu menšie a prípadne aj trochu menší font. predošlý promt si nepridal do histórie. pridaj ho a pridaj aj tento.",
+    activities: [
+      { summary: "Zmenšenie riadkovania a fontu v tabuľke aktivít.", changedLines: 10 },
+      { summary: "Pridanie posledných dvoch promptov do histórie.", changedLines: 25 },
+    ],
+    promptTimestamp: "2025-08-11T10:06:00Z",
+    version: 36,
+    versionTimestamp: "2025-08-11T10:06:15Z",
   }
 ];
 
@@ -323,4 +344,5 @@ export const collaborationLog: LogEntry[] = [
 export const totalFiles = 80;
 export const totalLinesOfCode = 10459;
 
+    
     
