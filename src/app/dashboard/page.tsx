@@ -28,7 +28,7 @@ function DashboardPage() {
     try {
       await initializeAdminUser(user);
       toast({
-        title: "Úspech",
+        title: t("success"),
         description: "Administrátorská rola bola úspešne inicializovaná. Obnovte stránku pre zobrazenie zmien.",
       });
       // Optional: force a reload to reflect permission changes immediately
@@ -37,8 +37,8 @@ function DashboardPage() {
       console.error("Admin initialization failed", error);
       toast({
         variant: "destructive",
-        title: "Chyba",
-        description: "Inicializácia zlyhala. Skontrolujte konzolu pre viac detailov.",
+        title: t("error"),
+        description: "Inicializácia zlyhala. Skontrolujte oprávnenia vo Firestore a skúste to znova.",
       });
     } finally {
       setIsInitializing(false);
