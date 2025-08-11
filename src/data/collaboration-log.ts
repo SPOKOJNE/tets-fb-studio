@@ -60,14 +60,14 @@ export const collaborationLog: LogEntry[] = [
   { prompt: "Ukážkový prompt pre históriu", activities: [{ summary: "Ukážkový prompt pre históriu", changedLines: 1, estimatedTimeMinutes: 2 }], promptTimestamp: "2025-08-10T17:45:00Z", version: -18, versionTimestamp: "2025-08-10T17:45:00Z" },
   {
     prompt: `I see this error with the app, reported by NextJS, please fix it. Export AppleAuthProvider doesn't exist in target module.`,
-    activities: [{ summary: "Oprava chyby pri exporte AppleAuthProvider.", changedLines: 10, estimatedTimeMinutes: 10 }],
+    activities: [{ summary: "Oprava chyby pri exporte AppleAuthProvider.", changedLines: 10, estimatedTimeMinutes: 30 }],
     promptTimestamp: "2025-08-11T06:00:00Z",
     version: 1,
     versionTimestamp: "2025-08-11T06:00:15Z",
   },
   {
     prompt: "pre Google registráciu doplň správnu ikonu, farebnú. Po kliknutí na Google registráciu dostanem stránku s textom \"The requested action is invalid.\"",
-    activities: [{ summary: "Pridanie farebnej Google ikony a riešenie problému s prihlásením.", changedLines: 40, estimatedTimeMinutes: 45 }],
+    activities: [{ summary: "Pridanie farebnej Google ikony a riešenie problému s prihlásením.", changedLines: 40, estimatedTimeMinutes: 60 }],
     promptTimestamp: "2025-08-11T06:05:00Z",
     version: 2,
     versionTimestamp: "2025-08-11T06:05:20Z",
@@ -379,8 +379,21 @@ export const collaborationLog: LogEntry[] = [
     promptTimestamp: "2025-08-11T10:30:00Z",
     version: 40,
     versionTimestamp: "2025-08-11T10:30:15Z",
+  },
+  {
+    prompt: 'v grafe pre čas vývoja sa pre keždý deň zobrazuje bublina (keď potiahnem kurzor na daný deň). chcem tú bublinu upraviť nasledovne: 1. Menší font. 2 "Čas vývoja" zmeň na "Čas AI vývoja" a okrem hodnoty uveď aj mernú jednotku "h" ako hodina. 3. do bubliny pridaj "Odhadovaný čas" a daj tam sumárnu hodnotu odhadovaných časov za deň. 4. Pridaj "Úspora" a vypočítaj predpokladanú úsporu času v % za daný deň. teda ak je suma odahovaných časov za deň 10 hod a AI vývoj je 1 hod potom je úspora 90%. Tieto hodnoty pridaj ako sumáre aj k riadkom jednotlivých dní pod grafom.',
+    activities: [
+        { summary: "Aktualizácia výpočtov pre denné súhrny.", changedLines: 20, estimatedTimeMinutes: 20 },
+        { summary: "Vytvorenie vlastného tooltipu pre graf.", changedLines: 40, estimatedTimeMinutes: 30 },
+        { summary: "Zobrazenie denných súhrnov pod grafom.", changedLines: 15, estimatedTimeMinutes: 15 },
+    ],
+    promptTimestamp: "2025-08-11T10:35:00Z",
+    version: 41,
+    versionTimestamp: "2025-08-11T10:35:15Z",
   }
 ];
 
+
+    
 
     

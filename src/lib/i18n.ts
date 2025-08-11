@@ -251,7 +251,11 @@ const en = {
   "collaboration_summary.stats.hours.table.time": "Time",
   "collaboration_summary.stats.hours.table.activity": "Activity",
   "collaboration_summary.stats.hours.table.changed_lines": "Changed Lines",
+  "collaboration_summary.stats.hours.table.estimated_time": "Est. Time",
   "collaboration_summary.stats.hours.table.prompt": "Prompt",
+  "collaboration_summary.stats.hours.chart_tooltip.ai_time": "AI Dev Time",
+  "collaboration_summary.stats.hours.chart_tooltip.estimated_time": "Estimated Time",
+  "collaboration_summary.stats.hours.chart_tooltip.savings": "Savings",
   "collaboration_summary.stats.prompts.title": "Your Prompts",
   "collaboration_summary.stats.prompts.description": "Number of key prompts defining functionality.",
   "collaboration_summary.stats.versions.title": "Generated Versions",
@@ -489,7 +493,7 @@ const sk: typeof en = {
   "pricing.tooltips.knowledge_base_anonymization": "Automatická detekcia a odstránenie citlivých osobných údajov (ako mená, e-maily) z vašich znalostných zdrojov. POZOR: Niektoré zdroje znalostí, ako napríklad emailové komunikácie, môžu obsahovať osobné údaje, ktoré sú chránené legislatívou a za ochranu ktorých zodpovedáte.",
   "pricing.tooltips.knowledge_base_formulation_correction": "AI opraví a vylepší formulácie vašich textov pre lepšiu zrozumiteľnosť a profesionalitu.",
   "pricing.tooltips.knowledge_base_block_optimization": "AI analyzuje vašu znalostnú bázu a navrhne ako ju štrukturovať do textových blokov pre efektívnejšie odpovede. Bloky sú kusy textu, zvyčajne 300 až 500 znakov, ktoré AI používa ako zdroje znalostí. Táto funkcionalita umožní, že texty nebudú na bloky delené iba podľa počtu znakov ale aj podľa logických súvislostí.",
-  "pricing.tooltips.knowledge_base_block_updates": "Maximálny počet blokov, ktoré môžete v znalostnej báze svojho AI Chatbota mesačne aktualizovať. Jeden blok je približne 300 slov. Pozri tiež Optimalizácia blokov.",
+  "pricing.tooltips.knowledge_base_block_updates": "Maximálny počet blokov, ktoré môžete v znalostnej báze svojho AI ChatBota mesačne aktualizovať. Jeden blok je približne 300 slov. Pozri tiež Optimalizácia blokov.",
 
   "pricing.tooltips.chatbot_communication": "Funkcionality týkajúce sa komunikácie chatbota.",
   "pricing.tooltips.chatbot_communication_conversations": "Maximálny počet konverzácií, ktoré môže váš chatbot viesť s používateľmi za mesiac.",
@@ -552,7 +556,11 @@ const sk: typeof en = {
   "collaboration_summary.stats.hours.table.time": "Čas",
   "collaboration_summary.stats.hours.table.activity": "Aktivita",
   "collaboration_summary.stats.hours.table.changed_lines": "Zmenené riadky",
+  "collaboration_summary.stats.hours.table.estimated_time": "Odhad. čas",
   "collaboration_summary.stats.hours.table.prompt": "Prompt",
+  "collaboration_summary.stats.hours.chart_tooltip.ai_time": "Čas AI vývoja",
+  "collaboration_summary.stats.hours.chart_tooltip.estimated_time": "Odhadovaný čas",
+  "collaboration_summary.stats.hours.chart_tooltip.savings": "Úspora",
   "collaboration_summary.stats.prompts.title": "Vaše prompty",
   "collaboration_summary.stats.prompts.description": "Počet kľúčových promptov definujúcich funkčnosť.",
   "collaboration_summary.stats.versions.title": "Vygenerované verzie",
@@ -602,3 +610,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    

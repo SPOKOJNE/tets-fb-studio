@@ -16,6 +16,8 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow 
 import type { Viewport } from "@/components/ui/scroll-area";
 import { TranslationKey } from "@/lib/i18n";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { TooltipProps } from 'recharts';
+import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
 
 
 type GroupedLog = {
@@ -30,6 +32,34 @@ type GroupedTimeEntry = Activity & {
 type GroupedTimeCollection = {
     [date: string]: GroupedTimeEntry[];
 }
+
+const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+  const { t } = useLanguage();
+  if (active && payload && payload.length) {
+    const data = payload[0].payload;
+    return (
+      <div className="rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl">
+        <p className="font-bold text-muted-foreground mb-2">{label}</p>
+        <div className="space-y-1">
+            <div className="flex justify-between gap-4">
+                <span className="text-muted-foreground">{t('collaboration_summary.stats.hours.chart_tooltip.ai_time')}</span>
+                <span className="font-bold">{data.ai_hours.toFixed(2)} h</span>
+            </div>
+            <div className="flex justify-between gap-4">
+                 <span className="text-muted-foreground">{t('collaboration_summary.stats.hours.chart_tooltip.estimated_time')}</span>
+                <span className="font-bold">{data.estimated_hours.toFixed(2)} h</span>
+            </div>
+            <div className="flex justify-between gap-4">
+                <span className="text-muted-foreground">{t('collaboration_summary.stats.hours.chart_tooltip.savings')}</span>
+                <span className="font-bold text-primary">{data.savings.toFixed(0)}%</span>
+            </div>
+        </div>
+      </div>
+    );
+  }
+  return null;
+};
+
 
 function CollaborationSummaryPage() {
   const { t, language } = useLanguage();
@@ -134,8 +164,9 @@ function CollaborationSummaryPage() {
     }), [groupedPrompts, t]);
 
 
-  const { groupedHours, hoursChartData } = useMemo(() => {
+  const { groupedHours, hoursChartData, dailySummaries } = useMemo(() => {
     const grouped: GroupedTimeCollection = {};
+    const summaries: {[key: string]: { ai_hours: number, estimated_hours: number, savings: number }} = {};
 
     collaborationLog.forEach(entry => {
         const dateObj = new Date(entry.promptTimestamp);
@@ -175,13 +206,37 @@ function CollaborationSummaryPage() {
         acc[date] += 0.25;
         return acc;
     }, {});
+    
+    const totalEstimatedMinutesPerDay = collaborationLog.reduce((acc: {[key: string]: number}, entry) => {
+        const date = getLocaleDateString(new Date(entry.promptTimestamp));
+        if (!acc[date]) {
+            acc[date] = 0;
+        }
+        acc[date] += entry.activities.reduce((sum, act) => sum + act.estimatedTimeMinutes, 0);
+        return acc;
+    }, {});
 
 
     const chartData = Object.entries(totalHoursPerDay)
-        .map(([date, hours]) => ({
-            date: date,
-            [t('collaboration_summary.stats.hours.title')]: hours,
-        }))
+        .map(([date, hours]) => {
+            const estimatedMinutes = totalEstimatedMinutesPerDay[date] || 0;
+            const estimatedHours = estimatedMinutes / 60;
+            const savings = estimatedHours > 0 ? (1 - (hours / estimatedHours)) * 100 : 0;
+            
+            summaries[date] = {
+                ai_hours: hours,
+                estimated_hours: estimatedHours,
+                savings: savings,
+            };
+
+            return {
+                date: date,
+                [t('collaboration_summary.stats.hours.title')]: hours,
+                ai_hours: hours,
+                estimated_hours: estimatedHours,
+                savings: savings,
+            }
+        })
         .sort((a, b) => {
             const [dayA, monthA, yearA] = a.date.split('.').map(s => s.trim()).map(Number);
             const [dayB, monthB, yearB] = b.date.split('.').map(s => s.trim()).map(Number);
@@ -191,7 +246,7 @@ function CollaborationSummaryPage() {
             return dateA.getTime() - dateB.getTime();
         });
 
-    return { groupedHours: grouped, hoursChartData: chartData };
+    return { groupedHours: grouped, hoursChartData: chartData, dailySummaries: summaries };
   }, [collaborationLog, language, t]);
 
    const sortedGroupedHours = useMemo(() => {
@@ -255,13 +310,9 @@ function CollaborationSummaryPage() {
                           <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                           <RechartsTooltip
                               cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
-                              contentStyle={{
-                                  backgroundColor: 'hsl(var(--background))',
-                                  borderColor: 'hsl(var(--border))',
-                                  borderRadius: 'var(--radius)',
-                              }}
+                              content={<CustomTooltip />}
                           />
-                          <Line type="monotone" dataKey={t('collaboration_summary.stats.hours.title')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
+                          <Line type="monotone" dataKey="ai_hours" name={t('collaboration_summary.stats.hours.chart_tooltip.ai_time')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
                       </LineChart>
                   </ResponsiveContainer>
               </div>
@@ -269,7 +320,16 @@ function CollaborationSummaryPage() {
                   <div className="space-y-6">
                       {sortedGroupedHours.map(([date, entries]) => (
                           <div key={date} ref={(el) => (hoursDateRefs.current[date] = el)}>
-                              <h3 className="text-lg font-semibold mb-3">{date}</h3>
+                              <div className="flex justify-between items-baseline mb-3">
+                                <h3 className="text-lg font-semibold">{date}</h3>
+                                {dailySummaries[date] && (
+                                    <div className="text-xs text-muted-foreground space-x-4">
+                                        <span>{t('collaboration_summary.stats.hours.chart_tooltip.ai_time')}: <span className="font-bold text-foreground">{dailySummaries[date].ai_hours.toFixed(2)}h</span></span>
+                                        <span>{t('collaboration_summary.stats.hours.chart_tooltip.estimated_time')}: <span className="font-bold text-foreground">{dailySummaries[date].estimated_hours.toFixed(2)}h</span></span>
+                                        <span>{t('collaboration_summary.stats.hours.chart_tooltip.savings')}: <span className="font-bold text-primary">{dailySummaries[date].savings.toFixed(0)}%</span></span>
+                                    </div>
+                                )}
+                              </div>
                               <Card>
                                  <Table>
                                     <TableHeader>
@@ -277,7 +337,7 @@ function CollaborationSummaryPage() {
                                             <TableHead className="w-[100px] h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.time')}</TableHead>
                                             <TableHead className="h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.activity')}</TableHead>
                                             <TableHead className="w-[150px] text-right h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.changed_lines')}</TableHead>
-                                            <TableHead className="w-[150px] text-right h-6 py-1 text-xs">Odhad. čas</TableHead>
+                                            <TableHead className="w-[150px] text-right h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.estimated_time')}</TableHead>
                                             <TableHead className="w-[100px] text-center h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.prompt')}</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -432,3 +492,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
