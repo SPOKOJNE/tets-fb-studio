@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useAuth } from '@/context/auth-context';
@@ -19,10 +20,17 @@ export function withAuth<P extends object>(Component: ComponentType<P>) {
     if (loading || !user) {
         return (
             <div className="flex flex-col space-y-3 p-8">
-              <Skeleton className="h-[125px] w-full rounded-xl" />
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-3/4" />
+              <div className="flex items-center justify-between space-y-2">
+                <Skeleton className="h-8 w-1/4 rounded-xl" />
+              </div>
+              <Skeleton className="h-[200px] w-full rounded-xl" />
+              <div className="grid gap-8 grid-cols-1 xl:grid-cols-3">
+                 <div className="xl:col-span-2 space-y-8">
+                    <Skeleton className="h-[200px] w-full rounded-xl" />
+                 </div>
+                 <div className="space-y-8">
+                    <Skeleton className="h-[200px] w-full rounded-xl" />
+                 </div>
               </div>
             </div>
           );
