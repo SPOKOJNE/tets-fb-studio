@@ -41,6 +41,7 @@ const en = {
   "sidebar.knowledge_base": "Knowledge Base",
   "sidebar.settings": "Settings",
   "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
+  "sidebar.collaboration_summary": "Collaboration Summary",
   
   // Knowledge Base Manager
   "knowledge_base.title": "Knowledge Base",
@@ -220,7 +221,7 @@ const en = {
   "pricing.configurator.cta_button": "Help me choose a plan",
   "pricing.configurator.modal_title": "Plan Configurator",
   "pricing.configurator.modal_description": "Adjust the sliders and options to find the best plan for your needs.",
-  "pricing.configurator.pdf_word_description": "Knowledge import from PDF and Word",
+  "pricing.configurator.pdf_word_description": "Import knowledge from PDF and Word",
   "pricing.configurator.excel_web_description": "Import Excel and WEB extract",
   "pricing.configurator.integrations_description": "ERP/CRM integrations",
   "pricing.configurator.voice_description": "Voice input and output",
@@ -234,7 +235,28 @@ const en = {
   "pricing.configurator.includes_integrations": "External integrations",
   "pricing.configurator.includes_voice": "Voice communication",
   "pricing.configurator.yearly_price": "Yearly price: {{price}}",
-  "pricing.configurator.monthly_price": "Monthly price: {{price}}"
+  "pricing.configurator.monthly_price": "Monthly price: {{price}}",
+
+  // Collaboration Summary
+  "collaboration_summary.title": "Collaboration Summary",
+  "collaboration_summary.subtitle": "Metrics and estimates from our joint development.",
+  "collaboration_summary.stats.hours.title": "Development Interactions",
+  "collaboration_summary.stats.hours.description": "Number of main development interactions.",
+  "collaboration_summary.stats.prompts.title": "Your Prompts",
+  "collaboration_summary.stats.prompts.description": "Number of key prompts defining functionality.",
+  "collaboration_summary.stats.versions.title": "Generated Versions",
+  "collaboration_summary.stats.versions.description": "App versions generated based on your requests.",
+  "collaboration_summary.stats.files.title": "Total Files",
+  "collaboration_summary.stats.files.description": "Number of files in the current project.",
+  "collaboration_summary.stats.lines.title": "Lines of Code",
+  "collaboration_summary.stats.lines.description": "Approximate lines of code in the final version.",
+  "collaboration_summary.stats.dev_days.title": "Estimated Dev Time",
+  "collaboration_summary.stats.dev_days.description": "Time for a single developer without AI.",
+  "collaboration_summary.stats.cost.title": "Estimated Cost",
+  "collaboration_summary.stats.cost.description": "Estimated cost for manual development.",
+  "collaboration_summary.conclusion.title": "Conclusion",
+  "collaboration_summary.conclusion.p1": "These numbers illustrate how significantly AI-assisted development can accelerate and streamline the entire process. What would have taken weeks of manual coding, we accomplished in a fraction of the time.",
+  "collaboration_summary.conclusion.p2": "This rapid, iterative approach allows for greater flexibility, faster time-to-market, and a significant reduction in development costs."
 };
 
 const sk: typeof en = {
@@ -275,10 +297,11 @@ const sk: typeof en = {
 
 
   // Sidebar
-  "sidebar.dashboard": "Prihlásiť sa",
+  "sidebar.dashboard": "Dashboard",
   "sidebar.knowledge_base": "Báza znalostí",
   "sidebar.settings": "Nastavenia",
   "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
+  "sidebar.collaboration_summary": "Súhrn spolupráce",
 
   // Knowledge Base Manager
   "knowledge_base.title": "Báza znalostí",
@@ -392,8 +415,8 @@ const sk: typeof en = {
   "pricing.values.conversations_basic": "300",
   "pricing.values.conversations_medium": "1 000",
   "pricing.values.conversations_pro": "3 000",
-  "pricing.values.conversations_premium": "Neobmedzene",
-  "pricing.values.conversations_premium_short": "Neobmedzene",
+  "pricing.values.conversations_premium": "Bez limitu",
+  "pricing.values.conversations_premium_short": "Bez limitu",
   "pricing.values.personas_basic": "1",
   "pricing.values.personas_medium": "1",
   "pricing.values.personas_pro": "2",
@@ -409,7 +432,7 @@ const sk: typeof en = {
   "pricing.values.block_updates_basic": "5",
   "pricing.values.block_updates_medium": "15",
   "pricing.values.block_updates_pro": "300",
-  "pricing.values.block_updates_premium": "Neobmedzene",
+  "pricing.values.block_updates_premium": "Bez limitu",
   "pricing.values.erp_crm_pro": "1 ročne",
   "pricing.values.erp_crm_premium": "3 ročne",
   "pricing.values.yearly_payment_tooltip": "Platí pri ročnej platbe, inak spoplatnené sumou 300 Eur za integráciu. POZOR: V cene je zahrnuté volanie príslušného API zo strany AI Chatbota a zapracovanie odpovede do komunikácie. Tvorbu príslušného API v ERP/CRM systéme musíte zabezpečiť s dodávateľom daného systému.",
@@ -472,7 +495,28 @@ const sk: typeof en = {
   "pricing.configurator.includes_integrations": "Externé integrácie",
   "pricing.configurator.includes_voice": "Hlasová komunikácia",
   "pricing.configurator.yearly_price": "Ročná cena: {{price}}",
-  "pricing.configurator.monthly_price": "Mesačná cena: {{price}}"
+  "pricing.configurator.monthly_price": "Mesačná cena: {{price}}",
+
+  // Collaboration Summary
+  "collaboration_summary.title": "Súhrn spolupráce",
+  "collaboration_summary.subtitle": "Metriky a odhady z nášho spoločného vývoja.",
+  "collaboration_summary.stats.hours.title": "Vývojové interakcie",
+  "collaboration_summary.stats.hours.description": "Počet hlavných vývojových interakcií.",
+  "collaboration_summary.stats.prompts.title": "Vaše prompty",
+  "collaboration_summary.stats.prompts.description": "Počet kľúčových promptov definujúcich funkčnosť.",
+  "collaboration_summary.stats.versions.title": "Vygenerované verzie",
+  "collaboration_summary.stats.versions.description": "Verzie aplikácie vygenerované na základe požiadaviek.",
+  "collaboration_summary.stats.files.title": "Celkový počet súborov",
+  "collaboration_summary.stats.files.description": "Počet súborov v aktuálnom projekte.",
+  "collaboration_summary.stats.lines.title": "Riadkov kódu",
+  "collaboration_summary.stats.lines.description": "Približný počet riadkov kódu vo finálnej verzii.",
+  "collaboration_summary.stats.dev_days.title": "Odhadovaný čas vývoja",
+  "collaboration_summary.stats.dev_days.description": "Čas pre jedného programátora bez AI.",
+  "collaboration_summary.stats.cost.title": "Odhadovaná cena",
+  "collaboration_summary.stats.cost.description": "Odhadovaná cena za manuálny vývoj.",
+  "collaboration_summary.conclusion.title": "Záver",
+  "collaboration_summary.conclusion.p1": "Tieto čísla ukazujú, ako výrazne dokáže AI-asistovaný vývoj urýchliť a zefektívniť celý proces. To, čo by trvalo týždne manuálneho kódovania, sme dosiahli za zlomok času.",
+  "collaboration_summary.conclusion.p2": "Tento rýchly, iteratívny prístup umožňuje väčšiu flexibilitu, rýchlejšie uvedenie na trh a výrazné zníženie nákladov na vývoj."
 };
 
 export const translations = { en, sk };
