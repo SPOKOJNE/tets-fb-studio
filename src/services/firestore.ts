@@ -42,21 +42,14 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
 
     let userRoleIds: string[] = ['user']; // Default role
 
-    // For this prototype, we'll check our static assignment.
-    // In a real app, this logic could be more complex (e.g., checking an invite, domain, etc.)
-    const assignedRole = userRoleAssignments[uid];
-    if (assignedRole) {
-        userRoleIds = assignedRole;
-    }
-
     if (userDoc.exists()) {
         const data = userDoc.data();
-        userRoleIds = data.roleIds || userRoleIds;
+        // If user exists in DB, use their roles. Otherwise, they keep the default 'user' role.
+        if (data.roleIds && Array.isArray(data.roleIds) && data.roleIds.length > 0) {
+            userRoleIds = data.roleIds;
+        }
     }
     
-    // In a real app, you might create/update the document in Firestore here.
-    // For now, we build the profile dynamically.
-
     const allRoles = await getRoles();
     const userPermissions = new Set<string>();
 
