@@ -7,7 +7,8 @@ const firebaseConfig = {
   "storageBucket": "ai-chatbuilder-dev.firebasestorage.app",
   "apiKey": "AIzaSyBvysMMbUpnOtYAdRTfWaOeyuKRvJqs4-4",
   "authDomain": "ai-chatbuilder-dev.firebaseapp.com",
-  "messagingSenderId": "927668963144"
+  "messagingSenderId": "927668963144",
+  "measurementId": "G-XXXXXXXXXX"
 };
 
 // Initialize Firebase
