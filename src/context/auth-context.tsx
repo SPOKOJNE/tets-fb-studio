@@ -5,13 +5,13 @@ import {
   Auth, 
   User, 
   onAuthStateChanged, 
-  GoogleAuthProvider, 
   signInWithPopup, 
   signOut as firebaseSignOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendEmailVerification,
-  AppleAuthProvider
+  GoogleAuthProvider,
+  OAuthProvider
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -68,7 +68,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
   
   const signInWithApple = async () => {
-    const provider = new AppleAuthProvider();
+    const provider = new OAuthProvider('apple.com');
     try {
       await signInWithPopup(auth, provider);
        // The onAuthStateChanged will handle the redirect
