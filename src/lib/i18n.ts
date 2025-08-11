@@ -41,7 +41,7 @@ const en = {
   "sidebar.knowledge_base": "Knowledge Base",
   "sidebar.settings": "Settings",
   "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
-  "sidebar.collaboration_summary": "Collaboration Summary",
+  "sidebar.ai_development_overview": "AI Development Overview",
   
   // Knowledge Base Manager
   "knowledge_base.title": "Knowledge Base",
@@ -238,10 +238,13 @@ const en = {
   "pricing.configurator.monthly_price": "Monthly price: {{price}}",
 
   // Collaboration Summary
-  "collaboration_summary.title": "Collaboration Summary",
-  "collaboration_summary.subtitle": "Metrics and estimates from our joint development.",
+  "collaboration_summary.title": "AI Development Overview",
+  "collaboration_summary.subtitle": "AI development metrics and real-world development estimates.",
   "collaboration_summary.prompts_history.title": "Prompt History",
   "collaboration_summary.prompts_history.chart_label": "Prompts",
+  "collaboration_summary.prompt_detail_title": "Prompt Detail",
+  "collaboration_summary.ai_metrics_title": "AI Development Metrics",
+  "collaboration_summary.manual_estimates_title": "Estimates for Manual Development (without AI)",
   "collaboration_summary.stats.hours.title": "Development Time",
   "collaboration_summary.stats.hours.description": "Total active development time in 15-minute intervals.",
   "collaboration_summary.stats.hours.interval_log": "Development activity at {{time}}",
@@ -335,7 +338,7 @@ const sk: typeof en = {
   "sidebar.knowledge_base": "Báza znalostí",
   "sidebar.settings": "Nastavenia",
   "sidebar.build_info": "v1.0.0 - AI ChatBuilder",
-  "sidebar.collaboration_summary": "Súhrn spolupráce",
+  "sidebar.ai_development_overview": "Prehľad AI vývoja",
 
   // Knowledge Base Manager
   "knowledge_base.title": "Báza znalostí",
@@ -532,10 +535,13 @@ const sk: typeof en = {
   "pricing.configurator.monthly_price": "Mesačná cena: {{price}}",
 
   // Collaboration Summary
-  "collaboration_summary.title": "Súhrn spolupráce",
-  "collaboration_summary.subtitle": "Metriky a odhady z nášho spoločného vývoja.",
+  "collaboration_summary.title": "Prehľad AI vývoja",
+  "collaboration_summary.subtitle": "Metriky AI vývoja a odhady reálneho vývoja.",
   "collaboration_summary.prompts_history.title": "História promptov",
   "collaboration_summary.prompts_history.chart_label": "Počet promptov",
+  "collaboration_summary.prompt_detail_title": "Detail promptu",
+  "collaboration_summary.ai_metrics_title": "Metriky AI vývoja",
+  "collaboration_summary.manual_estimates_title": "Odhady reálneho vývoja (bez AI)",
   "collaboration_summary.stats.hours.title": "Čas vývoja",
   "collaboration_summary.stats.hours.description": "Celkový aktívny čas vývoja v 15-minútových intervaloch.",
   "collaboration_summary.stats.hours.interval_log": "Aktivita vývoja o {{time}}",
@@ -588,3 +594,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    

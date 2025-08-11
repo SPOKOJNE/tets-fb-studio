@@ -5,7 +5,7 @@ import { useRef, useMemo } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText } from "lucide-react";
+import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer } from "lucide-react";
 import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
@@ -14,6 +14,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
 import type { Viewport } from "@/components/ui/scroll-area";
+import { TranslationKey } from "@/lib/i18n";
 
 
 type GroupedLog = {
@@ -53,6 +54,7 @@ function CollaborationSummaryPage() {
       description: t("collaboration_summary.stats.hours.description"),
       icon: CalendarClock,
       isHoursDialogTrigger: true,
+      group: 'ai'
     },
     {
       title: t("collaboration_summary.stats.prompts.title"),
@@ -60,36 +62,35 @@ function CollaborationSummaryPage() {
       description: t("collaboration_summary.stats.prompts.description"),
       icon: FileText,
       isPromptsDialogTrigger: true,
-    },
-    {
-      title: t("collaboration_summary.stats.versions.title"),
-      value: metrics.totalVersions.toString(),
-      description: t("collaboration_summary.stats.versions.description"),
-      icon: Bot,
+      group: 'ai'
     },
     {
       title: t("collaboration_summary.stats.files.title"),
       value: totalFiles.toString(),
       description: t("collaboration_summary.stats.files.description"),
       icon: File,
+      group: 'ai'
     },
      {
       title: t("collaboration_summary.stats.lines.title"),
       value: totalLinesOfCode.toLocaleString('sk-SK'),
       description: t("collaboration_summary.stats.lines.description"),
       icon: Code,
+      group: 'ai'
     },
     {
       title: t("collaboration_summary.stats.dev_days.title"),
       value: "10-15 dní",
       description: t("collaboration_summary.stats.dev_days.description"),
       icon: User,
+      group: 'manual'
     },
     {
       title: t("collaboration_summary.stats.cost.title"),
       value: "4 000€ - 7 500€",
       description: t("collaboration_summary.stats.cost.description"),
       icon: DollarSign,
+      group: 'manual'
     },
   ];
 
@@ -258,6 +259,7 @@ function CollaborationSummaryPage() {
                                                         <MessageSquareText className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer mt-1" />
                                                     </TooltipTrigger>
                                                     <TooltipContent side="right" className="max-w-md bg-tooltip-bg border-primary/30 text-foreground text-xs font-normal">
+                                                        <p className="font-bold mb-2">{t('collaboration_summary.prompt_detail_title')}</p>
                                                         <p>{entry.prompt}</p>
                                                         <TooltipArrow className="fill-tooltip-bg" width={16} height={8}/>
                                                     </TooltipContent>
@@ -330,6 +332,16 @@ function CollaborationSummaryPage() {
     </Dialog>
   )
 
+  const renderStat = (stat: typeof stats[0], index: number) => {
+    if (stat.isPromptsDialogTrigger) {
+        return <div key={index}>{renderPromptsDialog(stat)}</div>;
+    }
+    if (stat.isHoursDialogTrigger) {
+        return <div key={index}>{renderHoursDialog(stat)}</div>;
+    }
+    return <StatCard key={index} stat={stat} />;
+  }
+
   return (
     <AppShell>
       <div className="flex-1 p-4 md:p-8 space-y-8">
@@ -341,17 +353,29 @@ function CollaborationSummaryPage() {
             </p>
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat, index) => {
-                if (stat.isPromptsDialogTrigger) {
-                    return <div key={index}>{renderPromptsDialog(stat)}</div>;
-                }
-                 if (stat.isHoursDialogTrigger) {
-                    return <div key={index}>{renderHoursDialog(stat)}</div>;
-                }
-                return <StatCard key={index} stat={stat} />;
-            })}
+
+        <div className="space-y-8">
+            <div>
+                 <h3 className="text-xl font-semibold tracking-tight mb-4 flex items-center gap-2">
+                    <BrainCircuit className="h-6 w-6 text-primary" />
+                    {t('collaboration_summary.ai_metrics_title')}
+                </h3>
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                    {stats.filter(s => s.group === 'ai').map(renderStat)}
+                </div>
+            </div>
+
+             <div>
+                <h3 className="text-xl font-semibold tracking-tight mb-4 flex items-center gap-2">
+                    <Timer className="h-6 w-6 text-primary" />
+                    {t('collaboration_summary.manual_estimates_title')}
+                </h3>
+                <div className="grid gap-4 md:grid-cols-2">
+                     {stats.filter(s => s.group === 'manual').map(renderStat)}
+                </div>
+            </div>
         </div>
+
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -370,7 +394,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
-
-    
 
     

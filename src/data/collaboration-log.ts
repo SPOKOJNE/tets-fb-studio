@@ -284,13 +284,19 @@ export const collaborationLog: LogEntry[] = [
     version: 29,
     versionTimestamp: "2025-08-11T10:15:15Z",
     changedLines: 10,
+  },
+  {
+    prompt: `Do bubliny daj nadpis boldom "Detail promptu". Na stránke "Súhrn spolupráce" vyhoď dlaždicu "Vygenerované verzie" je nadbytočná lebo každý prompt generuje verziu. Stránku aj jej položku v menu premenuj na "Prehľad AI vývoja". Podnapis na stránke daj "Metriky AI vývoja a odhady reálneho vývoja". Prvé štyri dlaždice "Čas vývoja", "Vaše prompty", "Celkový počet súboro" a "Počet riadkov kódu" nejako graficky oddeľ lebo predstavujú metriky AI vývoja. Dlaždice "Odhadovaný čas vývoja" a "Odhadovaná cena" graficky oddeľ tiež lebo predstavujú odhady ručného vývoja bez AI.`,
+    summary: 'Refaktorovanie stránky "Súhrn spolupráce" a jej metrík.',
+    promptTimestamp: "2025-08-11T10:20:00Z",
+    version: 30,
+    versionTimestamp: "2025-08-11T10:20:15Z",
+    changedLines: 90
   }
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
 export const totalFiles = 80;
 export const totalLinesOfCode = 10250;
-
-    
 
     

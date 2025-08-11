@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -29,7 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const menuItems = [
     { href: "/dashboard", icon: <Home />, label: t('sidebar.dashboard') },
-    { href: "/dashboard/collaboration-summary", icon: <AreaChart />, label: t('sidebar.collaboration_summary') },
+    { href: "/dashboard/collaboration-summary", icon: <AreaChart />, label: t('sidebar.ai_development_overview') },
   ]
 
   return (
@@ -70,3 +71,5 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </SidebarProvider>
   );
 }
+
+    
