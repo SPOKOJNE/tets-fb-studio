@@ -1,8 +1,9 @@
 
 import { db } from '@/lib/firebase';
-import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
 import type { UserProfile, Role } from '@/types';
 import { rolesConfig, userRoleAssignments } from '@/config/roles';
+import type { User } from 'firebase/auth';
 
 /**
  * Fetches all roles from the Firestore 'roles' collection.
@@ -70,4 +71,35 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
     };
 
     return profile;
+};
+
+
+/**
+ * Initializes the 'admin' role and assigns it to the specified user.
+ * This is an idempotent operation; it will not overwrite existing data unnecessarily.
+ * @param user The Firebase Auth user object for the user to be made an admin.
+ */
+export const initializeAdminUser = async (user: User) => {
+    const batch = writeBatch(db);
+
+    // 1. Create the 'admin' role if it doesn't exist
+    const adminRoleConfig = rolesConfig.find(r => r.id === 'admin');
+    if (adminRoleConfig) {
+        const roleRef = doc(db, 'roles', 'admin');
+        // We only set the role, no need to check for existence first as setDoc handles it.
+        batch.set(roleRef, { 
+            name: adminRoleConfig.name, 
+            permissions: adminRoleConfig.permissions 
+        });
+    }
+
+    // 2. Assign the 'admin' role to the current user
+    const userRef = doc(db, 'users', user.uid);
+    batch.set(userRef, {
+        email: user.email,
+        roleIds: ['admin']
+    }, { merge: true }); // Use merge to not overwrite other user data
+
+    // Commit the batch
+    await batch.commit();
 };
