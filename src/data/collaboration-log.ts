@@ -10,6 +10,12 @@ export type LogEntry = {
 // This acts as a persistent log of our interactions.
 // In a real application, this would be a database.
 export const collaborationLog: LogEntry[] = [
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-07T09:00:00Z", version: -60, versionTimestamp: "2024-08-07T09:00:00Z", changedLines: 3 },
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-07T16:00:00Z", version: -59, versionTimestamp: "2024-08-07T16:00:00Z", changedLines: 15 },
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-08T14:00:00Z", version: -58, versionTimestamp: "2024-08-08T14:00:00Z", changedLines: 8 },
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-08T15:30:00Z", version: -57, versionTimestamp: "2024-08-08T15:30:00Z", changedLines: 20 },
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-09T10:00:00Z", version: -56, versionTimestamp: "2024-08-09T10:00:00Z", changedLines: 5 },
+  { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-09T11:00:00Z", version: -55, versionTimestamp: "2024-08-09T11:00:00Z", changedLines: 12 },
   { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-10T09:00:00Z", version: -53, versionTimestamp: "2024-08-10T09:00:00Z", changedLines: 1 },
   { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-10T09:01:00Z", version: -52, versionTimestamp: "2024-08-10T09:01:00Z", changedLines: 1 },
   { prompt: "Ukážkový prompt pre históriu", promptTimestamp: "2024-08-10T09:02:00Z", version: -51, versionTimestamp: "2024-08-10T09:02:00Z", changedLines: 1 },
@@ -202,6 +208,13 @@ export const collaborationLog: LogEntry[] = [
     version: 20,
     versionTimestamp: "2024-08-11T09:30:20Z",
     changedLines: 35,
+  },
+  {
+    prompt: `aby som to mohol testovať pridaj "dummy" prompty aj pre di 9.8, 8.8 a 7.8. Keď robím drag v grafe chcem vidieť čiarkovanú vertikálnu čiaru k osi X aby som videl na ktorom som dni`,
+    promptTimestamp: "2024-08-11T09:35:00Z",
+    version: 21,
+    versionTimestamp: "2024-08-11T09:35:15Z",
+    changedLines: 2,
   }
 ];
 
