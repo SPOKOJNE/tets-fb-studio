@@ -17,7 +17,7 @@ export const collaborationLog: LogEntry[] = [
     changedLines: 10,
   },
   {
-    prompt: `pre Google registráciu doplň správnu ikonu, farebnú. Po kliknutí na Google registráciu dostanem stránku s textom "The requested action is invalid."`,
+    prompt: "pre Google registráciu doplň správnu ikonu, farebnú. Po kliknutí na Google registráciu dostanem stránku s textom \"The requested action is invalid.\"",
     promptTimestamp: "2024-08-11T08:05:00Z",
     version: 2,
     versionTimestamp: "2024-08-11T08:05:20Z",
@@ -106,6 +106,13 @@ export const collaborationLog: LogEntry[] = [
     version: 14,
     versionTimestamp: "2024-08-11T09:00:10Z",
     changedLines: 10,
+  },
+  {
+    prompt: "chcem aby v histórii promptov hore bol graf. základné zobrazenie bude dni. na osi X bude dátum a hodnota grafu bude počet promptov v danom dni",
+    promptTimestamp: "2024-08-11T09:05:00Z",
+    version: 15,
+    versionTimestamp: "2024-08-11T09:05:20Z",
+    changedLines: 50,
   }
 ];
 
