@@ -36,6 +36,13 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
         if (data.roleIds && Array.isArray(data.roleIds) && data.roleIds.length > 0) {
             userRoleIds = data.roleIds;
         }
+    } else {
+        // This logic is for the temporary admin initialization.
+        // It should be removed after the admin is initialized.
+        const user = auth.currentUser;
+        if(user && user.email === 'boris.rybar@spokojne.sk') {
+            userRoleIds.push('admin');
+        }
     }
     
     const allRoles = await getRoles();
@@ -52,7 +59,7 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
 
     const profile: UserProfile = {
         uid: uid,
-        email: userDoc.exists() ? userDoc.data().email : 'N/A',
+        email: userDoc.exists() ? userDoc.data().email : (auth.currentUser?.email || 'N/A'),
         roleIds: userRoleIds,
         permissions: Array.from(userPermissions),
     };
@@ -114,3 +121,61 @@ export const getCollaborationSummaries = async (): Promise<CollaborationSummary[
 
   return summaries;
 };
+
+
+/**
+ * Recalculates daily summaries from the detailed log and saves them to the summaries collection.
+ * This is an expensive operation and should only be run on demand by an admin.
+ */
+export async function recalculateAndSaveSummaries() {
+    const logEntries = await getCollaborationLog();
+    
+    if (logEntries.length === 0) {
+        console.log("No log entries to summarize.");
+        return;
+    }
+
+    const dailyData: { [key: string]: Omit<CollaborationSummary, 'date'> } = {};
+
+    logEntries.forEach(entry => {
+        const date = new Date(entry.promptTimestamp).toISOString().split('T')[0]; // YYYY-MM-DD
+        
+        if (!dailyData[date]) {
+            dailyData[date] = {
+                totalAiHours: 0,
+                totalEstimatedHours: 0,
+                totalPrompts: 0,
+                totalChangedLines: 0,
+                totalEstimatedMinutes: 0,
+            };
+        }
+
+        dailyData[date].totalPrompts += 1;
+        
+        // Assuming each prompt represents a 15-minute interval of AI dev time
+        dailyData[date].totalAiHours += 0.25; 
+
+        entry.activities.forEach(activity => {
+            dailyData[date].totalChangedLines += activity.changedLines;
+            dailyData[date].totalEstimatedMinutes += activity.estimatedTimeMinutes;
+        });
+    });
+
+    Object.values(dailyData).forEach(data => {
+        data.totalEstimatedHours = data.totalEstimatedMinutes / 60;
+    });
+    
+    const batch = writeBatch(db);
+
+    for (const date in dailyData) {
+        const summaryDocRef = doc(db, 'collaboration-summaries', date);
+        const summaryData: CollaborationSummary = {
+            date,
+            ...dailyData[date]
+        };
+        batch.set(summaryDocRef, summaryData);
+    }
+
+    await batch.commit();
+    console.log(`Successfully recalculated and saved ${Object.keys(dailyData).length} daily summaries.`);
+}
