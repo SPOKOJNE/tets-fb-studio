@@ -6,7 +6,7 @@ const firebaseConfig: FirebaseOptions = {
   projectId: "ai-chatbuilder-dev",
   appId: "1:927668963144:web:af2d6a752c48af777f157d",
   storageBucket: "ai-chatbuilder-dev.appspot.com",
-  apiKey: "YOUR_API_KEY_HERE",
+  apiKey: "AIzaSyBvysMMbUpnOtYAdRTfWaOeyuKRvJqs4-4",
   messagingSenderId: "927668963144",
   authDomain: "ai-chatbuilder-dev.firebaseapp.com",
 };
