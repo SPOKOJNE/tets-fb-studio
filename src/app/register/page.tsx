@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -19,10 +20,16 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const { signUpWithEmail } = useAuth();
+  const { signUpWithEmail, user, loading } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, loading, router]);
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +57,14 @@ export default function RegisterPage() {
       setIsLoading(false);
     }
   };
+
+  if (loading || user) {
+     return (
+        <div className="flex items-center justify-center min-h-screen bg-secondary">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+     );
+  }
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-secondary">
