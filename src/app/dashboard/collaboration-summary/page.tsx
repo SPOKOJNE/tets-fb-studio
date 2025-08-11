@@ -394,5 +394,3 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
-
-    

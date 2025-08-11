@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Zap, Clock, Globe } from "lucide-react";
+import { Zap, Clock, Globe, User, LogOut } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import {
   Select,
@@ -13,19 +13,26 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/context/auth-context";
-import { BrandLogo } from "@/components/icons";
 
 export default function LandingPage() {
   const { t, language, setLanguage } = useLanguage();
-  const { user } = useAuth();
+  const { user, signOut } = useAuth();
 
   return (
     <div className="flex flex-col min-h-screen">
       <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <BrandLogo className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
           </Link>
           <Button variant="link" asChild>
@@ -45,11 +52,36 @@ export default function LandingPage() {
                 </SelectContent>
             </Select>
          </div>
-          <Button asChild>
-            <Link href={user ? "/dashboard" : "/login"}>
-              {user ? t("sidebar.dashboard") : t("login.sign_in")}
-            </Link>
-          </Button>
+         {user ? (
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/20">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
+                    <AvatarFallback>
+                      <User className="h-5 w-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="sr-only">User menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={signOut} className="focus:bg-primary/20 focus:text-foreground">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>{t('login.sign_out')}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+         ) : (
+            <Button asChild>
+              <Link href="/login">{t("login.sign_in")}</Link>
+            </Button>
+         )}
         </nav>
       </header>
       <main className="flex-1">

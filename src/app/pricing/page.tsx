@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe, Zap, X, Info, Settings2 } from "lucide-react";
+import { Check, Bot, Globe, Zap, X, Info, Settings2, User, LogOut } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig, SubFeature } from "@/config/pricing";
 import {
@@ -19,14 +19,25 @@ import {
 } from "@/components/ui/select";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
-import { BrandLogo } from "@/components/icons";
 import { PricingConfigurator } from "@/components/pricing-configurator";
+import { useAuth } from "@/context/auth-context";
+
 
 export default function PricingPage() {
   const { t, language, setLanguage } = useLanguage();
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("yearly");
+  const { user, signOut } = useAuth();
 
   const calculateSavings = (plan: PricingPlan) => {
     if (!plan.price.monthly || !plan.price.yearly) return 0;
@@ -91,7 +102,6 @@ export default function PricingPage() {
        <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <BrandLogo className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
           </Link>
            <Button variant="link" asChild>
@@ -111,9 +121,36 @@ export default function PricingPage() {
                 </SelectContent>
             </Select>
          </div>
-          <Button asChild>
-            <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
-          </Button>
+         {user ? (
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/20">
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photoURL || ''} alt={user.displayName || 'User'} />
+                    <AvatarFallback>
+                      <User className="h-5 w-5" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="sr-only">User menu</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={signOut} className="focus:bg-primary/20 focus:text-foreground">
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>{t('login.sign_out')}</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+         ) : (
+            <Button asChild>
+              <Link href="/login">{t("login.sign_in")}</Link>
+            </Button>
+         )}
         </nav>
       </header>
       <main className="flex-1">
