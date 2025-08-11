@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Header } from "./header";
 import { Home, FileText, Settings, AreaChart } from "lucide-react";
-import { ChatBuilderLogo } from "@/components/icons";
+import { BrandLogo } from "@/components/icons";
 import { useLanguage } from "@/hooks/use-language";
 import { usePathname } from 'next/navigation'
 
@@ -38,7 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sidebar>
         <SidebarHeader className="p-4">
           <Link href="/" className="flex items-center gap-2">
-             <ChatBuilderLogo className="w-8 h-8 text-primary" />
+             <BrandLogo className="w-8 h-8 text-primary" />
             <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">{t("landing.header.title")}</span>
           </Link>
         </SidebarHeader>

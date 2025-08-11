@@ -21,7 +21,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow 
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { TranslationKey } from "@/lib/i18n";
-import { ChatBuilderLogo } from "@/components/icons";
+import { BrandLogo } from "@/components/icons";
 import { PricingConfigurator } from "@/components/pricing-configurator";
 
 export default function PricingPage() {
@@ -91,7 +91,7 @@ export default function PricingPage() {
        <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Link href="/" className="flex items-center gap-2">
-            <ChatBuilderLogo className="w-8 h-8 text-primary" />
+            <BrandLogo className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
           </Link>
            <Button variant="link" asChild>

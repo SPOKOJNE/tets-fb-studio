@@ -1,4 +1,6 @@
 import type { SVGProps } from "react";
+import { BrainCircuit } from 'lucide-react';
+
 
 export function ChatBuilderLogo(props: SVGProps<SVGSVGElement>) {
   return (
@@ -17,4 +19,8 @@ export function ChatBuilderLogo(props: SVGProps<SVGSVGElement>) {
       <path d="M10.5 15.5l3.5 2 3.5-2"></path>
     </svg>
   );
+}
+
+export function BrandLogo(props: SVGProps<SVGSVGElement>) {
+    return <BrainCircuit {...props} />;
 }
