@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import type { LogEntry } from "@/types";
+import type { LogEntry, CollaborationSummary } from "@/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -11,8 +11,8 @@ const MIN_DAILY_RATE = 400; // Minimum daily rate for a developer
 const MAX_DAILY_RATE = 500; // Maximum daily rate for a developer
 
 
-export function calculateCollaborationMetrics(log: LogEntry[]) {
-  if (log.length === 0) {
+export function calculateCollaborationMetrics(summaries: CollaborationSummary[]) {
+  if (summaries.length === 0) {
     return {
       totalPrompts: 0,
       totalVersions: 0,
@@ -26,41 +26,23 @@ export function calculateCollaborationMetrics(log: LogEntry[]) {
     };
   }
 
-  const totalPrompts = log.length;
-  const totalVersions = log.length;
-
-  const { totalChangedLines, totalEstimatedMinutes } = log.reduce(
-    (acc, entry) => {
-      entry.activities.forEach(activity => {
-        acc.totalChangedLines += activity.changedLines;
-        acc.totalEstimatedMinutes += activity.estimatedTimeMinutes;
-      });
+  const { totalChangedLines, totalEstimatedMinutes, totalHours, totalPrompts } = summaries.reduce(
+    (acc, summary) => {
+      acc.totalChangedLines += summary.totalChangedLines;
+      acc.totalEstimatedMinutes += summary.totalEstimatedMinutes;
+      acc.totalHours += summary.totalAiHours;
+      acc.totalPrompts += summary.totalPrompts;
       return acc;
     },
-    { totalChangedLines: 0, totalEstimatedMinutes: 0 }
+    { totalChangedLines: 0, totalEstimatedMinutes: 0, totalHours: 0, totalPrompts: 0 }
   );
-
-  const uniqueIntervals = new Set<string>();
-  log.forEach(entry => {
-    const d = new Date(entry.promptTimestamp);
-    const year = d.getUTCFullYear();
-    const month = d.getUTCMonth();
-    const day = d.getUTCDate();
-    const hour = d.getUTCHours();
-    const quarter = Math.floor(d.getUTCMinutes() / 15);
-    const intervalKey = `${year}-${month}-${day}-${hour}-${quarter}`;
-    uniqueIntervals.add(intervalKey);
-  });
   
-  const totalIntervals = uniqueIntervals.size;
-  const totalHours = totalIntervals * 0.25;
-
   const estimatedDays = Math.max(1, Math.round(totalChangedLines / LINES_PER_DAY));
 
   return {
     totalPrompts,
-    totalVersions,
-    totalIntervals,
+    totalVersions: totalPrompts, // Assuming one version per prompt for now
+    totalIntervals: totalHours / 0.25, // Reverse calculation
     totalHours,
     totalChangedLines,
     totalEstimatedMinutes,

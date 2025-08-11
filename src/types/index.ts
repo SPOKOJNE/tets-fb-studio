@@ -21,7 +21,7 @@ export type UserProfile = {
     permissions: string[];
 };
 
-// Types for Collaboration Log
+// Types for Collaboration Log (Individual Entries)
 export type Activity = {
   summary: string | { [key: string]: string }; // For i18n
   changedLines: number;
@@ -37,4 +37,13 @@ export type LogEntry = {
   versionTimestamp: string; // ISO String
 };
 
-    
+
+// Type for Aggregated Daily Summaries
+export type CollaborationSummary = {
+  date: string; // YYYY-MM-DD format
+  totalAiHours: number;
+  totalEstimatedHours: number;
+  totalPrompts: number;
+  totalChangedLines: number;
+  totalEstimatedMinutes: number;
+}

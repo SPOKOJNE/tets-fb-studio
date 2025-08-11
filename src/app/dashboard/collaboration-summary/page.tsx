@@ -7,7 +7,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
 import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer, GitCommitHorizontal, Loader2 } from "lucide-react";
-import { LogEntry, Activity } from "@/types";
+import { LogEntry, Activity, CollaborationSummary } from "@/types";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -19,7 +19,7 @@ import { TranslationKey } from "@/lib/i18n";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
-import { getCollaborationLog } from "@/services/firestore";
+import { getCollaborationLog, getCollaborationSummaries } from "@/services/firestore";
 
 
 type GroupedLog = {
@@ -66,19 +66,24 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameT
 function CollaborationSummaryPage() {
   const { t, language } = useLanguage();
   const [collaborationLog, setCollaborationLog] = useState<LogEntry[]>([]);
+  const [collaborationSummaries, setCollaborationSummaries] = useState<CollaborationSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const fetchLog = async () => {
+    const fetchLogAndSummaries = async () => {
       setIsLoading(true);
-      const log = await getCollaborationLog();
+      const [log, summaries] = await Promise.all([
+        getCollaborationLog(),
+        getCollaborationSummaries(),
+      ]);
       setCollaborationLog(log);
+      setCollaborationSummaries(summaries);
       setIsLoading(false);
     }
-    fetchLog();
+    fetchLogAndSummaries();
   }, []);
 
-  const metrics = useMemo(() => calculateCollaborationMetrics(collaborationLog), [collaborationLog]);
+  const metrics = useMemo(() => calculateCollaborationMetrics(collaborationSummaries), [collaborationSummaries]);
   
   const promptsScrollViewportRef = useRef<Viewport>(null);
   const dateRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -108,6 +113,7 @@ function CollaborationSummaryPage() {
   
   const getLocalizedText = (text: string | { [key: string]: string }) => {
     if (typeof text === 'string') return text;
+    if (typeof text !== 'object' || text === null) return '';
     return text[language] || text['sk'];
   }
 
@@ -206,55 +212,22 @@ function CollaborationSummaryPage() {
 
     Object.values(grouped).forEach(entries => entries.sort((a,b) => b.time.localeCompare(a.time)));
 
-    const intervals = new Set<string>();
-    collaborationLog.forEach(entry => {
-        const d = new Date(entry.promptTimestamp);
-        const year = d.getUTCFullYear();
-        const month = d.getUTCMonth();
-        const day = d.getUTCDate();
-        const hour = d.getUTCHours();
-        const quarter = Math.floor(d.getUTCMinutes() / 15);
-        const intervalKey = `${year}-${month}-${day}-${hour}-${quarter}`;
-        intervals.add(intervalKey);
-    });
-
-    const totalHoursPerDay = Array.from(intervals).reduce((acc: {[key: string]: number}, key) => {
-        const [year, month, day] = key.split('-').map(Number);
-        const date = getLocaleDateString(new Date(Date.UTC(year, month, day)));
-        if (!acc[date]) {
-            acc[date] = 0;
-        }
-        acc[date] += 0.25;
-        return acc;
-    }, {});
-    
-    const totalEstimatedMinutesPerDay = collaborationLog.reduce((acc: {[key: string]: number}, entry) => {
-        const date = getLocaleDateString(new Date(entry.promptTimestamp));
-        if (!acc[date]) {
-            acc[date] = 0;
-        }
-        acc[date] += entry.activities.reduce((sum, act) => sum + act.estimatedTimeMinutes, 0);
-        return acc;
-    }, {});
-
-
-    const chartData = Object.entries(totalHoursPerDay)
-        .map(([date, hours]) => {
-            const estimatedMinutes = totalEstimatedMinutesPerDay[date] || 0;
-            const estimatedHours = estimatedMinutes / 60;
-            const savings = estimatedHours > 0 ? (1 - (hours / estimatedHours)) * 100 : 0;
+    const chartData = collaborationSummaries
+        .map(summary => {
+            const date = getLocaleDateString(new Date(summary.date));
+            const savings = summary.totalEstimatedHours > 0 ? (1 - (summary.totalAiHours / summary.totalEstimatedHours)) * 100 : 0;
             
             summaries[date] = {
-                ai_hours: hours,
-                estimated_hours: estimatedHours,
+                ai_hours: summary.totalAiHours,
+                estimated_hours: summary.totalEstimatedHours,
                 savings: savings,
             };
 
             return {
                 date: date,
-                [t('collaboration_summary.stats.hours.title')]: hours,
-                ai_hours: hours,
-                estimated_hours: estimatedHours,
+                [t('collaboration_summary.stats.hours.title')]: summary.totalAiHours,
+                ai_hours: summary.totalAiHours,
+                estimated_hours: summary.totalEstimatedHours,
                 savings: savings,
             }
         })
@@ -268,7 +241,7 @@ function CollaborationSummaryPage() {
         });
 
     return { groupedHours: grouped, hoursChartData: chartData, dailySummaries: summaries };
-  }, [collaborationLog, language, t]);
+  }, [collaborationLog, collaborationSummaries, language, t]);
 
    const sortedGroupedHours = useMemo(() => {
     return Object.entries(groupedHours).sort(([dateA], [dateB]) => {
@@ -523,5 +496,3 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage, { requiredPermission: 'view_ai_development_overview' });
-
-    
