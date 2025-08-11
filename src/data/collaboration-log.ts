@@ -280,9 +280,9 @@ export const collaborationLog: LogEntry[] = [
   {
     prompt: `všimol som si, že keď ti zadám zložitejší prompt rozdelíš ho na viacero samostatných aktivít. to by mi vyhovovalo aj do ďalšej spolupráce skrátka jeden záznam v prompte môže mať niekoľko aktivít do prehľadu "Čas vývoja". Teda z jedného promptu vygeneruj do aktivít vývoja viac krátkych sumárnych textov tam kde je to nutné. Pre každú takúto aktivitu odsleduj koľko riadkov kódu sa muselo zmeniť. Pamätaj sio pre každú aktivitu vývoja toto číslo (počet zmenených riadkov kódu) a uvádzaj ho v samostatnom stĺpci v prehľade "Čas vývoja" pri jednotlivých aktivitách`,
     activities: [
-      { summary: "Úprava dátovej štruktúry pre záznam aktivít.", changedLines: 100, estimatedTimeMinutes: 45 },
-      { summary: "Aktualizácia zobrazenia v detaile 'Čas vývoja' pre zobrazenie viacerých aktivít.", changedLines: 50, estimatedTimeMinutes: 20 },
-      { summary: "Pridanie stĺpca 'Zmenené riadky' do tabuľky aktivít.", changedLines: 10, estimatedTimeMinutes: 5 },
+      { summary: "Úprava dátovej štruktúry pre záznam aktivít.", changedLines: 100, estimatedTimeMinutes: 60 },
+      { summary: "Aktualizácia zobrazenia v detaile 'Čas vývoja' pre zobrazenie viacerých aktivít.", changedLines: 50, estimatedTimeMinutes: 30 },
+      { summary: "Pridanie stĺpca 'Zmenené riadky' do tabuľky aktivít.", changedLines: 10, estimatedTimeMinutes: 10 },
     ],
     promptTimestamp: "2025-08-11T08:25:00Z",
     version: 31,
@@ -302,7 +302,7 @@ export const collaborationLog: LogEntry[] = [
   {
     prompt: "ako ty chápeš čas pri evidencii promptov a vývojových aktivít? Ja som to chápal ako konkrétny čas v rámci dňa (časové pás,o bratislava) kedy bol prompt zadaný resp. vývojová aktivity",
     activities: [
-      { summary: "Oprava zobrazenia detailov v prehľade času vývoja.", changedLines: 20, estimatedTimeMinutes: 10 },
+      { summary: "Oprava zobrazenia detailov v prehľade času vývoja.", changedLines: 20, estimatedTimeMinutes: 15 },
       { summary: "Zabezpečenie konzistentného zobrazovania časov v zóne Europe/Bratislava.", changedLines: 5, estimatedTimeMinutes: 5 },
     ],
     promptTimestamp: "2025-08-11T08:45:00Z",
@@ -322,7 +322,7 @@ export const collaborationLog: LogEntry[] = [
     prompt: 'na stránke "Čas vývoja urob tieto zmeny: 1. Graf vertikálne o polovicu menší. 2. Tabuľka s aktivitami nech ide časovo od najnovších k najstarším teda novši dátumy vyššie a novšie časy vyššie. 3. riadkovanie tabuľky menžie na výšku.',
     activities: [
       { summary: "Zmenšenie výšky grafu v detaile času vývoja.", changedLines: 5, estimatedTimeMinutes: 5 },
-      { summary: "Zoradenie tabuľky aktivít od najnovších po najstaršie.", changedLines: 10, estimatedTimeMinutes: 5 },
+      { summary: "Zoradenie tabuľky aktivít od najnovších po najstaršie.", changedLines: 10, estimatedTimeMinutes: 10 },
       { summary: "Zmenšenie výšky riadkov v tabuľke aktivít.", changedLines: 5, estimatedTimeMinutes: 5 },
     ],
     promptTimestamp: "2025-08-11T10:01:00Z",
@@ -332,7 +332,7 @@ export const collaborationLog: LogEntry[] = [
   {
     prompt: "ok riadkovanie môže byť ešte o polovicu menšie a prípadne aj trochu menší font. predošlý promt si nepridal do histórie. pridaj ho a pridaj aj tento.",
     activities: [
-      { summary: "Zmenšenie riadkovania a fontu v tabuľke aktivít.", changedLines: 10, estimatedTimeMinutes: 5 },
+      { summary: "Zmenšenie riadkovania a fontu v tabuľke aktivít.", changedLines: 10, estimatedTimeMinutes: 10 },
       { summary: "Pridanie posledných dvoch promptov do histórie.", changedLines: 25, estimatedTimeMinutes: 5 },
     ],
     promptTimestamp: "2025-08-11T10:06:00Z",
@@ -353,13 +353,25 @@ export const collaborationLog: LogEntry[] = [
   {
     prompt: `teraz za stĺpec "Zmenené riadky" pridaj stĺpec "Odhadovaný čas". tento stĺpce bude obsahovať odhadovaný čas koľko by trvalo programátorovi aby si po prečítaní promtu našiel príslušné zdrojové súbory a zmenil príslušné riadky. Ide teda o odhad, koľko by daná aktivity vývoja trvala ak by ju nerobilo AI ale človek. Tektiež chcem aby si všetky zmenené riadky kódu pri každej vývojovej aktivite prirátal k celkovému počtu riadkov kódu v hlavnom prehľade. Ide mi o to, aby sme rátali veľkosť riešenia nie podľa celkového počtu riadkov ale podľa počtu zmenených riadkov. Od toho sa potom počíta odhadovaný počet dní aj odhadované cena.`,
     activities: [
-      { summary: "Pridanie stĺpca 'Odhad. čas' do tabuľky aktivít.", changedLines: 10, estimatedTimeMinutes: 10 },
-      { summary: "Úprava dátovej štruktúry pre odhadovaný čas.", changedLines: 200, estimatedTimeMinutes: 15 },
-      { summary: "Zmena metriky pre 'Riadkov kódu' na súčet zmien.", changedLines: 20, estimatedTimeMinutes: 15 },
-      { summary: "Prepojenie odhadov ceny a času na novú metriku.", changedLines: 30, estimatedTimeMinutes: 10 },
+      { summary: "Pridanie stĺpca 'Odhad. čas' do tabuľky aktivít.", changedLines: 10, estimatedTimeMinutes: 15 },
+      { summary: "Úprava dátovej štruktúry pre odhadovaný čas.", changedLines: 200, estimatedTimeMinutes: 90 },
+      { summary: "Zmena metriky pre 'Riadkov kódu' na súčet zmien.", changedLines: 20, estimatedTimeMinutes: 20 },
+      { summary: "Prepojenie odhadov ceny a času na novú metriku.", changedLines: 30, estimatedTimeMinutes: 20 },
     ],
     promptTimestamp: "2025-08-11T10:20:00Z",
     version: 38,
     versionTimestamp: "2025-08-11T10:20:15Z",
+  },
+  {
+    prompt: "naozaj dokáže programátor zmeniť 200 riadkov kódu za 15 minút? úprava dátovej štruktúry mi príde ako komplexná úloha.",
+    activities: [
+      { summary: "Rekalibrácia odhadovaného času pre aktivity.", changedLines: 1, estimatedTimeMinutes: 10 },
+    ],
+    promptTimestamp: "2025-08-11T10:25:00Z",
+    version: 39,
+    versionTimestamp: "2025-08-11T10:25:15Z",
   }
 ];
+
+
+    
