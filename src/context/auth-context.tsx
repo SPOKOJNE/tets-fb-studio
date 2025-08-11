@@ -11,7 +11,7 @@ import {
   signInWithEmailAndPassword,
   sendEmailVerification,
   GoogleAuthProvider,
-  OAuthProvider
+  getRedirectResult,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -40,25 +40,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // Only redirect if they are not on a dashboard page already
-        if(!window.location.pathname.startsWith('/dashboard')) {
-            router.push('/dashboard');
+        setUser(user);
+        setLoading(false);
+      } else {
+        // Handle redirect result
+        try {
+          const result = await getRedirectResult(auth);
+          if (result) {
+            // This will trigger onAuthStateChanged again with the user
+            setUser(result.user);
+          }
+        } catch (error) {
+          console.error("Error getting redirect result", error);
+        } finally {
+          // If no user from onAuthStateChanged and no redirect result, we are not logged in.
+           setUser(null);
+           setLoading(false);
         }
       }
     });
 
     return () => unsubscribe();
-  }, [router]);
+  }, []);
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithRedirect(auth, provider);
-      // The onAuthStateChanged will handle the user state after redirect.
     } catch (error) {
       console.error("Google sign-in error", error);
       throw error;

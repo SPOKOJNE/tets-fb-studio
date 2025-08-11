@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -26,21 +26,27 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSocialLoading, setSocialLoading] = useState<"google" | null>(null);
+  const [isSigningIn, setIsSigningIn] = useState(false);
+  const [isGoogleSigningIn, setGoogleSigningIn] = useState(false);
 
-  const { signInWithGoogle, signInWithEmail } = useAuth();
+  const { signInWithGoogle, signInWithEmail, user, loading } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
+  
+  useEffect(() => {
+    if (!loading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, loading, router]);
+
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoading(true);
+    setIsSigningIn(true);
     try {
       await signInWithEmail(email, password);
-      toast({ title: t('success'), description: t('login.success') });
-      router.push('/dashboard');
+      // onAuthStateChanged will handle the redirect
     } catch (error) {
       console.error(error);
       let description = t('login.error');
@@ -55,20 +61,27 @@ export default function LoginPage() {
       }
       toast({ variant: 'destructive', title: t('error'), description });
     } finally {
-      setIsLoading(false);
+      setIsSigningIn(false);
     }
   };
   
   const handleGoogleSignIn = async () => {
-    setSocialLoading('google');
+    setGoogleSigningIn(true);
     try {
         await signInWithGoogle();
-        toast({ title: t('success'), description: t('login.success') });
+        // The redirect flow is handled by the AuthProvider
     } catch (error) {
         toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
-    } finally {
-        setSocialLoading(null);
+        setGoogleSigningIn(false);
     }
+  }
+  
+  if (loading || user) {
+     return (
+        <div className="flex items-center justify-center min-h-screen bg-secondary">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+     );
   }
 
   return (
@@ -111,15 +124,15 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button type="submit" className="w-full" disabled={isSigningIn}>
+              {isSigningIn && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {t('login.sign_in')}
             </Button>
           </form>
           <Separator className="my-6" />
           <div className="grid gap-4">
-            <Button variant="outline" className="w-full hover:bg-primary/20" onClick={handleGoogleSignIn} disabled={!!isSocialLoading}>
-                {isSocialLoading === 'google' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2 h-4 w-4" />}
+            <Button variant="outline" className="w-full hover:bg-primary/20" onClick={handleGoogleSignIn} disabled={isGoogleSigningIn}>
+                {isGoogleSigningIn ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2 h-4 w-4" />}
               {t('login.sign_in_with_google')}
             </Button>
           </div>
