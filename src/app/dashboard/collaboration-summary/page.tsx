@@ -19,7 +19,7 @@ type GroupedLog = {
 };
 
 function CollaborationSummaryPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const metrics = calculateCollaborationMetrics(collaborationLog);
 
   const stats = [
@@ -71,10 +71,10 @@ function CollaborationSummaryPage() {
   const sortedLog = [...collaborationLog].sort((a, b) => new Date(b.promptTimestamp).getTime() - new Date(a.promptTimestamp).getTime());
 
   const groupedLog = sortedLog.reduce((acc: GroupedLog, entry) => {
-    const date = new Date(entry.promptTimestamp).toLocaleDateString('sk-SK', {
+    const date = new Date(entry.promptTimestamp).toLocaleDateString(language === 'en' ? 'en-GB' : 'sk-SK', {
       year: 'numeric',
-      month: 'long',
-      day: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
     });
     if (!acc[date]) {
       acc[date] = [];
@@ -85,8 +85,8 @@ function CollaborationSummaryPage() {
   
   const chartData = Object.entries(groupedLog)
     .map(([date, entries]) => ({
-      date: new Date(entries[0].promptTimestamp).toLocaleDateString('sk-SK', { day: '2-digit', month: '2-digit' }),
-      prompts: entries.length,
+      date: date,
+      [t('collaboration_summary.prompts_history.chart_label')]: entries.length,
     }))
     .reverse();
 
@@ -145,7 +145,7 @@ function CollaborationSummaryPage() {
                                                     borderRadius: 'var(--radius)',
                                                 }}
                                             />
-                                            <Line type="monotone" dataKey="prompts" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 6 }} />
+                                            <Line type="monotone" dataKey={t('collaboration_summary.prompts_history.chart_label')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 6 }} />
                                         </LineChart>
                                     </ResponsiveContainer>
                                 </div>
@@ -153,14 +153,14 @@ function CollaborationSummaryPage() {
                                     <div className="space-y-6">
                                         {Object.entries(groupedLog).map(([date, entries]) => (
                                             <div key={date}>
-                                                <h3 className="text-lg font-semibold mb-3 sticky top-0 bg-background/95 py-2 backdrop-blur-sm">{date}</h3>
+                                                <h3 className="text-lg font-semibold mb-3">{date}</h3>
                                                 <div className="space-y-4 ml-2 border-l pl-6">
                                                     {entries.map(entry => (
                                                         <div key={entry.version} className="relative">
                                                              <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
                                                             <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
                                                             <p className="text-xs text-muted-foreground/70 mt-1">
-                                                                {new Date(entry.promptTimestamp).toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit'})}
+                                                                {new Date(entry.promptTimestamp).toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'})}
                                                             </p>
                                                         </div>
                                                     ))}
@@ -194,5 +194,7 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
 
     
