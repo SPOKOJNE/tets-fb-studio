@@ -6,7 +6,7 @@ import {
   Auth, 
   User, 
   onAuthStateChanged, 
-  signInWithRedirect, 
+  signInWithPopup, 
   signOut as firebaseSignOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -51,7 +51,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithRedirect(auth, provider);
+      await signInWithPopup(auth, provider);
+      // onAuthStateChanged will handle the user state update
     } catch (error) {
       console.error("Google sign-in error", error);
       throw error;
@@ -72,6 +73,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signInWithEmail = async (email: string, pass: string) => {
      try {
       const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+      router.push('/dashboard');
       return userCredential.user;
     } catch (error) {
       console.error("Email sign-in error", error);

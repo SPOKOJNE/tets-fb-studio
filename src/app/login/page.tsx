@@ -47,7 +47,7 @@ export default function LoginPage() {
     setIsSigningIn(true);
     try {
       await signInWithEmail(email, password);
-      // onAuthStateChanged in withAuth will handle the redirect
+      // The auth context now handles the redirect
     } catch (error) {
       console.error(error);
       let description = t('login.error');
@@ -70,14 +70,14 @@ export default function LoginPage() {
     setGoogleSigningIn(true);
     try {
         await signInWithGoogle();
-        // The redirect flow is handled by onAuthStateChanged in withAuth
+        // The onAuthStateChanged listener in AuthProvider will handle the redirect
     } catch (error) {
         toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
         setGoogleSigningIn(false);
     }
   }
   
-  if (loading || user) {
+  if (loading) {
      return (
         <div className="flex items-center justify-center min-h-screen bg-secondary">
             <Loader2 className="h-8 w-8 animate-spin" />
