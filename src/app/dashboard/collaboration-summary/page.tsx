@@ -12,7 +12,7 @@ import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer } from 'recharts';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
 import type { Viewport } from "@/components/ui/scroll-area";
 
 
@@ -135,7 +135,7 @@ function CollaborationSummaryPage() {
         });
     });
 
-    Object.values(grouped).forEach(entries => entries.sort((a,b) => a.time.localeCompare(b.time)));
+    Object.values(grouped).forEach(entries => entries.sort((a,b) => b.time.localeCompare(a.time)));
 
     const intervals = new Set<string>();
     collaborationLog.forEach(entry => {
@@ -257,8 +257,9 @@ function CollaborationSummaryPage() {
                                                     <TooltipTrigger asChild>
                                                         <MessageSquareText className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer mt-1" />
                                                     </TooltipTrigger>
-                                                    <TooltipContent className="max-w-md bg-primary/20 border-primary/50 text-foreground">
-                                                        <p className="text-xs">{entry.prompt}</p>
+                                                    <TooltipContent side="right" className="max-w-md bg-tooltip-bg border-primary/30 text-foreground text-xs font-normal">
+                                                        <p>{entry.prompt}</p>
+                                                        <TooltipArrow className="fill-tooltip-bg" width={16} height={8}/>
                                                     </TooltipContent>
                                                 </Tooltip>
                                               </TooltipProvider>
@@ -369,5 +370,7 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
 
     
