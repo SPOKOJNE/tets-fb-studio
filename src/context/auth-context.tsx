@@ -73,7 +73,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signInWithEmail = async (email: string, pass: string) => {
      try {
       const userCredential = await signInWithEmailAndPassword(auth, email, pass);
-      router.push('/dashboard');
       return userCredential.user;
     } catch (error) {
       console.error("Email sign-in error", error);

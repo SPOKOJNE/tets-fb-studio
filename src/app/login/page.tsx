@@ -47,7 +47,7 @@ export default function LoginPage() {
     setIsSigningIn(true);
     try {
       await signInWithEmail(email, password);
-      // The auth context now handles the redirect
+      router.push('/dashboard');
     } catch (error) {
       console.error(error);
       let description = t('login.error');
@@ -70,10 +70,14 @@ export default function LoginPage() {
     setGoogleSigningIn(true);
     try {
         await signInWithGoogle();
-        // The onAuthStateChanged listener in AuthProvider will handle the redirect
+        router.push('/dashboard');
     } catch (error) {
-        toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
-        setGoogleSigningIn(false);
+        console.error("Google sign-in error", error);
+        if (error instanceof FirebaseError && error.code !== 'auth/popup-closed-by-user') {
+          toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
+        }
+    } finally {
+      setGoogleSigningIn(false);
     }
   }
   
