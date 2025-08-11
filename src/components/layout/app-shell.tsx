@@ -21,15 +21,17 @@ import { Header } from "./header";
 import { Home, FileText, Settings, AreaChart } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { usePathname } from 'next/navigation'
+import { useAuth } from "@/context/auth-context";
 
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useLanguage();
   const pathname = usePathname()
+  const { hasPermission } = useAuth();
 
   const menuItems = [
-    { href: "/dashboard", icon: <Home />, label: t('sidebar.dashboard') },
-    { href: "/dashboard/collaboration-summary", icon: <AreaChart />, label: t('sidebar.ai_development_overview') },
+    { href: "/dashboard", icon: <Home />, label: t('sidebar.dashboard'), permission: 'view_dashboard' },
+    { href: "/dashboard/collaboration-summary", icon: <AreaChart />, label: t('sidebar.ai_development_overview'), permission: 'view_ai_development_overview' },
   ]
 
   return (
@@ -43,14 +45,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarContent>
           <SidebarMenu>
             {menuItems.map((item) => (
-               <SidebarMenuItem key={item.href}>
-                <Link href={item.href}>
-                  <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href}>
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
+              hasPermission(item.permission) && (
+                 <SidebarMenuItem key={item.href}>
+                  <Link href={item.href}>
+                    <SidebarMenuButton tooltip={item.label} isActive={pathname === item.href}>
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+              )
             ))}
           </SidebarMenu>
         </SidebarContent>
@@ -69,5 +73,3 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     </SidebarProvider>
   );
 }
-
-    

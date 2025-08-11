@@ -491,6 +491,4 @@ function CollaborationSummaryPage() {
   );
 }
 
-export default withAuth(CollaborationSummaryPage);
-
-    
+export default withAuth(CollaborationSummaryPage, { requiredPermission: 'view_ai_development_overview' });

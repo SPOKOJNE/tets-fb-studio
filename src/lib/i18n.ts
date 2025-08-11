@@ -300,7 +300,17 @@ const en = {
   "register.verification_sent": "A verification email has been sent. Please check your inbox.",
   "register.error": "Registration failed. Please try again.",
   "register.error.email-already-in-use": "This email is already registered.",
-  "register.error.passwords-do-not-match": "Passwords do not match."
+  "register.error.passwords-do-not-match": "Passwords do not match.",
+
+  // Roles and Permissions
+  "roles.admin.name": "Administrator",
+  "roles.admin.description": "Has all permissions in the system.",
+  "roles.user.name": "User",
+  "roles.user.description": "Has basic permissions to manage their own resources.",
+  "permissions.view_dashboard.name": "View Dashboard",
+  "permissions.view_dashboard.description": "Can view the main dashboard.",
+  "permissions.view_ai_development_overview.name": "View AI Development Overview",
+  "permissions.view_ai_development_overview.description": "Can view the AI development overview page."
 
 };
 
@@ -337,7 +347,7 @@ const sk: typeof en = {
   "landing.features.card2_title": "Ušetrite čas a peniaze",
   "landing.features.card2_content": "Zverte opakované úlohy umelej inteligencii. Zozbiera dáta klientov, odpovie im na otázky, naplánuje stretnutia, posunie zložitejšie úlohy na podporu.",
   "landing.features.card3_title": "Automatizujte predaje",
-  "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal vašich návštevníkov nákupným procesom. Ponúkne im produkty a dá im odporúčania na základe vašej znalostnej DB a komunikácie s nimi.",
+  "landing.features.card3_content": "Nechatje AI Chatbota aby sprevádzal vašich návštevníkov nákupným procesom. Ponúkne im produkty a dá im odporúčania na základe vašej znalostnej databázy a komunikácie s nimi.",
   "landing.footer.copyright": "© 2024 AI ChatBuilder. Všetky práva vyhradené.",
 
 
@@ -605,10 +615,18 @@ const sk: typeof en = {
   "register.verification_sent": "Bol odoslaný overovací e-mail. Skontrolujte si prosím svoju doručenú poštu.",
   "register.error": "Registrácia zlyhala. Skúste to prosím znova.",
   "register.error.email-already-in-use": "Tento e-mail je už zaregistrovaný.",
-  "register.error.passwords-do-not-match": "Heslá sa nezhodujú."
+  "register.error.passwords-do-not-match": "Heslá sa nezhodujú.",
+
+  // Roles and Permissions
+  "roles.admin.name": "Administrátor",
+  "roles.admin.description": "Má všetky oprávnenia v systéme.",
+  "roles.user.name": "Používateľ",
+  "roles.user.description": "Má základné oprávnenia na správu vlastných zdrojov.",
+  "permissions.view_dashboard.name": "Zobraziť Dashboard",
+  "permissions.view_dashboard.description": "Môže zobraziť hlavný dashboard.",
+  "permissions.view_ai_development_overview.name": "Zobraziť Prehľad AI vývoja",
+  "permissions.view_ai_development_overview.description": "Môže zobraziť stránku s prehľadom AI vývoja."
 };
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
-
-    
