@@ -222,9 +222,18 @@ export const collaborationLog: LogEntry[] = [
     version: 22,
     versionTimestamp: "2024-08-11T09:40:15Z",
     changedLines: 15,
+  },
+  {
+    prompt: `uveď prosím aj akú priemernú hodinovú sadzbu počítaš. Rob po každom prompte aj aktualizáciu riadkov kódu, počtu súborov, odhadovaného času vývoja aj odhadovanej ceny`,
+    promptTimestamp: "2024-08-11T09:45:00Z",
+    version: 23,
+    versionTimestamp: "2024-08-11T09:45:15Z",
+    changedLines: 2,
   }
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
 export const totalFiles = 80;
 export const totalLinesOfCode = 10250;
+
+    
