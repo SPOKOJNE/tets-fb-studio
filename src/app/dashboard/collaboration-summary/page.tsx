@@ -187,6 +187,17 @@ function CollaborationSummaryPage() {
     return { groupedHours: grouped, hoursChartData: chartData };
   }, [collaborationLog, language, t]);
 
+   const sortedGroupedHours = useMemo(() => {
+    return Object.entries(groupedHours).sort(([dateA], [dateB]) => {
+      const [dayA, monthA, yearA] = dateA.split('.').map(s => s.trim()).map(Number);
+      const [dayB, monthB, yearB] = dateB.split('.').map(s => s.trim()).map(Number);
+      if (isNaN(dayA) || isNaN(dayB)) return 0;
+      const dateObjA = new Date(yearA, monthA - 1, dayA);
+      const dateObjB = new Date(yearB, monthB - 1, dayB);
+      return dateObjB.getTime() - dateObjA.getTime();
+    });
+  }, [groupedHours]);
+
 
   const handleChartMouseMove = (e: any, type: 'prompts' | 'hours') => {
     if (e.activePayload && e.activePayload.length > 0) {
@@ -225,7 +236,7 @@ function CollaborationSummaryPage() {
               <DialogHeader>
                   <DialogTitle>{t("collaboration_summary.stats.hours.title")}</DialogTitle>
               </DialogHeader>
-              <div className="h-64 mt-4 cursor-pointer">
+              <div className="h-32 mt-4 cursor-pointer">
                   <ResponsiveContainer width="100%" height="100%">
                       <LineChart
                           data={hoursChartData}
@@ -249,7 +260,7 @@ function CollaborationSummaryPage() {
               </div>
               <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={hoursScrollViewportRef}>
                   <div className="space-y-6">
-                      {Object.entries(groupedHours).map(([date, entries]) => (
+                      {sortedGroupedHours.map(([date, entries]) => (
                           <div key={date} ref={(el) => (hoursDateRefs.current[date] = el)}>
                               <h3 className="text-lg font-semibold mb-3">{date}</h3>
                               <Card>
@@ -264,11 +275,11 @@ function CollaborationSummaryPage() {
                                     </TableHeader>
                                     <TableBody>
                                         {entries.map((entry, index) => (
-                                          <TableRow key={`${entry.time}-${index}`} className="relative">
-                                              <TableCell className="font-medium">{entry.time}</TableCell>
-                                              <TableCell>{entry.summary}</TableCell>
-                                              <TableCell className="text-right">{entry.changedLines}</TableCell>
-                                              <TableCell className="text-center">
+                                          <TableRow key={`${entry.time}-${index}`} className="relative h-10">
+                                              <TableCell className="font-medium py-2">{entry.time}</TableCell>
+                                              <TableCell className="py-2">{entry.summary}</TableCell>
+                                              <TableCell className="text-right py-2">{entry.changedLines}</TableCell>
+                                              <TableCell className="text-center py-2">
                                                 <TooltipProvider>
                                                     <Tooltip>
                                                         <TooltipTrigger asChild>
