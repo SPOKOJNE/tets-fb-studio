@@ -207,7 +207,7 @@ function CollaborationSummaryPage() {
             </CardTitle>
             <stat.icon className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
-        <CardContent className="flex-1">
+        <CardContent className="flex-1 flex flex-col justify-center">
             <div className="text-2xl font-bold">{stat.value}</div>
             <p className="text-xs text-muted-foreground">
                 {stat.description}
