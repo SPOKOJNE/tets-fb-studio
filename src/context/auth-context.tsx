@@ -20,7 +20,6 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   signInWithGoogle: () => Promise<void>;
-  signInWithApple: () => Promise<void>;
   signUpWithEmail: (email: string, pass: string) => Promise<User | null>;
   signInWithEmail: (email: string, pass: string) => Promise<User | null>;
   signOut: () => Promise<void>;
@@ -30,7 +29,6 @@ export const AuthContext = createContext<AuthContextType>({
   user: null,
   loading: true,
   signInWithGoogle: async () => {},
-  signInWithApple: async () => {},
   signUpWithEmail: async () => null,
   signInWithEmail: async () => null,
   signOut: async () => {},
@@ -66,17 +64,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       throw error;
     }
   };
-  
-  const signInWithApple = async () => {
-    const provider = new OAuthProvider('apple.com');
-    try {
-      await signInWithPopup(auth, provider);
-       // The onAuthStateChanged will handle the redirect
-    } catch (error) {
-      console.error("Apple sign-in error", error);
-      throw error;
-    }
-  };
 
   const signUpWithEmail = async (email: string, pass: string) => {
     try {
@@ -109,7 +96,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
 
-  const value = { user, loading, signInWithGoogle, signInWithApple, signUpWithEmail, signInWithEmail, signOut };
+  const value = { user, loading, signInWithGoogle, signUpWithEmail, signInWithEmail, signOut };
 
   return (
     <AuthContext.Provider value={value}>

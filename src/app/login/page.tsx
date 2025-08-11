@@ -23,20 +23,13 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
     </svg>
 );
 
-const AppleIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <title>Apple</title>
-        <path d="M12.15,2.52a4.47,4.47,0,0,0-3.3,1.7A4.2,4.2,0,0,0,7.75,7.22a8.53,8.53,0,0,0,2.33,6.33,6,6,0,0,0,4.2,2c.18,0,.35,0,.53,0a3.63,3.63,0,0,0,3.23-2.45,1,1,0,0,0-.7-1.33,1,1,0,0,0-1.32.7,1.54,1.54,0,0,1-1.85,1.11c-.35,0-.71,0-1.06-.21a6.39,6.39,0,0,1-3-4.88,14.5,14.5,0,0,1,1.19-5.15,1.88,1.88,0,0,1,3.12.89,1,1,0,0,0,1.33.69,1,1,0,0,0,.68-1.32,4.45,4.45,0,0,0-3.1-2.14ZM15,1.42A2.78,2.78,0,0,0,12.4,4a2.72,2.72,0,0,0,2.58,2.78A2.81,2.81,0,0,0,17.6,4,2.74,2.74,0,0,0,15,1.42Z"/>
-    </svg>
-)
-
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isSocialLoading, setSocialLoading] = useState<"google" | "apple" | null>(null);
+  const [isSocialLoading, setSocialLoading] = useState<"google" | null>(null);
 
-  const { signInWithGoogle, signInWithApple, signInWithEmail } = useAuth();
+  const { signInWithGoogle, signInWithEmail } = useAuth();
   const { t } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
@@ -77,19 +70,6 @@ export default function LoginPage() {
         setSocialLoading(null);
     }
   }
-
-  const handleAppleSignIn = async () => {
-    setSocialLoading('apple');
-    try {
-        await signInWithApple();
-        toast({ title: t('success'), description: t('login.success') });
-    } catch (error) {
-        toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
-    } finally {
-        setSocialLoading(null);
-    }
-  }
-
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-secondary">
@@ -141,10 +121,6 @@ export default function LoginPage() {
             <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={!!isSocialLoading}>
                 {isSocialLoading === 'google' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2 h-4 w-4" />}
               {t('login.sign_in_with_google')}
-            </Button>
-            <Button variant="outline" className="w-full" onClick={handleAppleSignIn} disabled={!!isSocialLoading}>
-                 {isSocialLoading === 'apple' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <AppleIcon className="mr-2 h-4 w-4" />}
-              {t('login.sign_in_with_apple')}
             </Button>
           </div>
         </CardContent>
