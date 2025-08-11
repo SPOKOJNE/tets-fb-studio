@@ -402,6 +402,25 @@ export const collaborationLog: LogEntry[] = [
     promptTimestamp: "2025-08-11T10:45:00Z",
     version: 42,
     versionTimestamp: "2025-08-11T10:45:15Z",
+  },
+  {
+    prompt: "na stránku dashboard sprav tlačidlo \"Inicializuj admina\" ktoré ja kliknem a ono urobí všetko čo si písal vyššie.",
+    activities: [
+      { summary: "Pridanie tlačidla a servisnej funkcie 'initializeAdminUser'.", changedLines: 45, estimatedTimeMinutes: 45 },
+    ],
+    promptTimestamp: "2025-08-11T11:00:00Z",
+    version: 43,
+    versionTimestamp: "2025-08-11T11:00:15Z",
+  },
+  {
+    prompt: "ok ale toto tlačidlo nesmie už nikdy nikto použiť, zmaž ho kompletne z aplikácie",
+    activities: [
+      { summary: "Odstránenie tlačidla 'Inicializuj admina' z dashboardu.", changedLines: 20, estimatedTimeMinutes: 5 },
+      { summary: "Odstránenie servisnej funkcie 'initializeAdminUser'.", changedLines: 25, estimatedTimeMinutes: 5 },
+    ],
+    promptTimestamp: "2025-08-11T11:15:00Z",
+    version: 44,
+    versionTimestamp: "2025-08-11T11:15:15Z",
   }
 ];
 
