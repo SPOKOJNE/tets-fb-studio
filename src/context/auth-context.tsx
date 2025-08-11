@@ -12,6 +12,8 @@ import {
   signInWithEmailAndPassword,
   sendEmailVerification,
   GoogleAuthProvider,
+  signInWithRedirect,
+  getRedirectResult,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -44,6 +46,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(user);
       setLoading(false);
     });
+
+    getRedirectResult(auth)
+      .catch((error) => {
+        console.error("Error getting redirect result", error);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+
     return () => unsubscribe();
   }, []);
 
@@ -51,8 +62,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      // onAuthStateChanged will handle the user state update
+      await signInWithRedirect(auth, provider);
     } catch (error) {
       console.error("Google sign-in error", error);
       throw error;

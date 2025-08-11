@@ -70,12 +70,10 @@ export default function LoginPage() {
     setGoogleSigningIn(true);
     try {
         await signInWithGoogle();
-        router.push('/dashboard');
+        // Redirect will be handled by useEffect
     } catch (error) {
         console.error("Google sign-in error", error);
-        if (error instanceof FirebaseError && error.code !== 'auth/popup-closed-by-user') {
-          toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
-        }
+        toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
     } finally {
       setGoogleSigningIn(false);
     }

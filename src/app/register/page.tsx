@@ -39,11 +39,9 @@ export default function RegisterPage() {
     }
     setIsLoading(true);
     try {
-      const user = await signUpWithEmail(email, password);
-      if (user) {
-        toast({ title: t('success'), description: t('register.verification_sent') });
-        router.push("/login");
-      }
+      await signUpWithEmail(email, password);
+      toast({ title: t('success'), description: t('register.verification_sent') });
+      router.push("/login");
     } catch (error) {
       console.error(error);
       let description = t('register.error');
