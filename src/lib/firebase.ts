@@ -1,18 +1,22 @@
 
-import { initializeApp, getApps, getApp } from "firebase/app";
+import { initializeApp, getApps, getApp, FirebaseOptions } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
-const firebaseConfig = {
-  "projectId": "ai-chatbuilder-dev",
-  "appId": "1:927668963144:web:af2d6a752c48af777f157d",
-  "storageBucket": "ai-chatbuilder-dev.firebasestorage.app",
-  "apiKey": process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  "authDomain": "ai-chatbuilder-dev.firebaseapp.com",
-  "messagingSenderId": "927668963144"
+const firebaseConfig: FirebaseOptions = {
+  projectId: "ai-chatbuilder-dev",
+  appId: "1:927668963144:web:af2d6a752c48af777f157d",
+  storageBucket: "ai-chatbuilder-dev.firebasestorage.app",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  messagingSenderId: "927668963144",
 };
 
+// Dynamically set authDomain based on the current host, only on the client side.
+if (typeof window !== 'undefined') {
+  firebaseConfig.authDomain = window.location.hostname;
+}
+
 // Initialize Firebase
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 
 export { app, auth };
