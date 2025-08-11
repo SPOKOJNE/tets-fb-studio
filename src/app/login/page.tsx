@@ -118,7 +118,7 @@ export default function LoginPage() {
           </form>
           <Separator className="my-6" />
           <div className="grid gap-4">
-            <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={!!isSocialLoading}>
+            <Button variant="outline" className="w-full hover:bg-primary/20" onClick={handleGoogleSignIn} disabled={!!isSocialLoading}>
                 {isSocialLoading === 'google' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2 h-4 w-4" />}
               {t('login.sign_in_with_google')}
             </Button>
