@@ -90,11 +90,18 @@ export const getCollaborationLog = async (): Promise<LogEntry[]> => {
     
     const logEntries: LogEntry[] = snapshot.docs.map(doc => {
         const data = doc.data();
+        // This ensures that even if prompt or activity.summary are simple strings (from older data),
+        // it handles them gracefully.
+        const prompt = typeof data.prompt === 'string' ? { sk: data.prompt } : data.prompt;
+        const activities = (data.activities || []).map((activity: any) => ({
+            ...activity,
+            summary: typeof activity.summary === 'string' ? { sk: activity.summary } : activity.summary,
+        }));
+
         return {
             id: doc.id,
-            prompt: data.prompt,
-            activities: data.activities,
-            // Convert Firestore Timestamps back to ISO strings
+            prompt: prompt,
+            activities: activities,
             promptTimestamp: (data.promptTimestamp as Timestamp).toDate().toISOString(),
             version: data.version,
             versionTimestamp: (data.versionTimestamp as Timestamp).toDate().toISOString(),
@@ -118,11 +125,13 @@ export const migrateCollaborationLogToFirestore = async () => {
     
     const activitiesWithI18n = entry.activities.map(activity => ({
       ...activity,
-      summary: { sk: activity.summary } // Default to Slovak
+      summary: typeof activity.summary === 'string' ? { sk: activity.summary } : activity.summary,
     }));
 
+    const promptWithI18n = typeof entry.prompt === 'string' ? { sk: entry.prompt } : entry.prompt;
+
     const dataToSet = {
-      prompt: { sk: entry.prompt }, // Default to Slovak
+      prompt: promptWithI18n,
       activities: activitiesWithI18n,
       promptTimestamp: new Date(entry.promptTimestamp),
       version: entry.version,
