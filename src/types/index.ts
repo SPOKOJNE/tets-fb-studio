@@ -20,3 +20,21 @@ export type UserProfile = {
     roleIds: string[];
     permissions: string[];
 };
+
+// Types for Collaboration Log
+export type Activity = {
+  summary: string | { [key: string]: string }; // For i18n
+  changedLines: number;
+  estimatedTimeMinutes: number;
+};
+
+export type LogEntry = {
+  id: string; // Document ID from Firestore
+  prompt: string | { [key: string]: string }; // For i18n
+  activities: Activity[];
+  promptTimestamp: string; // ISO String
+  version: number;
+  versionTimestamp: string; // ISO String
+};
+
+    

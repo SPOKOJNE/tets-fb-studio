@@ -1,12 +1,13 @@
 
 "use client";
 
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useState, useEffect }
+from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer, GitCommitHorizontal } from "lucide-react";
-import { collaborationLog, LogEntry, Activity } from "@/data/collaboration-log";
+import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer, GitCommitHorizontal, Loader2 } from "lucide-react";
+import { LogEntry, Activity } from "@/types";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -18,6 +19,7 @@ import { TranslationKey } from "@/lib/i18n";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { TooltipProps } from 'recharts';
 import { NameType, ValueType } from 'recharts/types/component/DefaultTooltipContent';
+import { getCollaborationLog } from "@/services/firestore";
 
 
 type GroupedLog = {
@@ -63,7 +65,20 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameT
 
 function CollaborationSummaryPage() {
   const { t, language } = useLanguage();
-  const metrics = calculateCollaborationMetrics(collaborationLog);
+  const [collaborationLog, setCollaborationLog] = useState<LogEntry[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchLog = async () => {
+      setIsLoading(true);
+      const log = await getCollaborationLog();
+      setCollaborationLog(log);
+      setIsLoading(false);
+    }
+    fetchLog();
+  }, []);
+
+  const metrics = useMemo(() => calculateCollaborationMetrics(collaborationLog), [collaborationLog]);
   
   const promptsScrollViewportRef = useRef<Viewport>(null);
   const dateRefs = useRef<Record<string, HTMLDivElement | null>>({});
@@ -89,6 +104,11 @@ function CollaborationSummaryPage() {
     const hours = Math.floor(minutes / 60);
     const mins = minutes % 60;
     return `${hours}h ${mins}m`;
+  }
+  
+  const getLocalizedText = (text: string | { [key: string]: string }) => {
+    if (typeof text === 'string') return text;
+    return text[language] || text['sk'];
   }
 
   const stats = [
@@ -138,7 +158,7 @@ function CollaborationSummaryPage() {
     },
   ];
 
-  const sortedLog = [...collaborationLog].sort((a, b) => new Date(b.promptTimestamp).getTime() - new Date(a.promptTimestamp).getTime());
+  const sortedLog = useMemo(() => [...collaborationLog].sort((a, b) => new Date(b.promptTimestamp).getTime() - new Date(a.promptTimestamp).getTime()), [collaborationLog]);
 
   const groupedPrompts = useMemo(() => sortedLog.reduce((acc: GroupedLog, entry) => {
     const date = getLocaleDateString(new Date(entry.promptTimestamp));
@@ -177,8 +197,9 @@ function CollaborationSummaryPage() {
         entry.activities.forEach(activity => {
              grouped[date].push({
                 ...activity,
+                summary: getLocalizedText(activity.summary),
                 time: getLocaleTimeString(dateObj),
-                prompt: entry.prompt,
+                prompt: getLocalizedText(entry.prompt),
             });
         })
     });
@@ -415,7 +436,7 @@ function CollaborationSummaryPage() {
                                 {entries.map(entry => (
                                     <div key={entry.version} className="relative">
                                          <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
-                                        <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
+                                        <p className="text-sm text-muted-foreground leading-relaxed">{getLocalizedText(entry.prompt)}</p>
                                         <p className="text-xs text-muted-foreground/70 mt-1">
                                             {getLocaleTimeString(new Date(entry.promptTimestamp))}
                                         </p>
@@ -438,6 +459,16 @@ function CollaborationSummaryPage() {
         return <div key={index}>{renderHoursDialog(stat)}</div>;
     }
     return <StatCard key={index} stat={stat} />;
+  }
+  
+  if (isLoading) {
+    return (
+        <AppShell>
+            <div className="flex-1 p-4 md:p-8 space-y-8 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        </AppShell>
+    )
   }
 
   return (
@@ -492,3 +523,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage, { requiredPermission: 'view_ai_development_overview' });
+
+    

@@ -1,9 +1,10 @@
 
 import { db } from '@/lib/firebase';
-import { collection, doc, getDoc, getDocs, setDoc, writeBatch } from 'firebase/firestore';
-import type { UserProfile, Role } from '@/types';
-import { rolesConfig, userRoleAssignments } from '@/config/roles';
-import type { User } from 'firebase/auth';
+import { collection, doc, getDoc, getDocs, setDoc, writeBatch, query, orderBy, Timestamp } from 'firebase/firestore';
+import type { UserProfile, Role, LogEntry, Activity } from '@/types';
+import { rolesConfig } from '@/config/roles';
+import { collaborationLog as staticCollaborationLog } from '@/data/collaboration-log';
+
 
 /**
  * Fetches all roles from the Firestore 'roles' collection.
@@ -72,3 +73,67 @@ export const getUserProfile = async (uid: string): Promise<UserProfile> => {
 
     return profile;
 };
+
+/**
+ * Fetches the collaboration log from Firestore.
+ * @returns A promise that resolves to an array of LogEntry objects.
+ */
+export const getCollaborationLog = async (): Promise<LogEntry[]> => {
+    const logCollection = collection(db, 'collaboration-log');
+    const q = query(logCollection, orderBy('version', 'desc'));
+    const snapshot = await getDocs(q);
+    
+    if (snapshot.empty) {
+        console.warn("Collaboration log is empty in Firestore.");
+        return [];
+    }
+    
+    const logEntries: LogEntry[] = snapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+            id: doc.id,
+            prompt: data.prompt,
+            activities: data.activities,
+            // Convert Firestore Timestamps back to ISO strings
+            promptTimestamp: (data.promptTimestamp as Timestamp).toDate().toISOString(),
+            version: data.version,
+            versionTimestamp: (data.versionTimestamp as Timestamp).toDate().toISOString(),
+        } as LogEntry;
+    });
+
+    return logEntries;
+};
+
+
+/**
+ * Migrates the static collaboration log from the local file to Firestore.
+ * This is a one-time operation.
+ */
+export const migrateCollaborationLogToFirestore = async () => {
+  const batch = writeBatch(db);
+  const logCollection = collection(db, 'collaboration-log');
+
+  staticCollaborationLog.forEach(entry => {
+    const docRef = doc(logCollection, `v${entry.version}`);
+    
+    const activitiesWithI18n = entry.activities.map(activity => ({
+      ...activity,
+      summary: { sk: activity.summary } // Default to Slovak
+    }));
+
+    const dataToSet = {
+      prompt: { sk: entry.prompt }, // Default to Slovak
+      activities: activitiesWithI18n,
+      promptTimestamp: new Date(entry.promptTimestamp),
+      version: entry.version,
+      versionTimestamp: new Date(entry.versionTimestamp)
+    };
+    
+    batch.set(docRef, dataToSet);
+  });
+
+  await batch.commit();
+  console.log('Collaboration log migration completed successfully.');
+};
+
+    
