@@ -51,6 +51,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
+    // Set custom parameters to ensure the correct redirect URI is used.
+    provider.setCustomParameters({
+      'redirect_uri': `https://${window.location.hostname}/__/auth/handler`
+    });
     try {
       await signInWithPopup(auth, provider);
       // onAuthStateChanged will handle the user state update.
