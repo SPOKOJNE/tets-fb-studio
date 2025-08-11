@@ -6,7 +6,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
 import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer, GitCommitHorizontal } from "lucide-react";
-import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry, Activity } from "@/data/collaboration-log";
+import { collaborationLog, LogEntry, Activity } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -53,6 +53,13 @@ function CollaborationSummaryPage() {
       minute: '2-digit',
       timeZone: 'Europe/Bratislava'
   });
+  
+  const formatEstimatedTime = (minutes: number) => {
+    if (minutes < 60) return `${minutes} min`;
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return `${hours}h ${mins}m`;
+  }
 
   const stats = [
     {
@@ -73,28 +80,28 @@ function CollaborationSummaryPage() {
     },
     {
       title: t("collaboration_summary.stats.files.title"),
-      value: totalFiles.toString(),
+      value: metrics.totalFiles.toString(),
       description: t("collaboration_summary.stats.files.description"),
       icon: File,
       group: 'ai'
     },
      {
       title: t("collaboration_summary.stats.lines.title"),
-      value: totalLinesOfCode.toLocaleString('sk-SK'),
+      value: metrics.totalChangedLines.toLocaleString('sk-SK'),
       description: t("collaboration_summary.stats.lines.description"),
       icon: Code,
       group: 'ai'
     },
     {
       title: t("collaboration_summary.stats.dev_days.title"),
-      value: "10-15 dní",
+      value: `${metrics.estimatedDevDays.min}-${metrics.estimatedDevDays.max} dní`,
       description: t("collaboration_summary.stats.dev_days.description"),
       icon: User,
       group: 'manual'
     },
     {
       title: t("collaboration_summary.stats.cost.title"),
-      value: "4 000€ - 7 500€",
+      value: `${metrics.estimatedCost.min.toLocaleString('sk-SK')}€ - ${metrics.estimatedCost.max.toLocaleString('sk-SK')}€`,
       description: t("collaboration_summary.stats.cost.description"),
       icon: DollarSign,
       group: 'manual'
@@ -270,6 +277,7 @@ function CollaborationSummaryPage() {
                                             <TableHead className="w-[100px] h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.time')}</TableHead>
                                             <TableHead className="h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.activity')}</TableHead>
                                             <TableHead className="w-[150px] text-right h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.changed_lines')}</TableHead>
+                                            <TableHead className="w-[150px] text-right h-6 py-1 text-xs">Odhad. čas</TableHead>
                                             <TableHead className="w-[100px] text-center h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.prompt')}</TableHead>
                                         </TableRow>
                                     </TableHeader>
@@ -279,6 +287,7 @@ function CollaborationSummaryPage() {
                                               <TableCell className="font-medium py-1 text-xs">{entry.time}</TableCell>
                                               <TableCell className="py-1 text-xs">{entry.summary}</TableCell>
                                               <TableCell className="text-right py-1 text-xs">{entry.changedLines}</TableCell>
+                                               <TableCell className="text-right py-1 text-xs">{formatEstimatedTime(entry.estimatedTimeMinutes)}</TableCell>
                                               <TableCell className="text-center py-1 text-xs">
                                                 <TooltipProvider>
                                                     <Tooltip>
@@ -423,5 +432,3 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
-
-    
