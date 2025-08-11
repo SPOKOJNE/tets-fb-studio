@@ -3,7 +3,6 @@ import { db } from '@/lib/firebase';
 import { collection, doc, getDoc, getDocs, setDoc, writeBatch, query, orderBy, Timestamp } from 'firebase/firestore';
 import type { UserProfile, Role, LogEntry, Activity } from '@/types';
 import { rolesConfig } from '@/config/roles';
-import { collaborationLog as staticCollaborationLog } from '@/data/collaboration-log';
 
 
 /**
@@ -110,39 +109,3 @@ export const getCollaborationLog = async (): Promise<LogEntry[]> => {
 
     return logEntries;
 };
-
-
-/**
- * Migrates the static collaboration log from the local file to Firestore.
- * This is a one-time operation.
- */
-export const migrateCollaborationLogToFirestore = async () => {
-  const batch = writeBatch(db);
-  const logCollection = collection(db, 'collaboration-log');
-
-  staticCollaborationLog.forEach(entry => {
-    const docRef = doc(logCollection, `v${entry.version}`);
-    
-    const activitiesWithI18n = entry.activities.map(activity => ({
-      ...activity,
-      summary: typeof activity.summary === 'string' ? { sk: activity.summary } : activity.summary,
-    }));
-
-    const promptWithI18n = typeof entry.prompt === 'string' ? { sk: entry.prompt } : entry.prompt;
-
-    const dataToSet = {
-      prompt: promptWithI18n,
-      activities: activitiesWithI18n,
-      promptTimestamp: new Date(entry.promptTimestamp),
-      version: entry.version,
-      versionTimestamp: new Date(entry.versionTimestamp)
-    };
-    
-    batch.set(docRef, dataToSet);
-  });
-
-  await batch.commit();
-  console.log('Collaboration log migration completed successfully.');
-};
-
-    
