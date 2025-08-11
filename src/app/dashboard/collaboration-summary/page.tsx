@@ -1,17 +1,18 @@
 
 "use client";
 
+import { useRef } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart as BarChartIcon, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
+import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
 import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import type { Viewport } from "@/components/ui/scroll-area";
 
 
 type GroupedLog = {
@@ -21,6 +22,9 @@ type GroupedLog = {
 function CollaborationSummaryPage() {
   const { t, language } = useLanguage();
   const metrics = calculateCollaborationMetrics(collaborationLog);
+  const scrollViewportRef = useRef<Viewport>(null);
+  const dateRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
 
   const stats = [
     {
@@ -90,6 +94,16 @@ function CollaborationSummaryPage() {
     }))
     .reverse();
 
+  const handleChartMouseMove = (e: any) => {
+    if (e.activePayload && e.activePayload.length > 0) {
+      const date = e.activePayload[0].payload.date;
+      const element = dateRefs.current[date];
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
 
   const StatCard = ({ stat }: { stat: typeof stats[0] }) => (
      <Card className={cn(stat.isDialogTrigger && "cursor-pointer hover:bg-muted/50 transition-colors")}>
@@ -131,9 +145,13 @@ function CollaborationSummaryPage() {
                                 <DialogHeader>
                                     <DialogTitle>{t('collaboration_summary.prompts_history.title')}</DialogTitle>
                                 </DialogHeader>
-                                <div className="h-64 mt-4">
+                                <div className="h-64 mt-4 cursor-pointer">
                                      <ResponsiveContainer width="100%" height="100%">
-                                        <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                        <LineChart 
+                                          data={chartData} 
+                                          margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                                          onMouseMove={handleChartMouseMove}
+                                          >
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                                             <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                                             <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
@@ -145,15 +163,15 @@ function CollaborationSummaryPage() {
                                                     borderRadius: 'var(--radius)',
                                                 }}
                                             />
-                                            <Line type="monotone" dataKey={t('collaboration_summary.prompts_history.chart_label')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 6 }} />
+                                            <Line type="monotone" dataKey={t('collaboration_summary.prompts_history.chart_label')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
                                         </LineChart>
                                     </ResponsiveContainer>
                                 </div>
-                                <ScrollArea className="flex-1 pr-6 -mr-6 mt-6">
+                                <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={scrollViewportRef}>
                                     <div className="space-y-6">
                                         {Object.entries(groupedLog).map(([date, entries]) => (
-                                            <div key={date}>
-                                                <h3 className="text-lg font-semibold mb-3">{date}</h3>
+                                            <div key={date} ref={(el) => (dateRefs.current[date] = el)}>
+                                                <h3 className="text-lg font-semibold mb-3 sticky top-0 bg-background/95 py-2">{date}</h3>
                                                 <div className="space-y-4 ml-2 border-l pl-6">
                                                     {entries.map(entry => (
                                                         <div key={entry.version} className="relative">
@@ -194,7 +212,3 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
-
-    
-
-    

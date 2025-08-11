@@ -1,3 +1,4 @@
+
 export type LogEntry = {
   prompt: string;
   promptTimestamp: string;
@@ -194,6 +195,13 @@ export const collaborationLog: LogEntry[] = [
     version: 19,
     versionTimestamp: "2024-08-11T09:25:10Z",
     changedLines: 53,
+  },
+  {
+    prompt: "nech je grah \"draggable\". teda môžem ťahať guličku z jedného dňa na druhý a ako to robím scroluje sa mi aj text s promptami na začiatok daného dňa.",
+    promptTimestamp: "2024-08-11T09:30:00Z",
+    version: 20,
+    versionTimestamp: "2024-08-11T09:30:20Z",
+    changedLines: 35,
   }
 ];
 
