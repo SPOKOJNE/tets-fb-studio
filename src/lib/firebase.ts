@@ -5,16 +5,12 @@ import { getAuth } from "firebase/auth";
 // Base Firebase configuration from your project settings
 const firebaseConfig: FirebaseOptions = {
     "apiKey": "AIzaSyBvysMMbUpnOtYAdRTfWaOeyuKRvJqs4-4",
+    "authDomain": "ai-chatbuilder-dev.firebaseapp.com",
     "projectId": "ai-chatbuilder-dev",
-    "appId": "1:927668963144:web:af2d6a752c48af777f157d",
     "storageBucket": "ai-chatbuilder-dev.appspot.com",
-    "messagingSenderId": "927668963144"
+    "messagingSenderId": "927668963144",
+    "appId": "1:927668963144:web:af2d6a752c48af777f157d"
 };
-
-// Dynamically set authDomain only on the client-side to ensure correct redirect URIs.
-if (typeof window !== 'undefined') {
-  firebaseConfig.authDomain = window.location.hostname;
-}
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
