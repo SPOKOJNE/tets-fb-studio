@@ -255,7 +255,7 @@ const en = {
   "collaboration_summary.stats.dev_days.title": "Estimated Dev Time",
   "collaboration_summary.stats.dev_days.description": "Time for a single developer without AI assistance.",
   "collaboration_summary.stats.cost.title": "Estimated Cost",
-  "collaboration_summary.stats.cost.description": "Calculated from dev days and an average hourly rate.",
+  "collaboration_summary.stats.cost.description": "Calculated from dev days and an average daily rate.",
   "collaboration_summary.conclusion.title": "Conclusion",
   "collaboration_summary.conclusion.p1": "These numbers illustrate how significantly AI-assisted development can accelerate and streamline the entire process. What would have taken weeks of manual coding, we accomplished in a fraction of the time.",
   "collaboration_summary.conclusion.p2": "This rapid, iterative approach allows for greater flexibility, faster time-to-market, and a significant reduction in development costs.",
@@ -548,7 +548,7 @@ const sk: typeof en = {
   "collaboration_summary.stats.dev_days.title": "Odhadovaný čas vývoja",
   "collaboration_summary.stats.dev_days.description": "Čas pre jedného programátora bez asistencie AI.",
   "collaboration_summary.stats.cost.title": "Odhadovaná cena",
-  "collaboration_summary.stats.cost.description": "Vypočítané z odhadovaných dní a priemernej hodinovej sadzby (cca 50€/hod).",
+  "collaboration_summary.stats.cost.description": "Vypočítané z odhadovaných dní a priemernej dennej sadzby (cca 400-500€).",
   "collaboration_summary.conclusion.title": "Záver",
   "collaboration_summary.conclusion.p1": "Tieto čísla ukazujú, ako výrazne dokáže AI-asistovaný vývoj urýchliť a zefektívniť celý proces. To, čo by trvalo týždne manuálneho kódovania, sme dosiahli za zlomok času.",
   "collaboration_summary.conclusion.p2": "Tento rýchly, iteratívny prístup umožňuje väčšiu flexibilitu, rýchlejšie uvedenie na trh a výrazné zníženie nákladov na vývoj.",
@@ -586,9 +586,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
-
-    
-
-    
 
     

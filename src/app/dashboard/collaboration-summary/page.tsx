@@ -66,7 +66,7 @@ function CollaborationSummaryPage() {
     },
     {
       title: t("collaboration_summary.stats.cost.title"),
-      value: "3 500€ - 7 500€",
+      value: "4 000€ - 7 500€",
       description: t("collaboration_summary.stats.cost.description"),
       icon: DollarSign,
     },
@@ -92,7 +92,11 @@ function CollaborationSummaryPage() {
       date: date,
       [t('collaboration_summary.prompts_history.chart_label')]: entries.length,
     }))
-    .reverse();
+    .sort((a, b) => {
+        const [dayA, monthA, yearA] = a.date.split('.').map(Number);
+        const [dayB, monthB, yearB] = b.date.split('.').map(Number);
+        return new Date(yearA, monthA - 1, dayA).getTime() - new Date(yearB, monthB - 1, dayB).getTime();
+    });
 
   const handleChartMouseMove = (e: any) => {
     if (e.activePayload && e.activePayload.length > 0) {
@@ -212,3 +216,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
