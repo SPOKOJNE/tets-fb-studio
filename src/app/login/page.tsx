@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -34,20 +34,13 @@ export default function LoginPage() {
   const { t } = useLanguage();
   const { toast } = useToast();
   const router = useRouter();
-  
-  useEffect(() => {
-    if (!loading && user) {
-      router.push('/dashboard');
-    }
-  }, [user, loading, router]);
-
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSigningIn(true);
     try {
       await signInWithEmail(email, password);
-      // Redirection is handled by the useEffect above
+      router.push('/dashboard');
     } catch (error) {
       console.error(error);
       let description = t('login.error');
@@ -70,10 +63,10 @@ export default function LoginPage() {
     setGoogleSigningIn(true);
     try {
         await signInWithGoogle();
-        // Redirect will be handled by useEffect
+        router.push('/dashboard');
     } catch (error) {
         if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
-            // Don't show toast if user intentionally closed popup.
+            // User intentionally closed popup, do not show an error.
         } else {
             console.error("Google sign-in error", error);
             toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
@@ -83,7 +76,10 @@ export default function LoginPage() {
     }
   }
   
-  if (loading || (!loading && user)) {
+  // This is a protected route, so if we are loading or have a user,
+  // the withAuth HOC will handle showing a loader or the dashboard.
+  // We only render the login form if there's no user and we are not loading.
+  if (loading || user) {
      return (
         <div className="flex items-center justify-center min-h-screen bg-secondary">
             <Loader2 className="h-8 w-8 animate-spin" />

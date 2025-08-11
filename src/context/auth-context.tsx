@@ -53,7 +53,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
-      // onAuthStateChanged will handle the user state and redirection via withAuth
+      // onAuthStateChanged will handle the user state update.
+      // Redirection will happen in the component that calls this.
     } catch (error) {
       console.error("Google sign-in error", error);
       throw error;
