@@ -5,9 +5,10 @@ import { getAuth } from "firebase/auth";
 const firebaseConfig: FirebaseOptions = {
   projectId: "ai-chatbuilder-dev",
   appId: "1:927668963144:web:af2d6a752c48af777f157d",
-  storageBucket: "ai-chatbuilder-dev.firebasestorage.app",
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  storageBucket: "ai-chatbuilder-dev.appspot.com",
+  apiKey: "YOUR_API_KEY_HERE",
   messagingSenderId: "927668963144",
+  authDomain: "ai-chatbuilder-dev.firebaseapp.com",
 };
 
 // Dynamically set authDomain based on the current host, only on the client side.
