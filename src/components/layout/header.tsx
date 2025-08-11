@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -9,7 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useLanguage } from "@/hooks/use-language";
-import { Globe, LogOut, User } from "lucide-react";
+import { Globe, LogOut, User, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import {
   DropdownMenu,
@@ -21,6 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "../ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from "next/link";
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
@@ -59,6 +61,12 @@ export function Header() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+                 <DropdownMenuItem asChild className="focus:bg-primary/20 focus:text-foreground">
+                  <Link href="/dashboard">
+                     <LayoutDashboard className="mr-2 h-4 w-4" />
+                    {t("sidebar.dashboard")}
+                  </Link>
+                </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={signOut} className="focus:bg-primary/20 focus:text-foreground">
                   <LogOut className="mr-2 h-4 w-4" />

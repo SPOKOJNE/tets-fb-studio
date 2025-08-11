@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Zap, Clock, Globe, User, LogOut } from "lucide-react";
+import { Zap, Clock, Globe, User, LogOut, LayoutDashboard } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import {
   Select,
@@ -67,8 +67,11 @@ export default function LandingPage() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+                <DropdownMenuItem asChild className="focus:bg-primary/20 focus:text-foreground">
+                  <Link href="/dashboard">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    {t("sidebar.dashboard")}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={signOut} className="focus:bg-primary/20 focus:text-foreground">
@@ -94,9 +97,15 @@ export default function LandingPage() {
               {t("landing.hero.subtitle")}
             </p>
             <div className="mt-8">
-              <Button size="lg" asChild>
-                <Link href="/dashboard">{t("landing.hero.cta_button")}</Link>
-              </Button>
+               {user ? (
+                 <Button size="lg" asChild>
+                    <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+                 </Button>
+                ) : (
+                 <Button size="lg" asChild>
+                    <Link href="/login">{t("landing.hero.cta_button")}</Link>
+                 </Button>
+                )}
             </div>
           </div>
         </section>

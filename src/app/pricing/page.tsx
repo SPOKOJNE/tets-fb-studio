@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { Check, Bot, Globe, Zap, X, Info, Settings2, User, LogOut } from "lucide-react";
+import { Check, Bot, Globe, Zap, X, Info, Settings2, User, LogOut, LayoutDashboard } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import { pricingConfig, PricingPlan, pricingFeatures, featureDisplayConfig, SubFeature } from "@/config/pricing";
 import {
@@ -136,8 +136,11 @@ export default function PricingPage() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
-                <DropdownMenuItem asChild>
-                  <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+                <DropdownMenuItem asChild className="focus:bg-primary/20 focus:text-foreground">
+                  <Link href="/dashboard">
+                    <LayoutDashboard className="mr-2 h-4 w-4" />
+                    {t("sidebar.dashboard")}
+                  </Link>
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={signOut} className="focus:bg-primary/20 focus:text-foreground">
