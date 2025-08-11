@@ -240,6 +240,7 @@ const en = {
   // Collaboration Summary
   "collaboration_summary.title": "Collaboration Summary",
   "collaboration_summary.subtitle": "Metrics and estimates from our joint development.",
+  "collaboration_summary.prompts_history.title": "Prompt History",
   "collaboration_summary.stats.hours.title": "Development Time",
   "collaboration_summary.stats.hours.description": "Total active development time.",
   "collaboration_summary.stats.prompts.title": "Your Prompts",
@@ -531,6 +532,7 @@ const sk: typeof en = {
   // Collaboration Summary
   "collaboration_summary.title": "Súhrn spolupráce",
   "collaboration_summary.subtitle": "Metriky a odhady z nášho spoločného vývoja.",
+  "collaboration_summary.prompts_history.title": "História promptov",
   "collaboration_summary.stats.hours.title": "Čas vývoja",
   "collaboration_summary.stats.hours.description": "Celkový aktívny čas vývoja.",
   "collaboration_summary.stats.prompts.title": "Vaše prompty",
@@ -582,3 +584,5 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
+
+    

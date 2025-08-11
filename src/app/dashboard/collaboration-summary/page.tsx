@@ -1,12 +1,20 @@
+
 "use client";
 
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
 import { BarChart, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
-import { collaborationLog, totalFiles, totalLinesOfCode } from "@/data/collaboration-log";
-import { calculateCollaborationMetrics } from "@/lib/utils";
+import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
+import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+
+type GroupedLog = {
+  [date: string]: LogEntry[];
+};
 
 function CollaborationSummaryPage() {
   const { t } = useLanguage();
@@ -24,6 +32,7 @@ function CollaborationSummaryPage() {
       value: metrics.totalPrompts.toString(),
       description: t("collaboration_summary.stats.prompts.description"),
       icon: FileText,
+      isDialogTrigger: true,
     },
     {
       title: t("collaboration_summary.stats.versions.title"),
@@ -57,6 +66,38 @@ function CollaborationSummaryPage() {
     },
   ];
 
+  const sortedLog = [...collaborationLog].sort((a, b) => new Date(b.promptTimestamp).getTime() - new Date(a.promptTimestamp).getTime());
+
+  const groupedLog = sortedLog.reduce((acc: GroupedLog, entry) => {
+    const date = new Date(entry.promptTimestamp).toLocaleDateString('sk-SK', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+    if (!acc[date]) {
+      acc[date] = [];
+    }
+    acc[date].push(entry);
+    return acc;
+  }, {});
+
+  const StatCard = ({ stat }: { stat: typeof stats[0] }) => (
+     <Card className={cn(stat.isDialogTrigger && "cursor-pointer hover:bg-muted/50 transition-colors")}>
+        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+                {stat.title}
+            </CardTitle>
+            <stat.icon className="h-4 w-4 text-muted-foreground" />
+        </CardHeader>
+        <CardContent>
+            <div className="text-2xl font-bold">{stat.value}</div>
+            <p className="text-xs text-muted-foreground">
+                {stat.description}
+            </p>
+        </CardContent>
+    </Card>
+  )
+
   return (
     <AppShell>
       <div className="flex-1 p-4 md:p-8 space-y-8">
@@ -69,22 +110,43 @@ function CollaborationSummaryPage() {
           </div>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {stats.map((stat, index) => (
-            <Card key={index}>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">
-                    {stat.title}
-                </CardTitle>
-                <stat.icon className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                <div className="text-2xl font-bold">{stat.value}</div>
-                <p className="text-xs text-muted-foreground">
-                    {stat.description}
-                </p>
-                </CardContent>
-            </Card>
-            ))}
+            {stats.map((stat, index) => {
+                if (stat.isDialogTrigger) {
+                    return (
+                        <Dialog key={index}>
+                            <DialogTrigger asChild>
+                                <div><StatCard stat={stat} /></div>
+                            </DialogTrigger>
+                            <DialogContent className="max-w-3xl h-[80vh] flex flex-col">
+                                <DialogHeader>
+                                    <DialogTitle>{t('collaboration_summary.prompts_history.title')}</DialogTitle>
+                                </DialogHeader>
+                                <ScrollArea className="flex-1 pr-6 -mr-6">
+                                    <div className="space-y-6">
+                                        {Object.entries(groupedLog).map(([date, entries]) => (
+                                            <div key={date}>
+                                                <h3 className="text-lg font-semibold mb-3 sticky top-0 bg-background/95 py-2 backdrop-blur-sm">{date}</h3>
+                                                <div className="space-y-4 ml-2 border-l pl-6">
+                                                    {entries.map(entry => (
+                                                        <div key={entry.version} className="relative">
+                                                             <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
+                                                            <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
+                                                            <p className="text-xs text-muted-foreground/70 mt-1">
+                                                                {new Date(entry.promptTimestamp).toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit'})}
+                                                            </p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </ScrollArea>
+                            </DialogContent>
+                        </Dialog>
+                    )
+                }
+                return <StatCard key={index} stat={stat} />;
+            })}
         </div>
         <Card>
             <CardHeader>
@@ -104,3 +166,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
