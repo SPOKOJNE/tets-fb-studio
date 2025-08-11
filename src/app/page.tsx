@@ -1,9 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Check, Bot, Zap, Clock, Package, FileInput, Cog, Code, Globe } from "lucide-react";
+import { Zap, Clock, Globe } from "lucide-react";
 import { useLanguage } from "@/hooks/use-language";
 import {
   Select,
@@ -13,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useAuth } from "@/context/auth-context";
+import { ChatBuilderLogo } from "@/components/icons";
 
 export default function LandingPage() {
   const { t, language, setLanguage } = useLanguage();
@@ -22,10 +24,10 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen">
       <header className="w-full px-4 md:px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Bot className="w-8 h-8 text-primary" />
+          <Link href="/" className="flex items-center gap-2">
+            <ChatBuilderLogo className="w-8 h-8 text-primary" />
             <h1 className="text-xl font-bold">{t("landing.header.title")}</h1>
-          </div>
+          </Link>
           <Button variant="link" asChild>
             <Link href="/pricing">{t("pricing")}</Link>
           </Button>
@@ -137,7 +139,7 @@ export default function LandingPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <Bot className="w-6 h-6 text-primary" />
+                     <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
                     {t("landing.features.card2_title")}
                   </CardTitle>
                 </CardHeader>
