@@ -37,10 +37,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader className="p-4">
-          <div className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
              <ChatBuilderLogo className="w-8 h-8 text-primary" />
             <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">AI ChatBuilder</span>
-          </div>
+          </Link>
         </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
