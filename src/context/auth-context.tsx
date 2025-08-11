@@ -5,7 +5,7 @@ import {
   Auth, 
   User, 
   onAuthStateChanged, 
-  signInWithPopup, 
+  signInWithRedirect, 
   signOut as firebaseSignOut,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -57,8 +57,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
     try {
-      await signInWithPopup(auth, provider);
-      // The onAuthStateChanged will handle the redirect
+      await signInWithRedirect(auth, provider);
+      // The onAuthStateChanged will handle the user state after redirect.
     } catch (error) {
       console.error("Google sign-in error", error);
       throw error;
