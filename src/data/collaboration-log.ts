@@ -233,6 +233,13 @@ export const collaborationLog: LogEntry[] = [
     version: 26,
     versionTimestamp: "2025-08-11T10:00:15Z",
     changedLines: 1,
+  },
+  {
+    prompt: 'na stránke "Súhrn spolupráce" nech má dlaždica "Vaše prompty" zelený rámik na mouse hover aby bolo jasné, že je klikateľná. Podobne aj dlaždica "Čas vývoja". Po kliknutí na dlaždicu "Čas vývoja" zobraz podobné okno s grafom ako je pre "Vaše prompty". V danom okne má byť v detaile vidieť, koľko hodín vývoja (po 15 min odstupňovaní) bolo v danom dni.',
+    promptTimestamp: "2025-08-11T10:05:00Z",
+    version: 27,
+    versionTimestamp: "2025-08-11T10:05:15Z",
+    changedLines: 150,
   }
 ];
 

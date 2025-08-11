@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useRef, useMemo } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
@@ -19,12 +19,25 @@ type GroupedLog = {
   [date: string]: LogEntry[];
 };
 
+type GroupedTime = {
+    [date: string]: string[];
+}
+
 function CollaborationSummaryPage() {
   const { t, language } = useLanguage();
   const metrics = calculateCollaborationMetrics(collaborationLog);
-  const scrollViewportRef = useRef<Viewport>(null);
+  
+  const promptsScrollViewportRef = useRef<Viewport>(null);
   const dateRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
+  const hoursScrollViewportRef = useRef<Viewport>(null);
+  const hoursDateRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  const getLocaleDateString = (date: Date) => date.toLocaleDateString(language === 'en' ? 'en-GB' : 'sk-SK', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+  });
 
   const stats = [
     {
@@ -32,13 +45,14 @@ function CollaborationSummaryPage() {
       value: `${metrics.totalHours.toFixed(2)}h`,
       description: t("collaboration_summary.stats.hours.description"),
       icon: CalendarClock,
+      isHoursDialogTrigger: true,
     },
     {
       title: t("collaboration_summary.stats.prompts.title"),
       value: metrics.totalPrompts.toString(),
       description: t("collaboration_summary.stats.prompts.description"),
       icon: FileText,
-      isDialogTrigger: true,
+      isPromptsDialogTrigger: true,
     },
     {
       title: t("collaboration_summary.stats.versions.title"),
@@ -74,20 +88,16 @@ function CollaborationSummaryPage() {
 
   const sortedLog = [...collaborationLog].sort((a, b) => new Date(b.promptTimestamp).getTime() - new Date(a.promptTimestamp).getTime());
 
-  const groupedLog = sortedLog.reduce((acc: GroupedLog, entry) => {
-    const date = new Date(entry.promptTimestamp).toLocaleDateString(language === 'en' ? 'en-GB' : 'sk-SK', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    });
+  const groupedPrompts = useMemo(() => sortedLog.reduce((acc: GroupedLog, entry) => {
+    const date = getLocaleDateString(new Date(entry.promptTimestamp));
     if (!acc[date]) {
       acc[date] = [];
     }
     acc[date].push(entry);
     return acc;
-  }, {});
+  }, {}), [sortedLog, language]);
   
-  const chartData = Object.entries(groupedLog)
+  const promptsChartData = useMemo(() => Object.entries(groupedPrompts)
     .map(([date, entries]) => ({
       date: date,
       [t('collaboration_summary.prompts_history.chart_label')]: entries.length,
@@ -98,12 +108,56 @@ function CollaborationSummaryPage() {
         const dateA = new Date(yearA, monthA - 1, dayA);
         const dateB = new Date(yearB, monthB - 1, dayB);
         return dateA.getTime() - dateB.getTime();
+    }), [groupedPrompts, t]);
+
+
+  const { groupedHours, hoursChartData } = useMemo(() => {
+    const intervals = new Set<string>();
+    collaborationLog.forEach(entry => {
+        const d = new Date(entry.promptTimestamp);
+        const year = d.getUTCFullYear();
+        const month = d.getUTCMonth();
+        const day = d.getUTCDate();
+        const hour = d.getUTCHours();
+        const quarter = Math.floor(d.getUTCMinutes() / 15);
+        const intervalKey = `${year}-${month}-${day}-${hour}-${quarter}`;
+        intervals.add(intervalKey);
     });
 
-  const handleChartMouseMove = (e: any) => {
+    const grouped = Array.from(intervals).reduce((acc: GroupedTime, key) => {
+        const [year, month, day, hour, quarter] = key.split('-').map(Number);
+        const dateObj = new Date(year, month, day, hour, quarter * 15);
+        const date = getLocaleDateString(dateObj);
+        if (!acc[date]) {
+            acc[date] = [];
+        }
+        acc[date].push(dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}));
+        return acc;
+    }, {});
+    
+    Object.values(grouped).forEach(times => times.sort());
+
+    const chartData = Object.entries(grouped)
+        .map(([date, entries]) => ({
+            date: date,
+            [t('collaboration_summary.stats.hours.title')]: entries.length * 0.25,
+        }))
+        .sort((a, b) => {
+            const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
+            const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+            const dateA = new Date(yearA, monthA - 1, dayA);
+            const dateB = new Date(yearB, monthB - 1, dayB);
+            return dateA.getTime() - dateB.getTime();
+        });
+
+    return { groupedHours: grouped, hoursChartData: chartData };
+  }, [collaborationLog, language, t]);
+
+
+  const handleChartMouseMove = (e: any, type: 'prompts' | 'hours') => {
     if (e.activePayload && e.activePayload.length > 0) {
       const date = e.activePayload[0].payload.date;
-      const element = dateRefs.current[date];
+      const element = type === 'prompts' ? dateRefs.current[date] : hoursDateRefs.current[date];
       if (element) {
         element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -112,7 +166,7 @@ function CollaborationSummaryPage() {
 
 
   const StatCard = ({ stat }: { stat: typeof stats[0] }) => (
-     <Card className={cn(stat.isDialogTrigger && "cursor-pointer hover:bg-muted/50 transition-colors")}>
+     <Card className={cn((stat.isPromptsDialogTrigger || stat.isHoursDialogTrigger) && "cursor-pointer hover:bg-muted/50 hover:ring-2 hover:ring-primary/50 transition-all")}>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
                 {stat.title}
@@ -128,6 +182,113 @@ function CollaborationSummaryPage() {
     </Card>
   )
 
+  const renderHoursDialog = (stat: typeof stats[0]) => (
+      <Dialog>
+          <DialogTrigger asChild>
+              <div><StatCard stat={stat} /></div>
+          </DialogTrigger>
+          <DialogContent className="max-w-4xl h-[80vh] flex flex-col">
+              <DialogHeader>
+                  <DialogTitle>{t("collaboration_summary.stats.hours.title")}</DialogTitle>
+              </DialogHeader>
+              <div className="h-64 mt-4 cursor-pointer">
+                  <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                          data={hoursChartData}
+                          margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                          onMouseMove={(e) => handleChartMouseMove(e, 'hours')}
+                      >
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                          <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                          <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                          <Tooltip
+                              cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
+                              contentStyle={{
+                                  backgroundColor: 'hsl(var(--background))',
+                                  borderColor: 'hsl(var(--border))',
+                                  borderRadius: 'var(--radius)',
+                              }}
+                          />
+                          <Line type="monotone" dataKey={t('collaboration_summary.stats.hours.title')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
+                      </LineChart>
+                  </ResponsiveContainer>
+              </div>
+              <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={hoursScrollViewportRef}>
+                  <div className="space-y-6">
+                      {Object.entries(groupedHours).map(([date, times]) => (
+                          <div key={date} ref={(el) => (hoursDateRefs.current[date] = el)}>
+                              <h3 className="text-lg font-semibold mb-3">{date}</h3>
+                              <div className="space-y-4 ml-2 border-l pl-6">
+                                  {times.map(time => (
+                                      <div key={time} className="relative">
+                                          <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
+                                          <p className="text-sm text-muted-foreground leading-relaxed">{t('collaboration_summary.stats.hours.interval_log', { time })}</p>
+                                      </div>
+                                  ))}
+                              </div>
+                          </div>
+                      ))}
+                  </div>
+              </ScrollArea>
+          </DialogContent>
+      </Dialog>
+  );
+
+  const renderPromptsDialog = (stat: typeof stats[0]) => (
+     <Dialog>
+        <DialogTrigger asChild>
+            <div><StatCard stat={stat} /></div>
+        </DialogTrigger>
+        <DialogContent className="max-w-4xl h-[80vh] flex flex-col">
+            <DialogHeader>
+                <DialogTitle>{t('collaboration_summary.prompts_history.title')}</DialogTitle>
+            </DialogHeader>
+            <div className="h-64 mt-4 cursor-pointer">
+                 <ResponsiveContainer width="100%" height="100%">
+                    <LineChart 
+                      data={promptsChartData} 
+                      margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                      onMouseMove={(e) => handleChartMouseMove(e, 'prompts')}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                        <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                        <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                        <Tooltip
+                            cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
+                            contentStyle={{
+                                backgroundColor: 'hsl(var(--background))',
+                                borderColor: 'hsl(var(--border))',
+                                borderRadius: 'var(--radius)',
+                            }}
+                        />
+                        <Line type="monotone" dataKey={t('collaboration_summary.prompts_history.chart_label')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
+                    </LineChart>
+                </ResponsiveContainer>
+            </div>
+            <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={promptsScrollViewportRef}>
+                <div className="space-y-6">
+                    {Object.entries(groupedPrompts).map(([date, entries]) => (
+                        <div key={date} ref={(el) => (dateRefs.current[date] = el)}>
+                            <h3 className="text-lg font-semibold mb-3">{date}</h3>
+                            <div className="space-y-4 ml-2 border-l pl-6">
+                                {entries.map(entry => (
+                                    <div key={entry.version} className="relative">
+                                         <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
+                                        <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
+                                        <p className="text-xs text-muted-foreground/70 mt-1">
+                                            {new Date(entry.promptTimestamp).toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'})}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </ScrollArea>
+        </DialogContent>
+    </Dialog>
+  )
+
   return (
     <AppShell>
       <div className="flex-1 p-4 md:p-8 space-y-8">
@@ -141,61 +302,11 @@ function CollaborationSummaryPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {stats.map((stat, index) => {
-                if (stat.isDialogTrigger) {
-                    return (
-                        <Dialog key={index}>
-                            <DialogTrigger asChild>
-                                <div><StatCard stat={stat} /></div>
-                            </DialogTrigger>
-                            <DialogContent className="max-w-4xl h-[80vh] flex flex-col">
-                                <DialogHeader>
-                                    <DialogTitle>{t('collaboration_summary.prompts_history.title')}</DialogTitle>
-                                </DialogHeader>
-                                <div className="h-64 mt-4 cursor-pointer">
-                                     <ResponsiveContainer width="100%" height="100%">
-                                        <LineChart 
-                                          data={chartData} 
-                                          margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
-                                          onMouseMove={handleChartMouseMove}
-                                          >
-                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                                            <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                                            <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
-                                            <Tooltip
-                                                cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
-                                                contentStyle={{
-                                                    backgroundColor: 'hsl(var(--background))',
-                                                    borderColor: 'hsl(var(--border))',
-                                                    borderRadius: 'var(--radius)',
-                                                }}
-                                            />
-                                            <Line type="monotone" dataKey={t('collaboration_summary.prompts_history.chart_label')} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 8 }} />
-                                        </LineChart>
-                                    </ResponsiveContainer>
-                                </div>
-                                <ScrollArea className="flex-1 pr-6 -mr-6 mt-6" viewportRef={scrollViewportRef}>
-                                    <div className="space-y-6">
-                                        {Object.entries(groupedLog).map(([date, entries]) => (
-                                            <div key={date} ref={(el) => (dateRefs.current[date] = el)}>
-                                                <h3 className="text-lg font-semibold mb-3">{date}</h3>
-                                                <div className="space-y-4 ml-2 border-l pl-6">
-                                                    {entries.map(entry => (
-                                                        <div key={entry.version} className="relative">
-                                                             <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
-                                                            <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
-                                                            <p className="text-xs text-muted-foreground/70 mt-1">
-                                                                {new Date(entry.promptTimestamp).toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'})}
-                                                            </p>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </ScrollArea>
-                            </DialogContent>
-                        </Dialog>
-                    )
+                if (stat.isPromptsDialogTrigger) {
+                    return <div key={index}>{renderPromptsDialog(stat)}</div>;
+                }
+                 if (stat.isHoursDialogTrigger) {
+                    return <div key={index}>{renderHoursDialog(stat)}</div>;
                 }
                 return <StatCard key={index} stat={stat} />;
             })}
