@@ -11,7 +11,7 @@ import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 
 type GroupedLog = {
@@ -133,20 +133,20 @@ function CollaborationSummaryPage() {
                                 </DialogHeader>
                                 <div className="h-64 mt-4">
                                      <ResponsiveContainer width="100%" height="100%">
-                                        <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                        <LineChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
                                             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
                                             <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                                             <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                                             <Tooltip
-                                                cursor={{ fill: 'hsl(var(--muted))' }}
+                                                cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
                                                 contentStyle={{
                                                     backgroundColor: 'hsl(var(--background))',
                                                     borderColor: 'hsl(var(--border))',
                                                     borderRadius: 'var(--radius)',
                                                 }}
                                             />
-                                            <Bar dataKey="prompts" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                                        </BarChart>
+                                            <Line type="monotone" dataKey="prompts" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, fill: "hsl(var(--primary))" }} activeDot={{ r: 6 }} />
+                                        </LineChart>
                                     </ResponsiveContainer>
                                 </div>
                                 <ScrollArea className="flex-1 pr-6 -mr-6 mt-6">
