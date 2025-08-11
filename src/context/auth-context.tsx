@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useState, useEffect, useContext, ReactNode } from 'react';
@@ -11,7 +12,6 @@ import {
   signInWithEmailAndPassword,
   sendEmailVerification,
   GoogleAuthProvider,
-  getRedirectResult,
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
@@ -44,13 +44,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(user);
       setLoading(false);
     });
-
-    // Handle the redirect result from Google sign-in
-    getRedirectResult(auth).catch((error) => {
-      // Handle errors here if necessary, e.g., display a toast message.
-      console.error("Error processing redirect result", error);
-    });
-
     return () => unsubscribe();
   }, []);
 

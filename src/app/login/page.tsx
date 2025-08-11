@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -76,7 +77,7 @@ export default function LoginPage() {
     }
   }
   
-  if (loading || user) {
+  if (loading) {
      return (
         <div className="flex items-center justify-center min-h-screen bg-secondary">
             <Loader2 className="h-8 w-8 animate-spin" />
