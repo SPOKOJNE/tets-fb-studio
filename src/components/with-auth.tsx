@@ -14,7 +14,7 @@ export function withAuth<P extends object>(Component: ComponentType<P>) {
 
     useEffect(() => {
       if (!loading && !user) {
-        router.push('/login');
+        router.push('/');
       }
     }, [user, loading, router]);
     
