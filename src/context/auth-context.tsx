@@ -51,12 +51,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
-    // Dynamically set the redirect URI based on the current window location.
-    // This ensures the callback works correctly from any environment (Studio, new window, etc.)
-    const redirectUri = `${window.location.origin}/__/auth/handler`;
-    provider.setCustomParameters({
-      'redirect_uri': redirectUri
-    });
     try {
       await signInWithPopup(auth, provider);
       // onAuthStateChanged will handle the user state update.
