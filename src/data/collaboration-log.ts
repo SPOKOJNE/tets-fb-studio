@@ -219,11 +219,16 @@ export const collaborationLog: LogEntry[] = [
     version: 24,
     versionTimestamp: "2024-08-11T09:50:15Z",
     changedLines: 2,
+  },
+  {
+    prompt: `na grafe stále vidím zle zoradené dátumy. sú v poradí 9.8.2025, 11.8.2025 10.8.2025. Zoraď ich prosím logicky v čase za sebou`,
+    promptTimestamp: "2024-08-11T09:55:00Z",
+    version: 25,
+    versionTimestamp: "2024-08-11T09:55:15Z",
+    changedLines: 1,
   }
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
 export const totalFiles = 80;
 export const totalLinesOfCode = 10250;
-
-    

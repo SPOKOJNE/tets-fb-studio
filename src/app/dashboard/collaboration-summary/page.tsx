@@ -93,9 +93,11 @@ function CollaborationSummaryPage() {
       [t('collaboration_summary.prompts_history.chart_label')]: entries.length,
     }))
     .sort((a, b) => {
-        const [dayA, monthA, yearA] = a.date.split('.').map(Number);
-        const [dayB, monthB, yearB] = b.date.split('.').map(Number);
-        return new Date(yearA, monthA - 1, dayA).getTime() - new Date(yearB, monthB - 1, dayB).getTime();
+        const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
+        const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+        const dateA = new Date(yearA, monthA - 1, dayA);
+        const dateB = new Date(yearB, monthB - 1, dayB);
+        return dateA.getTime() - dateB.getTime();
     });
 
   const handleChartMouseMove = (e: any) => {
@@ -216,5 +218,3 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
-
-    
