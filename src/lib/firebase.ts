@@ -11,7 +11,7 @@ const firebaseConfig: FirebaseOptions = {
     "messagingSenderId": "927668963144"
 };
 
-// Dynamically set authDomain only on the client-side
+// Dynamically set authDomain only on the client-side to ensure correct redirect URIs.
 if (typeof window !== 'undefined') {
   firebaseConfig.authDomain = window.location.hostname;
 }
