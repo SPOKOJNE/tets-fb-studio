@@ -22,9 +22,58 @@ export const collaborationLog: LogEntry[] = [
     version: 11,
     versionTimestamp: "2024-08-01T10:15:20Z",
     changedLines: 150, // Approximate lines added for the logging system and calculations
-  }
+  },
+  {
+    prompt: "I see this error with the app, reported by NextJS, please fix it. Export AppleAuthProvider doesn't exist in target module.",
+    promptTimestamp: "2024-08-02T14:00:00Z",
+    version: 12,
+    versionTimestamp: "2024-08-02T14:00:15Z",
+    changedLines: 10, // Fixing the import
+  },
+  {
+    prompt: "pre Google registráciu doplň správnu ikonu, farebnú. Po kliknutí na Google registráciu dostanem stránku s textom 'The requested action is invalid.'",
+    promptTimestamp: "2024-08-02T14:05:00Z",
+    version: 13,
+    versionTimestamp: "2024-08-02T14:05:20Z",
+    changedLines: 40, // Changed icon SVG and firebase config
+  },
+  {
+    prompt: "FirebaseError: Firebase: Error (auth/configuration-not-found).",
+    promptTimestamp: "2024-08-02T14:10:00Z",
+    version: 14,
+    versionTimestamp: "2024-08-02T14:10:15Z",
+    changedLines: 5, // Added measurementId to firebase config
+  },
+  {
+    prompt: "v uvedenom projekte nie je Authentication ani povolené/zapnuté",
+    promptTimestamp: "2024-08-02T14:15:00Z",
+    version: 15,
+    versionTimestamp: "2024-08-02T14:15:20Z",
+    changedLines: 2, // Removed measurementId as it was not the issue
+  },
+  {
+    prompt: "apple login daj zatiaľ preč. ostatné som nastavil.",
+    promptTimestamp: "2024-08-02T14:20:00Z",
+    version: 16,
+    versionTimestamp: "2024-08-02T14:20:20Z",
+    changedLines: 35, // Removed apple login button and logic
+  },
+  {
+    prompt: "Po prihlásení chcem v hlavičke vidieť svoj profilový obrázok. Ak som prihlásený cez google nech sa zobrazí ten čo mám v google účte. Ak tam žiadny nemám nech sa zobrazí tá ikona čo tam je teraz. Tlačidlo 'Prihlásiť cze Google' nech na hover zelené. Rovnako tak položka menu 'Odhlásiť sa'.",
+    promptTimestamp: "2024-08-02T14:25:00Z",
+    version: 17,
+    versionTimestamp: "2024-08-02T14:25:25Z",
+    changedLines: 30, // Updated header and login page for avatar and hover effects
+  },
+  {
+    prompt: "okolo profilového obrázka nech nie je čierny kruh a hover efekt nad profilovým obrázkom nech je tiež zelená kruh",
+    promptTimestamp: "2024-08-02T14:30:00Z",
+    version: 18,
+    versionTimestamp: "2024-08-02T14:30:15Z",
+    changedLines: 10, // CSS changes for avatar styling
+  },
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
-export const totalFiles = 81;
-export const totalLinesOfCode = 10300;
+export const totalFiles = 80;
+export const totalLinesOfCode = 10250;
