@@ -8,8 +8,9 @@ import { LlmSettings } from "@/components/llm-settings";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/hooks/use-language";
+import { withAuth } from "@/components/with-auth";
 
-export default function DashboardPage() {
+function DashboardPage() {
   const { t } = useLanguage();
   return (
     <AppShell>
@@ -34,3 +35,5 @@ export default function DashboardPage() {
     </AppShell>
   );
 }
+
+export default withAuth(DashboardPage);

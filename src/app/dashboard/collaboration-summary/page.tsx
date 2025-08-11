@@ -6,8 +6,9 @@ import { useLanguage } from "@/hooks/use-language";
 import { BarChart, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
 import { collaborationLog, totalFiles, totalLinesOfCode } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics } from "@/lib/utils";
+import { withAuth } from "@/components/with-auth";
 
-export default function CollaborationSummaryPage() {
+function CollaborationSummaryPage() {
   const { t } = useLanguage();
   const metrics = calculateCollaborationMetrics(collaborationLog);
 
@@ -101,3 +102,5 @@ export default function CollaborationSummaryPage() {
     </AppShell>
   );
 }
+
+export default withAuth(CollaborationSummaryPage);

@@ -256,7 +256,38 @@ const en = {
   "collaboration_summary.stats.cost.description": "Estimated cost for manual development.",
   "collaboration_summary.conclusion.title": "Conclusion",
   "collaboration_summary.conclusion.p1": "These numbers illustrate how significantly AI-assisted development can accelerate and streamline the entire process. What would have taken weeks of manual coding, we accomplished in a fraction of the time.",
-  "collaboration_summary.conclusion.p2": "This rapid, iterative approach allows for greater flexibility, faster time-to-market, and a significant reduction in development costs."
+  "collaboration_summary.conclusion.p2": "This rapid, iterative approach allows for greater flexibility, faster time-to-market, and a significant reduction in development costs.",
+
+  // Login / Register
+  "login.sign_in": "Sign In",
+  "login.sign_out": "Sign Out",
+  "login.sign_in_with_google": "Sign In with Google",
+  "login.sign_in_with_apple": "Sign In with Apple",
+  "login.or_continue_with": "Or continue with",
+  "login.email_label": "Email",
+  "login.password_label": "Password",
+  "login.forgot_password": "Forgot password?",
+  "login.no_account": "Don't have an account?",
+  "login.sign_up": "Sign Up",
+  "login.success": "Signed in successfully!",
+  "login.error": "Authentication failed. Please try again.",
+  "login.error.user-not-found": "No user found with this email.",
+  "login.error.wrong-password": "Incorrect password. Please try again.",
+  "login.error.too-many-requests": "Access to this account has been temporarily disabled due to many failed login attempts. You can immediately restore it by resetting your password or you can try again later.",
+  "register.title": "Create an Account",
+  "register.subtitle": "Enter your email below to create your account",
+  "register.email_label": "Email",
+  "register.password_label": "Password",
+  "register.confirm_password_label": "Confirm Password",
+  "register.password_strength": "Password must be at least 6 characters long.",
+  "register.cta_button": "Create Account",
+  "register.already_have_account": "Already have an account?",
+  "register.success": "Account created successfully!",
+  "register.verification_sent": "A verification email has been sent. Please check your inbox.",
+  "register.error": "Registration failed. Please try again.",
+  "register.error.email-already-in-use": "This email is already registered.",
+  "register.error.passwords-do-not-match": "Passwords do not match."
+
 };
 
 const sk: typeof en = {
@@ -516,7 +547,37 @@ const sk: typeof en = {
   "collaboration_summary.stats.cost.description": "Odhadovaná cena za manuálny vývoj.",
   "collaboration_summary.conclusion.title": "Záver",
   "collaboration_summary.conclusion.p1": "Tieto čísla ukazujú, ako výrazne dokáže AI-asistovaný vývoj urýchliť a zefektívniť celý proces. To, čo by trvalo týždne manuálneho kódovania, sme dosiahli za zlomok času.",
-  "collaboration_summary.conclusion.p2": "Tento rýchly, iteratívny prístup umožňuje väčšiu flexibilitu, rýchlejšie uvedenie na trh a výrazné zníženie nákladov na vývoj."
+  "collaboration_summary.conclusion.p2": "Tento rýchly, iteratívny prístup umožňuje väčšiu flexibilitu, rýchlejšie uvedenie na trh a výrazné zníženie nákladov na vývoj.",
+
+  // Login / Register
+  "login.sign_in": "Prihlásiť sa",
+  "login.sign_out": "Odhlásiť sa",
+  "login.sign_in_with_google": "Prihlásiť sa cez Google",
+  "login.sign_in_with_apple": "Prihlásiť sa cez Apple",
+  "login.or_continue_with": "Alebo pokračovať s",
+  "login.email_label": "Email",
+  "login.password_label": "Heslo",
+  "login.forgot_password": "Zabudli ste heslo?",
+  "login.no_account": "Nemáte účet?",
+  "login.sign_up": "Zaregistrovať sa",
+  "login.success": "Prihlásenie bolo úspešné!",
+  "login.error": "Prihlásenie zlyhalo. Skúste to prosím znova.",
+  "login.error.user-not-found": "Nenašiel sa žiadny používateľ s týmto e-mailom.",
+  "login.error.wrong-password": "Nesprávne heslo. Skúste to prosím znova.",
+  "login.error.too-many-requests": "Prístup k tomuto účtu bol dočasne zablokovaný z dôvodu mnohých neúspešných pokusov o prihlásenie. Môžete ho okamžite obnoviť resetovaním hesla alebo to skúsiť znova neskôr.",
+  "register.title": "Vytvoriť účet",
+  "register.subtitle": "Zadajte svoj e-mail nižšie a vytvorte si účet",
+  "register.email_label": "Email",
+  "register.password_label": "Heslo",
+  "register.confirm_password_label": "Potvrďte heslo",
+  "register.password_strength": "Heslo musí mať aspoň 6 znakov.",
+  "register.cta_button": "Vytvoriť účet",
+  "register.already_have_account": "Už máte účet?",
+  "register.success": "Účet bol úspešne vytvorený!",
+  "register.verification_sent": "Bol odoslaný overovací e-mail. Skontrolujte si prosím svoju doručenú poštu.",
+  "register.error": "Registrácia zlyhala. Skúste to prosím znova.",
+  "register.error.email-already-in-use": "Tento e-mail je už zaregistrovaný.",
+  "register.error.passwords-do-not-match": "Heslá sa nezhodujú."
 };
 
 export const translations = { en, sk };

@@ -12,9 +12,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useAuth } from "@/context/auth-context";
 
 export default function LandingPage() {
   const { t, language, setLanguage } = useLanguage();
+  const { user } = useAuth();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -42,7 +44,9 @@ export default function LandingPage() {
             </Select>
          </div>
           <Button asChild>
-            <Link href="/dashboard">{t("sidebar.dashboard")}</Link>
+            <Link href={user ? "/dashboard" : "/login"}>
+              {user ? t("sidebar.dashboard") : t("login.sign_in")}
+            </Link>
           </Button>
         </nav>
       </header>
