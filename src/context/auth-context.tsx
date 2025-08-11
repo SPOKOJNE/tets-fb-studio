@@ -40,30 +40,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        setUser(user);
-        setLoading(false);
-      } else {
-        // Handle redirect result
-        try {
-          const result = await getRedirectResult(auth);
-          if (result) {
-            // This will trigger onAuthStateChanged again with the user
-            setUser(result.user);
-          }
-        } catch (error) {
-          console.error("Error getting redirect result", error);
-        } finally {
-          // If no user from onAuthStateChanged and no redirect result, we are not logged in.
-           setUser(null);
-           setLoading(false);
-        }
-      }
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
+
+    // Handle the redirect result from Google sign-in
+    getRedirectResult(auth).catch((error) => {
+      // Handle errors here if necessary, e.g., display a toast message.
+      console.error("Error processing redirect result", error);
     });
 
     return () => unsubscribe();
   }, []);
+
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
