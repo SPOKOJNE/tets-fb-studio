@@ -266,11 +266,11 @@ export const collaborationLog: LogEntry[] = [
   {
     prompt: `Do bubliny daj nadpis boldom "Detail promptu". Na stránke "Súhrn spolupráce" vyhoď dlaždicu "Vygenerované verzie" je nadbytočná lebo každý prompt generuje verziu. Stránku aj jej položku v menu premenuj na "Prehľad AI vývoja". Podnapis na stránke daj "Metriky AI vývoja a odhady reálneho vývoja". Prvé štyri dlaždice "Čas vývoja", "Vaše prompty", "Celkový počet súboro" a "Počet riadkov kódu" nejako graficky oddeľ lebo predstavujú metriky AI vývoja. Dlaždice "Odhadovaný čas vývoja" a "Odhadovaná cena" graficky oddeľ tiež lebo predstavujú odhady ručného vývoja bez AI.`,
     activities: [
-        { summary: "Pridanie nadpisu do tooltipu s detailom promptu.", changedLines: 10 },
-        { summary: "Odstránenie dlaždice 'Vygenerované verzie'.", changedLines: 5 },
-        { summary: "Premenovanie stránky a položky v menu na 'Prehľad AI vývoja'.", changedLines: 20 },
-        { summary: "Aktualizácia podnadpisu stránky.", changedLines: 5 },
-        { summary: "Grafické rozdelenie metrík na AI a manuálne odhady.", changedLines: 50 },
+      { summary: "Pridanie nadpisu do tooltipu s detailom promptu.", changedLines: 10 },
+      { summary: "Odstránenie dlaždice 'Vygenerované verzie'.", changedLines: 5 },
+      { summary: "Premenovanie stránky a položky v menu na 'Prehľad AI vývoja'.", changedLines: 20 },
+      { summary: "Aktualizácia podnadpisu stránky.", changedLines: 5 },
+      { summary: "Grafické rozdelenie metrík na AI a manuálne odhady.", changedLines: 50 },
     ],
     promptTimestamp: "2025-08-11T10:20:00Z",
     version: 30,
@@ -286,9 +286,22 @@ export const collaborationLog: LogEntry[] = [
     promptTimestamp: "2025-08-11T10:25:00Z",
     version: 31,
     versionTimestamp: "2025-08-11T10:25:15Z",
+  },
+  {
+    prompt: `Na stránke "Prehľad AI vývoja" nech majú dlaždice pevnú a rovnakú výšku. Pokiaľ ide o časy ktorú uvádzaš pri promptoch a aktivitách vývoja sú asi z iného časového pásma, skonvertuj existujúce na bratislavský čas a používaj bratislavský čas. Prestal sim mi prompty pridávať do histórie. a ani nepočítaš čas strávený vývojom.`,
+    activities: [
+      { summary: "Zjednotenie výšky dlaždíc na prehľadovej stránke.", changedLines: 4 },
+      { summary: "Oprava zobrazenia časov na bratislavskú časovú zónu.", changedLines: 30 },
+      { summary: "Reaktivácia logovania promptov a výpočtu času vývoja.", changedLines: 5 },
+    ],
+    promptTimestamp: "2025-08-11T10:30:00Z",
+    version: 32,
+    versionTimestamp: "2025-08-11T10:30:15Z",
   }
 ];
 
 // In a real scenario, these would be dynamically calculated or stored.
 export const totalFiles = 80;
-export const totalLinesOfCode = 10250;
+export const totalLinesOfCode = 10459;
+
+    

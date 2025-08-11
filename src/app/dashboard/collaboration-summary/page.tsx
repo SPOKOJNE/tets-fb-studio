@@ -45,6 +45,13 @@ function CollaborationSummaryPage() {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
+      timeZone: 'Europe/Bratislava'
+  });
+
+  const getLocaleTimeString = (date: Date) => date.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', {
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'Europe/Bratislava'
   });
 
   const stats = [
@@ -111,8 +118,8 @@ function CollaborationSummaryPage() {
       [t('collaboration_summary.prompts_history.chart_label')]: entries.length,
     }))
     .sort((a, b) => {
-        const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
-        const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+        const [dayA, monthA, yearA] = a.date.split('.').map(s => s.trim()).map(Number);
+        const [dayB, monthB, yearB] = b.date.split('.').map(s => s.trim()).map(Number);
         if (isNaN(dayA) || isNaN(dayB)) return 0;
         const dateA = new Date(yearA, monthA - 1, dayA);
         const dateB = new Date(yearB, monthB - 1, dayB);
@@ -132,7 +139,7 @@ function CollaborationSummaryPage() {
         entry.activities.forEach(activity => {
              grouped[date].push({
                 ...activity,
-                time: dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}),
+                time: getLocaleTimeString(dateObj),
                 prompt: entry.prompt,
             });
         })
@@ -154,7 +161,7 @@ function CollaborationSummaryPage() {
 
     const totalHoursPerDay = Array.from(intervals).reduce((acc: {[key: string]: number}, key) => {
         const [year, month, day] = key.split('-').map(Number);
-        const date = getLocaleDateString(new Date(year, month, day));
+        const date = getLocaleDateString(new Date(Date.UTC(year, month, day)));
         if (!acc[date]) {
             acc[date] = 0;
         }
@@ -169,8 +176,8 @@ function CollaborationSummaryPage() {
             [t('collaboration_summary.stats.hours.title')]: hours,
         }))
         .sort((a, b) => {
-            const [dayA, monthA, yearA] = a.date.split('. ').map(Number);
-            const [dayB, monthB, yearB] = b.date.split('. ').map(Number);
+            const [dayA, monthA, yearA] = a.date.split('.').map(s => s.trim()).map(Number);
+            const [dayB, monthB, yearB] = b.date.split('.').map(s => s.trim()).map(Number);
             if (isNaN(dayA) || isNaN(dayB)) return 0;
             const dateA = new Date(yearA, monthA - 1, dayA);
             const dateB = new Date(yearB, monthB - 1, dayB);
@@ -193,14 +200,14 @@ function CollaborationSummaryPage() {
 
 
   const StatCard = ({ stat }: { stat: typeof stats[0] }) => (
-     <Card className={cn((stat.isPromptsDialogTrigger || stat.isHoursDialogTrigger) && "cursor-pointer hover:bg-muted/50 hover:ring-2 hover:ring-primary/50 transition-all")}>
+     <Card className={cn("flex flex-col", (stat.isPromptsDialogTrigger || stat.isHoursDialogTrigger) && "cursor-pointer hover:bg-muted/50 hover:ring-2 hover:ring-primary/50 transition-all")}>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
                 {stat.title}
             </CardTitle>
             <stat.icon className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex-1">
             <div className="text-2xl font-bold">{stat.value}</div>
             <p className="text-xs text-muted-foreground">
                 {stat.description}
@@ -330,7 +337,7 @@ function CollaborationSummaryPage() {
                                          <div className="absolute -left-[27px] top-1 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
                                         <p className="text-sm text-muted-foreground leading-relaxed">{entry.prompt}</p>
                                         <p className="text-xs text-muted-foreground/70 mt-1">
-                                            {new Date(entry.promptTimestamp).toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'})}
+                                            {getLocaleTimeString(new Date(entry.promptTimestamp))}
                                         </p>
                                     </div>
                                 ))}
@@ -405,3 +412,5 @@ function CollaborationSummaryPage() {
 }
 
 export default withAuth(CollaborationSummaryPage);
+
+    
