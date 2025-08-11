@@ -4,13 +4,15 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
+import { BarChart as BarChartIcon, Clock, Code, FileText, Bot, File, DollarSign, User, CalendarClock } from "lucide-react";
 import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
 
 type GroupedLog = {
   [date: string]: LogEntry[];
@@ -80,6 +82,14 @@ function CollaborationSummaryPage() {
     acc[date].push(entry);
     return acc;
   }, {});
+  
+  const chartData = Object.entries(groupedLog)
+    .map(([date, entries]) => ({
+      date: new Date(entries[0].promptTimestamp).toLocaleDateString('sk-SK', { day: '2-digit', month: '2-digit' }),
+      prompts: entries.length,
+    }))
+    .reverse();
+
 
   const StatCard = ({ stat }: { stat: typeof stats[0] }) => (
      <Card className={cn(stat.isDialogTrigger && "cursor-pointer hover:bg-muted/50 transition-colors")}>
@@ -117,11 +127,29 @@ function CollaborationSummaryPage() {
                             <DialogTrigger asChild>
                                 <div><StatCard stat={stat} /></div>
                             </DialogTrigger>
-                            <DialogContent className="max-w-3xl h-[80vh] flex flex-col">
+                            <DialogContent className="max-w-4xl h-[80vh] flex flex-col">
                                 <DialogHeader>
                                     <DialogTitle>{t('collaboration_summary.prompts_history.title')}</DialogTitle>
                                 </DialogHeader>
-                                <ScrollArea className="flex-1 pr-6 -mr-6">
+                                <div className="h-64 mt-4">
+                                     <ResponsiveContainer width="100%" height="100%">
+                                        <BarChart data={chartData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+                                            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
+                                            <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                                            <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                                            <Tooltip
+                                                cursor={{ fill: 'hsl(var(--muted))' }}
+                                                contentStyle={{
+                                                    backgroundColor: 'hsl(var(--background))',
+                                                    borderColor: 'hsl(var(--border))',
+                                                    borderRadius: 'var(--radius)',
+                                                }}
+                                            />
+                                            <Bar dataKey="prompts" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                                        </BarChart>
+                                    </ResponsiveContainer>
+                                </div>
+                                <ScrollArea className="flex-1 pr-6 -mr-6 mt-6">
                                     <div className="space-y-6">
                                         {Object.entries(groupedLog).map(([date, entries]) => (
                                             <div key={date}>
@@ -151,7 +179,7 @@ function CollaborationSummaryPage() {
         <Card>
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                    <BarChart className="h-6 w-6" />
+                    <BarChartIcon className="h-6 w-6" />
                     {t("collaboration_summary.conclusion.title")}
                 </CardTitle>
             </CardHeader>
