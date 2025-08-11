@@ -337,6 +337,17 @@ export const collaborationLog: LogEntry[] = [
     promptTimestamp: "2025-08-11T10:06:00Z",
     version: 36,
     versionTimestamp: "2025-08-11T10:06:15Z",
+  },
+  {
+    prompt: "graf na výšku 2x taký vysoký. fonty pre dátumy a riadky v hlavičke o 30% menšie. riadok hlavičky na výšku len 50% zo aktuálnej výšky",
+    activities: [
+      { summary: "Zväčšenie grafu na dvojnásobnú výšku.", changedLines: 1 },
+      { summary: "Zmenšenie fontu v osi X a hlavičke tabuľky.", changedLines: 2 },
+      { summary: "Zníženie výšky riadku hlavičky tabuľky.", changedLines: 4 },
+    ],
+    promptTimestamp: "2025-08-11T10:11:00Z",
+    version: 37,
+    versionTimestamp: "2025-08-11T10:11:15Z",
   }
 ];
 
@@ -344,5 +355,4 @@ export const collaborationLog: LogEntry[] = [
 export const totalFiles = 80;
 export const totalLinesOfCode = 10459;
 
-    
     

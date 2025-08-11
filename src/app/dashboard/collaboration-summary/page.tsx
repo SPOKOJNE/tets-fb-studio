@@ -236,7 +236,7 @@ function CollaborationSummaryPage() {
               <DialogHeader>
                   <DialogTitle>{t("collaboration_summary.stats.hours.title")}</DialogTitle>
               </DialogHeader>
-              <div className="h-16 mt-4 cursor-pointer">
+              <div className="h-32 mt-4 cursor-pointer">
                   <ResponsiveContainer width="100%" height="100%">
                       <LineChart
                           data={hoursChartData}
@@ -244,7 +244,7 @@ function CollaborationSummaryPage() {
                           onMouseMove={(e) => handleChartMouseMove(e, 'hours')}
                       >
                           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
-                          <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
+                          <XAxis dataKey="date" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 9 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                           <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} tickLine={false} axisLine={{ stroke: 'hsl(var(--border))' }} />
                           <RechartsTooltip
                               cursor={{ stroke: 'hsl(var(--primary))', strokeWidth: 1, strokeDasharray: '3 3' }}
@@ -267,10 +267,10 @@ function CollaborationSummaryPage() {
                                  <Table>
                                     <TableHeader>
                                         <TableRow>
-                                            <TableHead className="w-[100px]">{t('collaboration_summary.stats.hours.table.time')}</TableHead>
-                                            <TableHead>{t('collaboration_summary.stats.hours.table.activity')}</TableHead>
-                                            <TableHead className="w-[150px] text-right">{t('collaboration_summary.stats.hours.table.changed_lines')}</TableHead>
-                                            <TableHead className="w-[100px] text-center">{t('collaboration_summary.stats.hours.table.prompt')}</TableHead>
+                                            <TableHead className="w-[100px] h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.time')}</TableHead>
+                                            <TableHead className="h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.activity')}</TableHead>
+                                            <TableHead className="w-[150px] text-right h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.changed_lines')}</TableHead>
+                                            <TableHead className="w-[100px] text-center h-6 py-1 text-xs">{t('collaboration_summary.stats.hours.table.prompt')}</TableHead>
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
@@ -424,5 +424,4 @@ function CollaborationSummaryPage() {
 
 export default withAuth(CollaborationSummaryPage);
 
-    
     
