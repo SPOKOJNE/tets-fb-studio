@@ -5,8 +5,8 @@ import { useRef, useMemo } from "react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/hooks/use-language";
-import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer } from "lucide-react";
-import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry } from "@/data/collaboration-log";
+import { BarChart as BarChartIcon, Code, FileText, Bot, File, DollarSign, User, CalendarClock, MessageSquareText, BrainCircuit, Timer, GitCommitHorizontal } from "lucide-react";
+import { collaborationLog, totalFiles, totalLinesOfCode, LogEntry, Activity } from "@/data/collaboration-log";
 import { calculateCollaborationMetrics, cn } from "@/lib/utils";
 import { withAuth } from "@/components/with-auth";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -15,15 +15,15 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsToolti
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger, TooltipArrow } from "@/components/ui/tooltip";
 import type { Viewport } from "@/components/ui/scroll-area";
 import { TranslationKey } from "@/lib/i18n";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 
 type GroupedLog = {
   [date: string]: LogEntry[];
 };
 
-type GroupedTimeEntry = {
+type GroupedTimeEntry = Activity & {
   time: string;
-  summary: string;
   prompt: string;
 }
 
@@ -129,11 +129,13 @@ function CollaborationSummaryPage() {
         if (!grouped[date]) {
             grouped[date] = [];
         }
-        grouped[date].push({
-            time: dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}),
-            summary: entry.summary,
-            prompt: entry.prompt,
-        });
+        entry.activities.forEach(activity => {
+             grouped[date].push({
+                ...activity,
+                time: dateObj.toLocaleTimeString(language === 'en' ? 'en-GB' : 'sk-SK', { hour: '2-digit', minute: '2-digit'}),
+                prompt: entry.prompt,
+            });
+        })
     });
 
     Object.values(grouped).forEach(entries => entries.sort((a,b) => b.time.localeCompare(a.time)));
@@ -212,7 +214,7 @@ function CollaborationSummaryPage() {
           <DialogTrigger asChild>
               <div><StatCard stat={stat} /></div>
           </DialogTrigger>
-          <DialogContent className="max-w-4xl h-[80vh] flex flex-col">
+          <DialogContent className="max-w-6xl h-[80vh] flex flex-col">
               <DialogHeader>
                   <DialogTitle>{t("collaboration_summary.stats.hours.title")}</DialogTitle>
               </DialogHeader>
@@ -243,32 +245,41 @@ function CollaborationSummaryPage() {
                       {Object.entries(groupedHours).map(([date, entries]) => (
                           <div key={date} ref={(el) => (hoursDateRefs.current[date] = el)}>
                               <h3 className="text-lg font-semibold mb-3">{date}</h3>
-                              <div className="space-y-4 ml-2 border-l pl-6">
-                                  {entries.map((entry, index) => (
-                                      <div key={`${entry.time}-${index}`} className="relative">
-                                          <div className="absolute -left-[27px] top-1.5 h-3 w-3 bg-primary rounded-full border-2 border-background"></div>
-                                          <div className="flex items-start gap-3">
-                                              <div className="flex-1">
-                                                <p className="text-sm text-muted-foreground leading-relaxed">
-                                                    <span className="font-semibold text-foreground">{entry.time}:</span> {entry.summary}
-                                                </p>
-                                              </div>
-                                              <TooltipProvider>
-                                                <Tooltip>
-                                                    <TooltipTrigger asChild>
-                                                        <MessageSquareText className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer mt-1" />
-                                                    </TooltipTrigger>
-                                                    <TooltipContent side="right" className="max-w-md bg-tooltip-bg border-primary/30 text-foreground text-xs font-normal">
-                                                        <p className="font-bold mb-2">{t('collaboration_summary.prompt_detail_title')}</p>
-                                                        <p>{entry.prompt}</p>
-                                                        <TooltipArrow className="fill-tooltip-bg" width={16} height={8}/>
-                                                    </TooltipContent>
-                                                </Tooltip>
-                                              </TooltipProvider>
-                                          </div>
-                                      </div>
-                                  ))}
-                              </div>
+                              <Card>
+                                 <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead className="w-[100px]">{t('collaboration_summary.stats.hours.table.time')}</TableHead>
+                                            <TableHead>{t('collaboration_summary.stats.hours.table.activity')}</TableHead>
+                                            <TableHead className="w-[150px] text-right">{t('collaboration_summary.stats.hours.table.changed_lines')}</TableHead>
+                                            <TableHead className="w-[100px] text-center">{t('collaboration_summary.stats.hours.table.prompt')}</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {entries.map((entry, index) => (
+                                          <TableRow key={`${entry.time}-${index}`} className="relative">
+                                              <TableCell className="font-medium">{entry.time}</TableCell>
+                                              <TableCell>{entry.summary}</TableCell>
+                                              <TableCell className="text-right">{entry.changedLines}</TableCell>
+                                              <TableCell className="text-center">
+                                                <TooltipProvider>
+                                                    <Tooltip>
+                                                        <TooltipTrigger asChild>
+                                                            <MessageSquareText className="h-4 w-4 text-muted-foreground hover:text-primary cursor-pointer inline-block" />
+                                                        </TooltipTrigger>
+                                                        <TooltipContent side="top" className="max-w-md bg-tooltip-bg border-primary/30 text-foreground text-xs font-normal">
+                                                            <p className="font-bold mb-2">{t('collaboration_summary.prompt_detail_title')}</p>
+                                                            <p>{entry.prompt}</p>
+                                                            <TooltipArrow className="fill-tooltip-bg" width={16} height={8}/>
+                                                        </TooltipContent>
+                                                    </Tooltip>
+                                                </TooltipProvider>
+                                              </TableCell>
+                                          </TableRow>
+                                        ))}
+                                    </TableBody>
+                                 </Table>
+                              </Card>
                           </div>
                       ))}
                   </div>

@@ -248,6 +248,10 @@ const en = {
   "collaboration_summary.stats.hours.title": "Development Time",
   "collaboration_summary.stats.hours.description": "Total active development time in 15-minute intervals.",
   "collaboration_summary.stats.hours.interval_log": "Development activity at {{time}}",
+  "collaboration_summary.stats.hours.table.time": "Time",
+  "collaboration_summary.stats.hours.table.activity": "Activity",
+  "collaboration_summary.stats.hours.table.changed_lines": "Changed Lines",
+  "collaboration_summary.stats.hours.table.prompt": "Prompt",
   "collaboration_summary.stats.prompts.title": "Your Prompts",
   "collaboration_summary.stats.prompts.description": "Number of key prompts defining functionality.",
   "collaboration_summary.stats.versions.title": "Generated Versions",
@@ -545,6 +549,10 @@ const sk: typeof en = {
   "collaboration_summary.stats.hours.title": "Čas vývoja",
   "collaboration_summary.stats.hours.description": "Celkový aktívny čas vývoja v 15-minútových intervaloch.",
   "collaboration_summary.stats.hours.interval_log": "Aktivita vývoja o {{time}}",
+  "collaboration_summary.stats.hours.table.time": "Čas",
+  "collaboration_summary.stats.hours.table.activity": "Aktivita",
+  "collaboration_summary.stats.hours.table.changed_lines": "Zmenené riadky",
+  "collaboration_summary.stats.hours.table.prompt": "Prompt",
   "collaboration_summary.stats.prompts.title": "Vaše prompty",
   "collaboration_summary.stats.prompts.description": "Počet kľúčových promptov definujúcich funkčnosť.",
   "collaboration_summary.stats.versions.title": "Vygenerované verzie",
@@ -594,5 +602,3 @@ const sk: typeof en = {
 
 export const translations = { en, sk };
 export type TranslationKey = keyof typeof en;
-
-    
