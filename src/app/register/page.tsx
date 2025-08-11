@@ -56,7 +56,7 @@ export default function RegisterPage() {
     }
   };
 
-  if (loading) {
+  if (loading || (!loading && user)) {
      return (
         <div className="flex items-center justify-center min-h-screen bg-secondary">
             <Loader2 className="h-8 w-8 animate-spin" />

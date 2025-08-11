@@ -47,7 +47,7 @@ export default function LoginPage() {
     setIsSigningIn(true);
     try {
       await signInWithEmail(email, password);
-      router.push('/dashboard');
+      // Redirection is handled by the useEffect above
     } catch (error) {
       console.error(error);
       let description = t('login.error');
@@ -72,14 +72,18 @@ export default function LoginPage() {
         await signInWithGoogle();
         // Redirect will be handled by useEffect
     } catch (error) {
-        console.error("Google sign-in error", error);
-        toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
+        if (error instanceof FirebaseError && error.code === 'auth/popup-closed-by-user') {
+            // Don't show toast if user intentionally closed popup.
+        } else {
+            console.error("Google sign-in error", error);
+            toast({ variant: 'destructive', title: t('error'), description: t('login.error') });
+        }
     } finally {
       setGoogleSigningIn(false);
     }
   }
   
-  if (loading) {
+  if (loading || (!loading && user)) {
      return (
         <div className="flex items-center justify-center min-h-screen bg-secondary">
             <Loader2 className="h-8 w-8 animate-spin" />
