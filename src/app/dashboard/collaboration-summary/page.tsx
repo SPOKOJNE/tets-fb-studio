@@ -29,7 +29,7 @@ function CollaborationSummaryPage() {
   const stats = [
     {
       title: t("collaboration_summary.stats.hours.title"),
-      value: `${metrics.totalHours.toFixed(2)}h (${metrics.totalIntervals} x 15min)`,
+      value: `${metrics.totalHours.toFixed(2)}h`,
       description: t("collaboration_summary.stats.hours.description"),
       icon: CalendarClock,
     },
@@ -60,7 +60,7 @@ function CollaborationSummaryPage() {
     },
     {
       title: t("collaboration_summary.stats.dev_days.title"),
-      value: "10-15",
+      value: "10-15 dní",
       description: t("collaboration_summary.stats.dev_days.description"),
       icon: User,
     },
@@ -171,7 +171,7 @@ function CollaborationSummaryPage() {
                                     <div className="space-y-6">
                                         {Object.entries(groupedLog).map(([date, entries]) => (
                                             <div key={date} ref={(el) => (dateRefs.current[date] = el)}>
-                                                <h3 className="text-lg font-semibold mb-3 sticky top-0 bg-background/95 py-2">{date}</h3>
+                                                <h3 className="text-lg font-semibold mb-3">{date}</h3>
                                                 <div className="space-y-4 ml-2 border-l pl-6">
                                                     {entries.map(entry => (
                                                         <div key={entry.version} className="relative">
